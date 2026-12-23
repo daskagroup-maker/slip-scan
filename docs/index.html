@@ -869,7 +869,7 @@ td.min,th.min{color:var(--ok)}
   </section>
 
   <div class="foot">
-    <span><span id="syncState">連線中…</span> <small id="appVer" style="opacity:.6;margin-left:6px;white-space:nowrap">版本 v113</small></span>
+    <span><span id="syncState">連線中…</span> <small id="appVer" style="opacity:.6;margin-left:6px;white-space:nowrap">版本 v112</small></span>
     <span class="row" style="flex-wrap:wrap;justify-content:flex-end"><button id="install" hidden>安裝到手機</button><button id="csv">匯出 CSV</button><button id="wipe" style="color:var(--stamp);border-color:var(--stamp)">🗑 清除資料</button></span>
   </div>
   <div class="foot">
@@ -1991,15 +1991,7 @@ td.min,th.min{color:var(--ok)}
         const tp=P(x+W/2,y+D/2,h);
         if(L.length) labels+=(isToday?'<text x="'+tp[0].toFixed(1)+'" y="'+(tp[1]-3).toFixed(1)+'" class="t3t">今天</text>':'');
         const fp=P(x+W/2, y+D+1.4, 0);
-        { // 格子下面的日期：設定的日期照列；別天的貨很多時合成一行「＋N天 M箱」，才不會擠成一團
-          const cnt=k=>L.filter(q=>q.date.slice(5)===k).length;
-          const extra=[...new Set(L.map(q=>q.date.slice(5)))].filter(k=>!keys.includes(k)).sort();
-          const lines=keys.map(k=>({t:mdk(k), n:cnt(k)}));
-          if(extra.length===1) lines.push({t:'＋'+mdk(extra[0]), n:cnt(extra[0])});
-          else if(extra.length>1) lines.push({t:'＋'+extra.length+'天', n:extra.reduce((a,k)=>a+cnt(k),0), x:1});
-          labels+='<text x="'+fp[0].toFixed(1)+'" y="'+(fp[1]+2).toFixed(1)+'" class="t3d"><tspan class="t3no">'+(c+1)+'</tspan>'+lines.map((l,j)=>{ const txt=l.t+(l.n?' '+l.n+'箱':''), est=[...txt].reduce((a,ch)=>a+(/[\x00-\xff]/.test(ch)?0.58:1),0)*2.9, fit=est>W-0.8?' textLength="'+(W-0.8).toFixed(1)+'" lengthAdjust="spacingAndGlyphs"':'';
-            return '<tspan x="'+fp[0].toFixed(1)+'" dy="'+(j?3.1:3.4)+'"'+(l.n?' class="on"':'')+fit+'>'+l.t+(l.n?' <tspan class="t3c">'+l.n+'箱</tspan>':'')+'</tspan>'; }).join('')+'</text>';
-        }
+        labels+='<text x="'+fp[0].toFixed(1)+'" y="'+(fp[1]+2).toFixed(1)+'" class="t3d"><tspan class="t3no">'+(c+1)+'</tspan>'+[...keys, ...[...new Set(L.map(q=>q.date.slice(5)))].filter(k=>!keys.includes(k)).sort()].map((k,j)=>'<tspan x="'+fp[0].toFixed(1)+'" dy="'+(j?3.1:3.4)+'"'+(L.some(q=>q.date.slice(5)===k)?' class="on"':'')+'>'+(keys.includes(k)?'':'＋')+mdk(k)+(()=>{ const n=L.filter(q=>q.date.slice(5)===k).length; return n?' <tspan class="t3c">'+n+'箱</tspan>':''; })()+'</tspan>').join('')+'</text>';
       });
       allLab+=labels;
     });
