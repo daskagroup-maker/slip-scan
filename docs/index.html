@@ -318,6 +318,13 @@ form.manual.big button{font-size:20px;padding:0 22px}
 .colrow{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 .colrow .cchip2{min-height:44px;flex:1 0 64px;justify-content:center}
 .edtog{margin-top:6px;min-height:36px;padding:0 12px;border:1.5px dashed var(--ink2,#5B6679);border-radius:10px;background:none;color:var(--ink2,#5B6679);font-size:13px;font-weight:700}
+.edate{min-height:40px;padding:4px 8px;border:2px solid var(--line,#ccc);border-radius:10px;background:#fff;color:#14213D;font-size:15px;font-weight:700}
+.szpick .edate{width:100%}
+.edtog.on{border-style:solid;border-color:#1F7A3A;color:#1F7A3A;width:100%}
+.vlab{border:0;cursor:pointer;background:var(--line);font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.vlab small{font-size:9px;font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vlab.lk{background:#14213D!important;color:#FFD60A!important;height:auto!important;min-height:30px;padding:2px 1px}
+.vcol.locked{background:repeating-linear-gradient(45deg,rgba(20,33,61,.06) 0 6px,transparent 6px 12px);border-radius:8px}
 .pkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pkbtn{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink,#14213D);background:var(--tape,#FFD60A);color:#14213D;font-weight:900;font-size:15px}
 .pkbtn.on{background:#fff}
@@ -879,7 +886,7 @@ td.min,th.min{color:var(--ok)}
   </section>
 
   <div class="foot">
-    <span><span id="syncState">連線中…</span> <small id="appVer" style="opacity:.6;margin-left:6px;white-space:nowrap">版本 v117</small></span>
+    <span><span id="syncState">連線中…</span> <small id="appVer" style="opacity:.6;margin-left:6px;white-space:nowrap">版本 v119</small></span>
     <span class="row" style="flex-wrap:wrap;justify-content:flex-end"><button id="install" hidden>安裝到手機</button><button id="csv">匯出 CSV</button><button id="wipe" style="color:var(--stamp);border-color:var(--stamp)">🗑 清除資料</button></span>
   </div>
   <div class="foot">
@@ -1316,16 +1323,32 @@ td.min,th.min{color:var(--ok)}
   function setColor(date,id,w){
     const it=days[date]&&days[date].items.find(i=>i.id===id); if(!it) return;
     const o=orderFor(date,w); if(it.order===o) return; const old=wdOf(it.order);
-    patchItem(date,id,{order:o}); const t=whereIs(it.code);
+    editKeep(date,id,{order:o}); const t=whereIs(it.code);
     say('已改顏色：'+fmtCode(it.code)+' → '+COLNAME(w),'ok'); beep(true);
     bigAlert('✓ 顏色改好了', fmtCode(it.code), (old==='x'?'無貼紙':esc(COLNAME(old)))+' → <b>'+esc(COLNAME(w))+'</b>'+(t?'<br>📍 '+esc(t):''), true);
+  }
+  // 改尺寸／顏色／出貨日：只改資料，箱子留在原本的位置（不重新排）
+  function editKeep(date,id,ch){
+    const d=days[date], it=d&&d.items.find(i=>i.id===id); if(!it) return null;
+    const to=ch.to||date, ns=ch.size!=null?ch.size:it.size, P=placeOf(date,it.size,it.loc);
+    if(P && P.free==null){ const nP=placeOf(to,ns,it.loc); if(!nP || nP.key!==P.key || (to!==date && /^\d/.test(it.loc||''))) it.loc='o:'+P.key; }
+    if(ch.size!=null) it.size=ch.size; if(ch.order!=null) it.order=ch.order;
+    it.ts=Date.now(); it.dv=DEV;
+    if(to!==date){ d.items=d.items.filter(i=>i!==it); if(!d.items.length) delete days[date]; (days[to]||(days[to]={date:to,items:[]})).items.unshift(it); delItem(date,id);
+      const r=sessionList.find(x=>x.code===it.code); if(r) r.date=to; }
+    putItem(to,it); freshId=it.id; render(); return {it,to};
+  }
+  function setDate(date,id,to){
+    if(!to||to===date) return; const r=editKeep(date,id,{to}); if(!r) return; const t=whereIs(r.it.code);
+    say('已改出貨日：'+fmtCode(r.it.code)+' '+md(date)+' → '+md(to),'ok'); beep(true);
+    bigAlert('✓ 出貨日改好了', fmtCode(r.it.code), esc(md(date))+' → <b>'+esc(md(to))+'</b>'+(t?'<br>📍 '+esc(t)+'（位置不變）':''), true);
   }
   let lastSzOpen='', cellEdit='';   // cellEdit：地圖上打開「改尺寸／顏色」的那一張（平常收起來，避免誤觸）   // 正在改尺寸的那一張
   function renderLast(){   // 相機外也看得到：最近登記的 3 張＋位置＋「搬」
     const el=$('lastList'); if(!el) return; const L=sessionList.slice(0,3);
-    el.innerHTML=L.length?'<li class="lh">剛剛登記（尺寸、顏色錯了點左邊 ✎，放錯了按「↔ 搬」）</li>'+L.map(x=>{ const it=itemOf(x.code), live=it&&!it.done, w=live?whereIs(x.code):'', tt=inTime(it), sz=it?it.size:x.size;
+    el.innerHTML=L.length?'<li class="lh">剛剛登記（尺寸・顏色・日期錯了點左邊 ✎，放錯了按「↔ 搬」）</li>'+L.map(x=>{ const it=itemOf(x.code), live=it&&!it.done, w=live?whereIs(x.code):'', tt=inTime(it), sz=it?it.size:x.size;
       const szBtn=live?'<button type="button" class="szfix" data-szopen="'+esc(x.code)+'" style="--c:'+sizeColor(sz)+'" aria-expanded="'+(lastSzOpen===x.code)+'" aria-label="改尺寸或顏色">'+esc(sizeLbl(sz))+' ✎</button>':'';
-      const pick=live&&lastSzOpen===x.code?'<div class="szpick"><div class="pkl">尺寸</div>'+sizes.map(z=>'<button type="button" class="sz" data-setsz="'+esc(x.code)+'|'+esc(z)+'" style="--c:'+sizeColor(z)+'" aria-pressed="'+(z===sz)+'">'+esc(sizeLbl(z))+'</button>').join('')+'<div class="pkl">貼紙顏色</div><div class="colrow">'+colChips(w=>'data-setcol="'+esc(x.code)+'|'+w+'"', wdOf(it.order))+'</div></div>':'';
+      const pick=live&&lastSzOpen===x.code?'<div class="szpick"><div class="pkl">尺寸</div>'+sizes.map(z=>'<button type="button" class="sz" data-setsz="'+esc(x.code)+'|'+esc(z)+'" style="--c:'+sizeColor(z)+'" aria-pressed="'+(z===sz)+'">'+esc(sizeLbl(z))+'</button>').join('')+'<div class="pkl">貼紙顏色</div><div class="colrow">'+colChips(w=>'data-setcol="'+esc(x.code)+'|'+w+'"', wdOf(it.order))+'</div><div class="pkl">出貨日</div><input type="date" class="edate" data-setdate="'+esc(x.code)+'" value="'+(findCode(x.code).find(q=>!gone(q.date,q.item))||{date:x.date}).date+'" aria-label="出貨日"><button type="button" class="edtog on" data-szopen="'+esc(x.code)+'">✓ 改好了，收起來</button></div>':'';
       return '<li class="'+(pick?'open':'')+'"><div class="lrow">'+szBtn+'<div class="lc"><b>'+esc(fmtCode(x.code))+'</b>'+(tt?'<span class="rtm">🕒 '+esc(tt)+'</span>':'')+'<div class="lw">'+(w?'📍 '+esc(w):esc(md(x.date)))+'</div></div>'+(live&&canMapPick()?'<button type="button" class="mvbtn" data-mvcode="'+esc(x.code)+'">↔ 搬</button>':'')+'</div>'+pick+'</li>'; }).join(''):'';
   }
   function renderRecent(){ renderLast();
@@ -1893,20 +1916,23 @@ td.min,th.min{color:var(--ok)}
   }
   /* 每格一色、往上疊（照現場手繪）：同顏色那疊還沒滿 → 疊上去；滿了 → 旁邊空的一格；新顏色 → 第一個空格 */
   const pileMode=()=>byColor() && STK()>1;
+  // 專用列（一整柱只放一種商品）：自動排位置時跳過，只有「指定位置」或「↔ 搬」才會放進去
+  function lockOf(lane,r){ const L=layout.lock||{}, k=lane+'|'+r; return Object.prototype.hasOwnProperty.call(L,k)?L[k]:null; }
   function pileSpot(lane,limit,w,exceptId,onlyOld){
     const stk=STK(), G=CAP(), L=lix().get(lane), P=new Map();   // 'r|g' → {w, lv:Set}
     if(L) L.forEach((R,row)=>R.ids.forEach((idx,id)=>{ if(id===exceptId) return; const g=gOf(idx), k=row+'|'+g; let p=P.get(k); if(!p) P.set(k,p={r:row,g,w:R.cw?R.cw.get(id):R.w,lv:new Set()}); p.lv.add(lvOf(idx)); }));
     const capH=layout.pileMix?stk:stkOf(String(w).split('|')[1]);   // 這個尺寸可以疊幾箱
     const freeLv=p=>{ for(let l=1;l<=capH;l++) if(!p.lv.has(l)) return l; return 0; };
     const K=k=>layout.pileMix?String(k).split('|')[0]:String(k);   // 歸貨照尺寸分：同顏色＋同尺寸才疊在一起
-    const mine=[...P.values()].filter(p=>K(p.w)===K(w) && (!limit||p.r<=limit)).sort((a,b)=>a.r-b.r||a.g-b.g);
+    const lk=r=>lockOf(lane,r)!=null;
+    const mine=[...P.values()].filter(p=>K(p.w)===K(w) && !lk(p.r) && (!limit||p.r<=limit)).sort((a,b)=>a.r-b.r||a.g-b.g);
     for(const p of mine){ const l=freeLv(p); if(l) return {row:p.r, idx:(p.g-1)*stk+l}; }
     if(onlyOld) return null;
-    const empty=(r,g)=>!P.has(r+'|'+g);
+    const empty=(r,g)=>!lk(r) && !P.has(r+'|'+g);
     if(mine.length){ const last=mine[mine.length-1];   // 接在同顏色旁邊
       for(let d=1; d<G; d++) for(const g of [last.g+d,last.g-d]) if(g>=1&&g<=G&&empty(last.r,g)) return {row:last.r, idx:(g-1)*stk+1}; }
     const maxR=Math.max(0,...[...P.values()].map(p=>p.r));
-    for(let r=1; r<=maxR+1; r++){ if(limit && r>limit) return null; for(let g=1; g<=G; g++) if(empty(r,g)) return {row:r, idx:(g-1)*stk+1}; }
+    for(let r=1; r<=maxR+1+Object.keys(layout.lock||{}).length; r++){ if(limit && r>limit) return null; for(let g=1; g<=G; g++) if(empty(r,g)) return {row:r, idx:(g-1)*stk+1}; }
     return null;
   }
   const previewSpot=(date,size,loc,order)=>allocSpot(date,size,loc,order,'__preview__');
@@ -1947,7 +1973,7 @@ td.min,th.min{color:var(--ok)}
   function saveLayout(){
     slotCache.clear(); LIX=null;
     try{ localStorage.setItem('slipLayout', JSON.stringify(layout)); }catch(_){}
-    if(mode==='db' && rtdb) rtdb.ref(ROOT+'/layout').set({rmap:layout.rows.map((_,r)=>rmapOf(r)), names:layout.names||[], rows:layout.rows.map(row=>row.map(k=>(k||[]).join(',')||'-')), subs:(layout.subs||[]).map(x=>x.n+':'+(x.s||[]).join(',')), subDir:layout.subDir||'v', posFrom:layout.posFrom||'in', cap:CAP(), stk:Math.max(1,+layout.stk||1), stkBy:Object.entries(stkBy()).map(([k,n])=>k+':'+n).join(','), compact:autoCompact(), byColor:byColor(), maxRows:MAXR(), anySize:!!layout.anySize, bcv:4, resv:layout.resv||'', cmode:layout.cmode||'dyn'}).catch(()=>{});   // 雲端存字串，空格存 '-'
+    if(mode==='db' && rtdb) rtdb.ref(ROOT+'/layout').set({lock:layout.lock||{}, rmap:layout.rows.map((_,r)=>rmapOf(r)), names:layout.names||[], rows:layout.rows.map(row=>row.map(k=>(k||[]).join(',')||'-')), subs:(layout.subs||[]).map(x=>x.n+':'+(x.s||[]).join(',')), subDir:layout.subDir||'v', posFrom:layout.posFrom||'in', cap:CAP(), stk:Math.max(1,+layout.stk||1), stkBy:Object.entries(stkBy()).map(([k,n])=>k+':'+n).join(','), compact:autoCompact(), byColor:byColor(), maxRows:MAXR(), anySize:!!layout.anySize, bcv:4, resv:layout.resv||'', cmode:layout.cmode||'dyn'}).catch(()=>{});   // 雲端存字串，空格存 '-'
   }
   let mapFilter='all', mapSel=null;
   const autoExp=()=>!$('autoExp') || $('autoExp').checked;
@@ -2103,8 +2129,8 @@ td.min,th.min{color:var(--ok)}
         h+='<div class="varea'+(si===A.i?' insel':'')+'"'+(si===A.i?' id="inSel"':'')+'><div class="vcols">';
         A.cols.forEach(C=>{
           const lbg = C.w==null||C.w==='x' ? 'var(--line)' : 'rgb('+colors[C.w].rgb.join(',')+')';
-          h+='<div class="vcol'+(C.hi?' hi':'')+'"><span class="vlab" style="background:var(--line)">'+C.r+'</span>';
-          const subI=(layout.subs||[]).length?A.i:-1;
+          const subI=(layout.subs||[]).length?A.i:-1, lkName=lockOf(sid+'-'+subI, C.r);
+          h+='<div class="vcol'+(C.hi?' hi':'')+(lkName!=null?' locked':'')+'"><button type="button" class="vlab'+(lkName!=null?' lk':'')+'" data-lockcol="'+sid+'-'+subI+'|'+C.r+'" aria-label="第'+C.r+'列'+(lkName!=null?'（專用：'+esc(lkName||'')+'）':'')+'">'+(lkName!=null?'🔒':'')+C.r+(lkName?'<small>'+esc(lkName)+'</small>':'')+'</button>';
           for(let k=1;k<=A.depth;k++){ const pile=C.R[k];
             const isStk = stickyLoc===sid+'-'+subI && stickyRow===C.r && (!pileMode()||stickyG===k);
             if(mapPick){ const n=pile?pile.length:0, ch=stkOf(n?pile[0].it.size:'');
@@ -2327,7 +2353,7 @@ td.min,th.min{color:var(--ok)}
       if(cellHi){ let hit=null; L.forEach(x=>{ if(x.it.id===cellHi) hit=x; });
         if(hit){ let grp=[hit];
           if(pileMode()){ const ln=laneOnly(hit.date,hit.it.size,hit.it.loc), g=gOf(hit.it.idx); grp=L.filter(x=>x.it.row===hit.it.row && gOf(x.it.idx)===g && laneOnly(x.date,x.it.size,x.it.loc)===ln).sort((a,b)=>(b.it.idx||0)-(a.it.idx||0)); }
-          out+='<div id="cellCard">'+(grp.length>1?'<p class="dgrp" style="margin:8px 0 4px"><b>第 '+hit.it.row+' 列・第 '+gOf(hit.it.idx)+' 格</b>　這一疊 '+grp.length+' 箱（最上面在前）</p>':'')+'<ul class="list">'+grp.map(x=>'<li class="slip'+(x===hit?' foundli':'')+'" style="--c:'+sizeColor(x.it.size)+'" data-date="'+x.date+'" data-id="'+x.it.id+'"><div><div class="code">'+esc(fmtCode(x.it.code))+'</div><div class="meta"><b>📍 '+esc(locText(x.date,x.it.size,x.it.loc,x.it,x.it.order))+'</b><br>出貨 '+md(x.date)+(x.date===TODAY?' <b style="color:var(--stamp)">今天</b>':'')+(x.it.note?'　'+esc(x.it.note):'')+'</div>'+(cellEdit===x.it.id?'<div class="cszrow"><span>尺寸</span>'+sizes.map(z=>'<button type="button" class="sz" data-act="size" data-s="'+esc(z)+'" style="--c:'+sizeColor(z)+'" aria-pressed="'+(z===x.it.size)+'">'+esc(sizeLbl(z))+'</button>').join('')+'</div><div class="cszrow"><span>顏色</span>'+colChips(w=>'data-act="color" data-w="'+w+'"', wdOf(x.it.order))+'</div>':'<button type="button" class="edtog" data-act="edtog">✎ 改尺寸／顏色</button>')+'</div><div style="display:flex;flex-direction:column;gap:4px"><button class="donebtn" data-act="done">拿走／出貨</button><span style="display:flex;gap:4px"><button class="donebtn" data-act="up" aria-label="往前" style="flex:1">▲</button><button class="donebtn" data-act="down" aria-label="往後" style="flex:1">▼</button></span><button class="donebtn" data-act="loc" style="border-color:var(--carbon);color:var(--carbon)">↔ 搬到別格</button></div></li>').join('')+'</ul></div>'; } }
+          out+='<div id="cellCard">'+(grp.length>1?'<p class="dgrp" style="margin:8px 0 4px"><b>第 '+hit.it.row+' 列・第 '+gOf(hit.it.idx)+' 格</b>　這一疊 '+grp.length+' 箱（最上面在前）</p>':'')+'<ul class="list">'+grp.map(x=>'<li class="slip'+(x===hit?' foundli':'')+'" style="--c:'+sizeColor(x.it.size)+'" data-date="'+x.date+'" data-id="'+x.it.id+'"><div><div class="code">'+esc(fmtCode(x.it.code))+'</div><div class="meta"><b>📍 '+esc(locText(x.date,x.it.size,x.it.loc,x.it,x.it.order))+'</b><br>出貨 '+md(x.date)+(x.date===TODAY?' <b style="color:var(--stamp)">今天</b>':'')+(x.it.note?'　'+esc(x.it.note):'')+'</div>'+(cellEdit===x.it.id?'<div class="cszrow"><span>尺寸</span>'+sizes.map(z=>'<button type="button" class="sz" data-act="size" data-s="'+esc(z)+'" style="--c:'+sizeColor(z)+'" aria-pressed="'+(z===x.it.size)+'">'+esc(sizeLbl(z))+'</button>').join('')+'</div><div class="cszrow"><span>顏色</span>'+colChips(w=>'data-act="color" data-w="'+w+'"', wdOf(x.it.order))+'</div><div class="cszrow"><span>出貨日</span><input type="date" class="edate" data-act="edate" value="'+x.date+'" aria-label="出貨日"></div><button type="button" class="edtog on" data-act="edtog">✓ 改好了，收起來</button>':'<button type="button" class="edtog" data-act="edtog">✎ 改尺寸／顏色／日期</button>')+'</div><div style="display:flex;flex-direction:column;gap:4px"><button class="donebtn" data-act="done">拿走／出貨</button><span style="display:flex;gap:4px"><button class="donebtn" data-act="up" aria-label="往前" style="flex:1">▲</button><button class="donebtn" data-act="down" aria-label="往後" style="flex:1">▼</button></span><button class="donebtn" data-act="loc" style="border-color:var(--carbon);color:var(--carbon)">↔ 搬到別格</button></div></li>').join('')+'</ul></div>'; } }
       else out+='<p class="meta">點任何一格，看是哪一張傳票。</p>';
       $('mapCell').innerHTML=out;
       if(si>=0 && $('inSel')) setTimeout(()=>$('inSel').scrollIntoView({block:'nearest',behavior:'smooth'}),60);
@@ -2478,6 +2504,10 @@ td.min,th.min{color:var(--ok)}
     if(pickSlot(e)) return;
   });
   $('mapCell').addEventListener('click',e=>{
+    const lc=e.target.closest('[data-lockcol]'); if(lc){ e.stopImmediatePropagation(); const [lane,r]=lc.dataset.lockcol.split('|'), cur=lockOf(lane,+r);
+      if(cur!=null){ if(!confirm('第 '+r+' 列取消專用'+(cur?'（'+cur+'）':'')+'？\n之後自動排位置也會放進這一列。')) return; layout.lock=Object.assign({},layout.lock); delete layout.lock[lane+'|'+r]; }
+      else { const n=prompt('第 '+r+' 列設成專用（一整柱只放一種商品）\n自動排位置不會放進來，只有「指定位置」或「↔ 搬」才會放。\n\n商品名稱（可以空白）：',''); if(n===null) return; layout.lock=Object.assign({},layout.lock,{[lane+'|'+r]:n.trim().slice(0,12)}); }
+      saveLayout(); renderMap(); say(cur!=null?'第 '+r+' 列已取消專用':'第 '+r+' 列已設成專用','ok'); return; }
     const mp=e.target.closest('[data-mappick]'); if(mp){ e.stopImmediatePropagation(); mapPick=!mapPick; mapMove=null; cellHi=null; renderMap(); return; }
     const sl=e.target.closest('[data-setloc]'); if(sl){ e.stopImmediatePropagation(); if(mapMove) doMove(sl.dataset.setloc); else setFromMap(sl.dataset.setloc); return; }
     const ad=e.target.closest('[data-addsub]'); if(ad){ e.stopImmediatePropagation(); insertSub(+ad.dataset.addsub); return; } const c=e.target.closest('[data-cell]'); if(!c) return; e.stopImmediatePropagation(); const i=c.dataset.cell.indexOf('|'); cellHi=c.dataset.cell.slice(i+1); renderMap(); setTimeout(()=>{ const k=$('cellCard'); if(k) k.scrollIntoView({block:'nearest',behavior:'smooth'}); },50); }, true);
@@ -2603,12 +2633,12 @@ td.min,th.min{color:var(--ok)}
   /* ---------- events ---------- */
   document.addEventListener('click',e=>{
     const so=e.target.closest('[data-szopen]'); if(so){ e.preventDefault(); lastSzOpen=lastSzOpen===so.dataset.szopen?'':so.dataset.szopen; renderLast(); return; }
-    const sc=e.target.closest('[data-setcol]'); if(sc){ e.preventDefault(); e.stopPropagation(); const [code,w]=sc.dataset.setcol.split('|'); lastSzOpen='';
+    const sc=e.target.closest('[data-setcol]'); if(sc){ e.preventDefault(); e.stopPropagation(); const [code,w]=sc.dataset.setcol.split('|');
       const h=findCode(code).find(q=>!gone(q.date,q.item)); if(h) setColor(h.date,h.item.id,+w); renderRecent(); return; }
-    const ss=e.target.closest('[data-setsz]'); if(ss){ e.preventDefault(); e.stopPropagation(); const [code,z]=ss.dataset.setsz.split('|'); lastSzOpen='';
+    const ss=e.target.closest('[data-setsz]'); if(ss){ e.preventDefault(); e.stopPropagation(); const [code,z]=ss.dataset.setsz.split('|');
       const h=findCode(code).find(q=>!gone(q.date,q.item)); if(!h){ renderLast(); return; }
       if(h.item.size===z){ renderLast(); return; }
-      const old=h.item.size; patchItem(h.date,h.item.id,{size:z}); const r=sessionList.find(x=>x.code===code); if(r) r.size=z; renderRecent();
+      const old=h.item.size; editKeep(h.date,h.item.id,{size:z}); const r=sessionList.find(x=>x.code===code); if(r) r.size=z; renderRecent();
       const t=whereIs(code); say('已改尺寸：'+fmtCode(code)+' '+sizeLbl(old)+' → '+sizeLbl(z)+(t?'（'+t+'）':''),'ok'); beep(true);
       bigAlert('✓ 尺寸改好了', fmtCode(code), esc(sizeLbl(old))+' → <b>'+esc(sizeLbl(z))+'</b>'+(t?'<br>📍 '+esc(t):''), true); return; }
   }, true);
@@ -2690,9 +2720,9 @@ td.min,th.min{color:var(--ok)}
     else if(a==='done'){ setDone(li.dataset.date, li.dataset.id, true); say('已出貨：'+fmtCode((days[li.dataset.date].items.find(i=>i.id===li.dataset.id)||{}).code||''),'ok'); }
     else if(a==='undone'){ setDone(li.dataset.date, li.dataset.id, false); }
     else if(a==='edtog'){ cellEdit=cellEdit===li.dataset.id?'':li.dataset.id; renderMap(); }
-    else if(a==='color'){ cellEdit=''; setColor(li.dataset.date, li.dataset.id, +b.dataset.w); }
-    else if(a==='size'){ cellEdit=''; const it0=days[li.dataset.date]&&days[li.dataset.date].items.find(i=>i.id===li.dataset.id); if(!it0||it0.size===b.dataset.s) return; const old=it0.size;
-      patchItem(li.dataset.date,li.dataset.id,{size:b.dataset.s}); const t=whereIs(it0.code); say('已改尺寸：'+fmtCode(it0.code)+' '+sizeLbl(old)+' → '+sizeLbl(b.dataset.s),'ok'); beep(true);
+    else if(a==='color'){ setColor(li.dataset.date, li.dataset.id, +b.dataset.w); }
+    else if(a==='size'){ const it0=days[li.dataset.date]&&days[li.dataset.date].items.find(i=>i.id===li.dataset.id); if(!it0||it0.size===b.dataset.s) return; const old=it0.size;
+      editKeep(li.dataset.date,li.dataset.id,{size:b.dataset.s}); const t=whereIs(it0.code); say('已改尺寸：'+fmtCode(it0.code)+' '+sizeLbl(old)+' → '+sizeLbl(b.dataset.s),'ok'); beep(true);
       bigAlert('✓ 尺寸改好了', fmtCode(it0.code), esc(sizeLbl(old))+' → <b>'+esc(sizeLbl(b.dataset.s))+'</b>'+(t?'<br>📍 '+esc(t):''), true); }
   });
   document.addEventListener('input',e=>{
@@ -2706,6 +2736,8 @@ td.min,th.min{color:var(--ok)}
       if(v!==''){ const x=parse(li.dataset.date); while(x.getDay()!==+v) x.setDate(x.getDate()-1); o=ymd(x); }
       patchItem(li.dataset.date, li.dataset.id, {order:o}); say(v===''?'已清除貼紙顏色':'貼紙改為 '+COLNAME(+v),'ok'); return; }
     if(d.act==='order'){ const li=e.target.closest('.slip'); patchItem(li.dataset.date, li.dataset.id, {order:e.target.value||''}); say(e.target.value?'訂貨日改為 '+md(e.target.value):'已清除訂貨日','ok'); return; }
+    if(d.act==='edate'){ const li=e.target.closest('.slip'); if(li) setDate(li.dataset.date, li.dataset.id, e.target.value); return; }
+    if(e.target.dataset && e.target.dataset.setdate){ const h=findCode(e.target.dataset.setdate).find(q=>!gone(q.date,q.item)); if(h) setDate(h.date,h.item.id,e.target.value); renderRecent(); return; }
     if(d.act==='move'){ const li=e.target.closest('.slip'); const to=e.target.value; moveItem(li.dataset.date,li.dataset.id,to); if(to) go(to); }
   });
   document.addEventListener('focusout',e=>{ if(e.target.dataset&&e.target.dataset.act==='note') setTimeout(render,0); });
