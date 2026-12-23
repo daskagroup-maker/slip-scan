@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>傳票掃描入庫</title>
 <meta name="theme-color" content="#2E4A8B">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="傳票掃描">
@@ -84,6 +85,29 @@ input[type=date],input[type=month]{flex:1;min-width:0;padding:8px 10px;border:1p
 .scanbtn.look{background:var(--ink);color:var(--paper)}
 .scanbtn svg{width:26px;height:26px}
 .alt{display:flex;gap:8px;margin-top:8px}
+td.mdone,th.mdone{color:var(--ink2);font-weight:700}
+td.min,th.min{color:#1f7a3a;font-weight:900}
+.maptabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 6px 8px}
+.maptabs button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;color:var(--ink)}
+.maptabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.maptabs button b{margin-left:4px}
+.rpcols{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.rpcol{display:flex;flex-direction:column;gap:5px;flex:1;max-width:140px}
+.rph{text-align:center;font-weight:900;font-size:15px}
+.rpcol button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:15px;color:var(--ink)}
+.rpcol button b{font-size:17px}
+.rpcol button small{font-size:13px;color:var(--ink2)}
+.rpcol button.some{background:#e8eef6}
+.rpcol button.full{background:#d5dbe3;opacity:.6}
+.rpcol button.on{background:var(--ink);color:var(--paper)}
+.rpcol button.on small{color:var(--paper)}
+.lprow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;padding:6px 0 !important;min-height:56px}
+.lprow button b{font-size:13px;opacity:.6}
+.lprow button small{font-size:15px;font-weight:900}
+.lprow button small.e{opacity:.35}
+form.manual.big{margin:14px 0 10px}
+form.manual.big input{font-size:24px;padding:16px 14px;letter-spacing:1px}
+form.manual.big button{font-size:20px;padding:0 22px}
 .alt button{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px}
 .manual{display:flex;gap:8px;margin-top:8px}
 .manual input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-variant-numeric:tabular-nums}
@@ -141,6 +165,10 @@ input[type=date],input[type=month]{flex:1;min-width:0;padding:8px 10px;border:1p
 .slot .subn small{font-weight:400;color:var(--ink2);margin-left:3px;font-size:10px}
 .slot .subd{font-size:12px;font-variant-numeric:tabular-nums}
 .dgrp{margin:12px 0 6px;font-size:15px}
+.rowdet>summary{cursor:pointer;list-style:none}
+.rowdet>summary::before{content:'▶ ';font-size:12px}
+.rowdet[open]>summary::before{content:'▼ '}
+.subsum{font-size:10px;color:var(--ink2);line-height:1.2;margin-top:2px;text-align:center}
 .slot .subs{display:grid;grid-template-columns:repeat(var(--n),1fr);border-top:1px solid var(--line);flex:1}
 .slot .subs .sub{border-top:0;border-left:1px solid var(--line);align-items:center;text-align:center;padding:4px 2px;min-height:90px;justify-content:flex-start}
 .slot .subs .sub:first-child{border-left:0}
@@ -155,6 +183,7 @@ input[type=date],input[type=month]{flex:1;min-width:0;padding:8px 10px;border:1p
 .rowln{position:relative;display:flex;align-items:center;gap:3px;width:100%;height:16px;margin-top:2px;font-size:10px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--cb) 22%,transparent);border-left:4px solid var(--cb);border-radius:2px}
 .rowln b{position:relative;z-index:1;min-width:12px;text-align:center;font-weight:900}
 .rowln i{position:absolute;left:0;top:0;bottom:0;background:var(--cb);opacity:.85}
+.rowln u{position:relative;z-index:1;text-decoration:none;font-weight:900;color:#222}
 .rowln em{position:relative;z-index:1;font-style:normal;font-weight:700;margin-left:auto;padding-right:2px}
 .rowln.t{outline:2px solid var(--stamp);outline-offset:-1px}
 .slot .subs.h{display:block}
@@ -165,10 +194,181 @@ input[type=date],input[type=month]{flex:1;min-width:0;padding:8px 10px;border:1p
 .slot.sel{outline:3px solid var(--ink);outline-offset:1px}
 .whedit{display:flex;flex-direction:column;gap:6px}
 .ledit{display:flex;align-items:center;gap:8px;font-size:16px}
+.ledit .resv{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 100%;width:auto;color:inherit}
+.resv label{display:flex;align-items:center;gap:2px;border-radius:8px;padding:2px 4px;color:#222;font-weight:900;font-size:14px}
+.resv input{width:2.6em;padding:4px;border:1px solid rgba(0,0,0,.2);border-radius:6px;font-size:15px}
 .ledit span{width:5.5em;flex:none;color:var(--ink2)}
 .ledit input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:17px;color:var(--ink)}
 .slot.edit textarea{width:100%;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px;text-align:center;background:var(--card);color:var(--ink);resize:none}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.2);vertical-align:-1px;margin-right:2px;font-style:normal}
+.mapgo{display:inline-block;margin-top:8px;border:2px solid var(--carbon);color:var(--carbon);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+.findcard .mapgo{margin:0 12px 10px}
+.vstrip{display:flex;flex-direction:column;gap:3px;margin-top:8px;max-width:340px}
+.vstrip>b{font-size:14px;margin-bottom:2px}
+.vs{display:flex;align-items:center;gap:6px;min-height:26px;border:1px solid rgba(0,0,0,.35);border-radius:6px;padding:0 8px;font-size:14px}
+.vs span{font-weight:900;min-width:1.4em}
+.vs i{font-style:normal}
+.vs.on{background:rgba(0,0,0,.18)}
+.vs.me{background:#d00;color:#fff;border-color:#d00;font-weight:900;min-height:32px}
+.strip{display:flex;align-items:center;gap:2px;margin-top:6px;flex-wrap:wrap}
+.strip span{font-size:13px;font-weight:700;margin-right:4px}
+.strip i{width:14px;height:20px;border-radius:3px;border:1px solid rgba(0,0,0,.35);font-style:normal;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.strip i.on{background:rgba(0,0,0,.25)}
+.strip i.me{background:#d00;color:#fff;border-color:#d00;width:20px}
+.mapsum{font-size:15px;margin:6px 2px;line-height:1.5}
+.mapwarn{background:#FFF4D6;border:2px solid #B7791F;color:#5A4300;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px}
+.mapwarn .meta{color:#5A4300}
+.nwd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nwd button{border:2px solid #B7791F;background:#fff;color:#5A4300;border-radius:10px;padding:8px 12px;font-weight:900;font-size:15px}
+.mapbanner{position:sticky;top:0;z-index:5;background:#ffd60a;color:#111;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:16px}
+.slot.found{border-color:#ffb300!important;box-shadow:0 0 0 4px #ffd60a;animation:fpulse 1s ease-in-out 3}
+@keyframes fpulse{50%{box-shadow:0 0 0 9px rgba(255,214,10,.35)}}
+@media (prefers-reduced-motion:reduce){.slot.found{animation:none}}
+.rowln.hi{outline:3px solid #ff9500;outline-offset:0;z-index:2}
+.rowln.hi::after{content:"◀";position:absolute;right:-12px;color:#ff9500;font-size:12px}
+.slip.foundli{outline:4px solid #ffd60a;outline-offset:-1px;background:#fffbe6}
+.slot2{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:118px;padding:16px 6px 8px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.slot2.empty{background:var(--paper);opacity:.7}
+.slot2 .sn{position:absolute;left:6px;top:3px;font-size:12px;color:var(--ink2);font-weight:700}
+.slot2 .tbadge{position:absolute;right:4px;top:3px;font-size:10px;font-weight:900;color:#fff;background:var(--stamp);border-radius:6px;padding:0 4px}
+.slot2 .sd{display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.25;color:var(--ink2)}
+.slot2 .sd span.on{color:var(--ink);font-weight:900}
+.slot2 .sd b{color:var(--carbon)}
+.slot2 .sc{font-size:24px;font-weight:900;line-height:1.1}
+.slot2 .sc small{font-size:12px;font-weight:700}
+.cbarS{display:flex;width:100%;height:8px;border-radius:4px;overflow:hidden;border:1px solid rgba(0,0,0,.15)}
+.cbarS i{display:block;height:100%}
+.slot2 .szs{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.slot2 .szs i{font-style:normal;font-size:10px;font-weight:900;color:#fff;border-radius:4px;padding:0 4px}
+.slot2.today{border-color:var(--stamp);box-shadow:inset 0 0 0 2px var(--stamp)}
+.slot2.sel{outline:3px solid var(--ink);outline-offset:2px}
+.slot2.found{border-color:#ffb300!important;box-shadow:0 0 0 4px #ffd60a;animation:fpulse 1s ease-in-out 3}
+.inhead{font-size:17px;margin:12px 0 4px}
+.inlegend{font-size:12px;color:var(--ink2);margin-bottom:6px}
+.lg2{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px;border:1px solid var(--line)}
+.lg2.t{box-shadow:inset 0 0 0 2px var(--stamp)} .lg2.f{background:#ffd60a}
+.inblk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.inblk.insel{border:2px solid var(--ink)}
+.inbh{display:flex;align-items:center;gap:6px;font-size:16px;margin-bottom:6px}
+.locmini{display:inline-flex;gap:2px}
+.locmini i{display:block;width:10px;height:14px;border:1.5px solid var(--ink2);border-radius:2px}
+.locmini i.on{background:var(--ink);border-color:var(--ink)}
+.ingrid{display:flex;flex-direction:column;gap:3px}
+.inrow{display:grid;grid-template-columns:38px repeat(var(--cap),1fr);gap:2px;align-items:center}
+.inrow.hi{outline:2px solid #ff9500;outline-offset:1px;border-radius:4px}
+.inlab{height:22px;border-radius:4px;font-size:12px;font-weight:900;color:#222;display:flex;align-items:center;justify-content:center;gap:2px;line-height:1}
+.inlab small{font-size:9px;font-weight:700}
+.ic{height:22px;border:1px dashed var(--line);border-radius:3px;min-width:0;padding:0;font-size:9px;font-weight:700;color:rgba(0,0,0,.55);background:transparent}
+.ic.full{border:1px solid rgba(0,0,0,.25)}
+.ic.t{box-shadow:inset 0 0 0 2px var(--stamp)}
+.ic.f{outline:3px solid #ff9500;outline-offset:0;z-index:1;animation:fpulse 1s ease-in-out 4}
+.ic.sel{outline:3px solid var(--ink);outline-offset:0;z-index:1}
+.w3d{overflow-x:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(#f7f9fc,#eef2f6)}
+.w3d svg{display:block;width:100%;min-width:0;height:auto;font-family:inherit}
+.s3{cursor:pointer}
+.s3.sel .tile{stroke:#1d2a44;stroke-width:1.1}
+.s3.f polygon{animation:f3 1s ease-in-out 4}
+
+@keyframes f3{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.s3.f polygon{animation:none}}
+.daytot{display:flex;flex-wrap:wrap;gap:4px;margin:4px 8px 6px}
+.daytot span{display:flex;align-items:baseline;gap:3px;background:#e8eef6;border-radius:6px;padding:2px 7px;font-size:12px}
+.daytot span b{font-size:15px;margin-left:3px}
+.daytot span{cursor:pointer}
+#dupAlert{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);z-index:9999;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;width:min(88vw,420px)}
+#dupAlert.ok .da-in{background:#1F7A3A}
+.colbtns{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:6px}
+.colbtn{min-height:36px;padding:0 12px;border-radius:10px;border:2px solid var(--ink,#14213D);background:#fff;color:var(--ink,#14213D);font-weight:800;font-size:14px}
+.colbtn[data-addcol]{background:var(--tape,#FFD60A)}
+.mvbtn{margin-left:8px;min-height:32px;padding:0 12px;border-radius:9px;border:2px solid var(--ink,#14213D);background:var(--tape,#FFD60A);color:#14213D;font-weight:900;font-size:14px}
+.mvhint{background:#DDF3E4}
+.ic.pk.cur{animation:curblink 1s steps(2) infinite;outline:4px solid #C8372D;outline-offset:-2px}
+@keyframes curblink{50%{outline-color:transparent}}
+@media (prefers-reduced-motion: reduce){ .ic.pk.cur{animation:none} }
+.lastlist{list-style:none;margin:6px 0 10px;padding:0}
+.lastlist li{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:#fff;border:2px solid var(--ink,#14213D)}
+.lastlist li.lh{border:0;background:none;padding:0 2px;font-size:13px;font-weight:800;color:var(--ink,#14213D);opacity:.8}
+.lastlist .lc{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+.lastlist .lc b{font-size:16px;white-space:nowrap}
+.lastlist .lw{font-size:14px;font-weight:700;margin-top:2px}
+.lastlist .rtm{margin-left:6px;font-size:13px;opacity:.75;font-weight:700}
+.lastlist .mvbtn{flex:none;min-height:44px;font-size:15px}
+.lastlist .lrow{display:flex;align-items:center;gap:8px;width:100%}
+.lastlist li{flex-wrap:wrap}
+.szfix{flex:none;min-width:58px;min-height:44px;padding:0 8px;border-radius:10px;border:2px solid var(--c,#8A93A3);background:var(--c,#8A93A3);color:#fff;font-weight:900;font-size:14px}
+.szpick{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line,#ccc)}
+.szpick .sz{min-height:44px;flex:1 0 64px}
+.wpq{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.wpq button{flex:1;min-height:40px;border:2px solid var(--ink,#14213D);border-radius:10px;background:#fff;color:var(--ink,#14213D);font-weight:800}
+.wplist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin-bottom:8px}
+.wprow{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border:2px solid var(--line,#ccc);border-radius:10px;font-variant-numeric:tabular-nums}
+.wprow.on{border-color:#C8372D;background:#FBE9E7}
+.wprow input{width:22px;height:22px}
+.wprow span{margin-left:auto;font-weight:700}
+.wprow em{font-style:normal;font-weight:500;font-size:13px;opacity:.75}
+.wpgo{width:100%;min-height:52px;border:0;border-radius:12px;background:#C8372D;color:#fff;font-weight:900;font-size:17px}
+.wpgo:disabled{background:#C9CED6;color:#5B6679}
+.pkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pkbtn{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink,#14213D);background:var(--tape,#FFD60A);color:#14213D;font-weight:900;font-size:15px}
+.pkbtn.on{background:#fff}
+.pkhint{margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:#FFF6C2;border:2px dashed #14213D;font-weight:700;font-size:14px;line-height:1.5;color:#14213D}
+.ic.pk{border:2px dashed #8A94A6;background:#fff;color:#14213D;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ic.pk.some{border:2px solid #14213D;color:#14213D;text-shadow:0 0 3px #fff,0 0 3px #fff}.ic.pk.some small{font-weight:900;font-size:10px;line-height:1.1}.ic.pk.full2::after{content:'滿';position:absolute;top:-6px;right:-6px;background:#C8372D;color:#fff;font-size:10px;font-weight:900;border-radius:8px;padding:1px 4px;text-shadow:none}.ic.pk{position:relative}
+.ic.stk{outline:4px solid #FFD60A;outline-offset:-2px;box-shadow:0 0 0 2px #14213D}
+#dupAlert.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#dupAlert .da-in{background:#C8372D;color:#fff;border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#dupAlert .da-t{font-size:26px;font-weight:900}
+#dupAlert .da-c{font-size:22px;font-weight:900;letter-spacing:.04em;margin:6px 0;font-variant-numeric:tabular-nums}
+#dupAlert .da-s{font-size:16px;font-weight:700;line-height:1.5;opacity:.95}
+@media (prefers-reduced-motion: reduce){ #dupAlert{transition:none} }
+.gunbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#E4F2E8;color:#1F5E33;font-weight:700;font-size:15px}
+.gunbar .gdot{width:10px;height:10px;border-radius:50%;background:#1F7A3A;box-shadow:0 0 0 0 rgba(31,122,58,.5);animation:gpulse 2s infinite}
+@keyframes gpulse{70%{box-shadow:0 0 0 8px rgba(31,122,58,0)}100%{box-shadow:0 0 0 0 rgba(31,122,58,0)}}
+@media (prefers-reduced-motion: reduce){ .gunbar .gdot{animation:none} }
+.tloc{margin-top:6px;padding:6px 10px;border-radius:8px;background:#ffd60a;color:#1d2a44;font-weight:900;font-size:1.05em;line-height:1.3}
+#recent li{flex-wrap:wrap}
+#recent .rtm{font-size:13px;font-weight:700;color:var(--ink);opacity:.75;margin-left:6px;font-variant-numeric:tabular-nums}
+#recent .rloc{flex:0 0 100%;font-size:14px;font-weight:700;color:var(--ink);margin-top:2px}
+.stkd{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;margin-top:4px}
+.stkd button{padding:3px 10px;border:1px solid rgba(0,0,0,.3);border-radius:999px;background:#fff;font-size:14px;color:#222}
+.stkd button.on{background:#1d2a44;color:#fff;border-color:#1d2a44}
+.miswarn{display:block;line-height:1.7;margin:6px 8px;padding:8px 10px;border-radius:8px;background:#fff4d6;color:#7a4b00;font-size:14px}
+.daytot span.on{background:var(--ink);color:var(--paper)}
+.daytot span.t{background:#fde3e1;color:#c8372d}
+.t3c{font-weight:900;fill:#1d2a44}
+.t3n{font-size:5px;font-weight:900;text-anchor:middle;fill:#1d2a44;paint-order:stroke;stroke:#fff;stroke-width:1.2px}
+.t3t{font-size:3px;font-weight:900;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#c8372d;stroke-width:1.4px}
+.t3d{font-size:2.9px;fill:#8a93a3;font-weight:700;text-anchor:middle}
+.t3d .on{fill:#1d2a44;font-weight:900}
+.t3d .t3no{font-size:3.2px;fill:#1d2a44;font-weight:900}
+.t3a{font-size:2.6px;fill:#8a93a3;text-anchor:middle;letter-spacing:1px}
+.t3r{font-size:3.6px;fill:#1d2a44;font-weight:900;text-anchor:end;paint-order:stroke;stroke:#fff;stroke-width:.8px}
+.l3{cursor:pointer}
+.lane3d{display:block;width:100%;height:auto;font-family:inherit}
+.c3{cursor:pointer}
+.c3.hit polygon{fill:rgba(0,0,0,0);stroke:none}
+.c3.f polygon{animation:f3 1s ease-in-out 5}
+.t4n{font-size:2.2px;font-weight:900;text-anchor:middle;fill:rgba(0,0,0,.6)}
+.t4l{font-size:2.8px;font-weight:900;text-anchor:middle;fill:#222}
+.t5a{font-size:2.6px;fill:#8a93a3;text-anchor:middle;font-weight:700}
+.t5l{font-size:2.4px;font-weight:900;text-anchor:middle;fill:#222}
+.t5c{font-size:1.7px;font-weight:700;text-anchor:middle;fill:#222}
+.t5n{font-size:2.6px;font-weight:900;text-anchor:middle;fill:#1d2a44}
+.t5n.on{fill:#c8372d}
+.vmap{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 0}
+.vadd{flex:0 0 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0 2px;border:2px dashed var(--line);border-radius:8px;background:transparent;color:var(--ink2);font-size:12px;line-height:1.2;padding:6px 0}
+.vadd b{font-size:18px}
+.vaisle{flex:0 0 26px;display:flex;align-items:center;justify-content:center;border-left:2px dashed var(--line);border-right:2px dashed var(--line);margin:0 3px;color:var(--ink2);font-weight:700}
+.varea{flex:1 0 auto;min-width:0;display:flex;flex-direction:column;align-items:center;border-radius:10px;padding:4px}
+.varea.insel{outline:2px solid var(--ink)}
+.vcols{display:flex;gap:3px;width:100%}
+.vcol{display:flex;flex-direction:column;gap:3px;flex:1 0 26px;min-width:26px;max-width:34px}
+.vcol.hi{outline:2px solid #ff9500;border-radius:4px}
+.vlab{height:30px;border-radius:5px;font-size:12px;font-weight:900;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.vlab small{font-size:9px}
+.vcol .ic{height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;line-height:1}
+.vcol .ic b{font-size:15px;color:#222}.vcol .ic small{font-size:9px;color:#333}
+.vname{margin-top:6px;text-align:center;font-size:15px;white-space:nowrap}
 .maplegend{align-items:center;display:flex;gap:14px;font-size:13px;color:var(--ink2);margin:8px 2px}
 .maplegend .lg{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
 .maplegend .lg.today{border:2px solid var(--stamp)}
@@ -182,6 +382,8 @@ body.batch .stamp{border-width:4px}
 .bdates{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;zoom:var(--z)}
 .bdates button{flex:none;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:8px 12px;font-size:15px;font-variant-numeric:tabular-nums}
 .bdates button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff;font-weight:900}
+.bcol button[aria-pressed=true]{background:#fff;color:#111}
+.bcol button{border-width:3px!important}
 .blabel{font-size:12px;opacity:.6;zoom:var(--z)}
 .sheet.batchmode #shMore{display:none}
 .locpill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--carbon-soft);color:var(--carbon);font-weight:700}
@@ -309,6 +511,9 @@ body.camOn{overflow:hidden}
 .lpsubs button{flex:1;padding:12px 4px;border:2px solid var(--carbon);color:var(--carbon);border-radius:10px;background:var(--card);font-weight:900;font-size:16px}
 .sticky{display:flex;align-items:center;gap:8px;font-size:15px;zoom:var(--z)}
 .sticky button{border:1px solid currentColor;background:none;color:inherit;border-radius:8px;padding:5px 10px;font-weight:700}
+.sticky{flex-direction:column;align-items:stretch;gap:4px}
+.strow{display:flex;align-items:center;gap:8px}
+.strow.on{background:#ffd60a;color:#111;border-radius:10px;padding:6px 10px}
 .sticky.on{background:#ffd60a;color:#111;border-radius:10px;padding:6px 10px}
 .sticky.light{margin:0 0 10px;color:var(--ink2);zoom:1}
 .pickprog{font-size:18px;font-weight:900;margin:4px 0 8px}
@@ -318,7 +523,7 @@ body.camOn{overflow:hidden}
 .pickleft span{padding:6px 10px;border-radius:10px;font-weight:700;color:#222;font-size:15px}
 .lookup.yes{border:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
 .lookup.no{border:4px solid var(--stamp);background:color-mix(in srgb,var(--stamp) 10%,var(--card))}
-.lookup .verdict{font-size:30px;font-weight:900;line-height:1.2}
+.lookup .verdict{font-size:26px;font-weight:900;line-height:1.2}
 .lookup.yes .verdict{color:var(--ok)} .lookup.no .verdict{color:var(--stamp)}
 .lookup{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .lookup.on{display:block}
@@ -355,11 +560,12 @@ body.camOn{overflow:hidden}
 /* month board */
 .board{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .board table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
-.board th,.board td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.board th,.board td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
 .board th{font-size:13px;color:var(--ink2);font-weight:500;position:sticky;top:0;background:var(--card)}
 .board th.szh{color:var(--c);font-weight:900}
 .board td.d{text-align:left;padding-left:10px;font-weight:700}
-.board td.d small{font-weight:400;color:var(--ink2);margin-left:4px}
+.board td.d small{font-weight:400;color:var(--ink2);margin-left:2px;font-size:11px}
+.board th.mdone,.board th.min{white-space:normal;line-height:1.1;font-size:12px}
 .board tr.past td.d{color:var(--ink2)}
 .board tr.today td.d{color:var(--stamp)}
 .board td button{min-width:34px;border:0;border-radius:6px;padding:3px 6px;background:var(--c);color:var(--onc);font-weight:900}
@@ -388,6 +594,127 @@ body.camOn{overflow:hidden}
 .sheet .cancel{width:100%;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink2);font-size:17px}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:13px;color:var(--ink2);gap:8px}
 .foot button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px}
+
+/* ===== 淺色相機畫面（不用黑底） ===== */
+.cam{background:var(--paper)!important}
+.camtop{background:var(--card)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.camtop button{color:var(--ink)!important;border-color:var(--line)!important}
+.camtop .torch[aria-pressed=true]{background:#ffd60a!important;color:#111!important}
+.steps span{color:var(--ink2)!important}
+.steps span.on{background:var(--ink)!important;color:var(--paper)!important}
+.steps span.done{color:var(--ok)!important}
+.camtop .ttl2{color:var(--ink)}
+.campanel{background:var(--paper)!important;color:var(--ink)!important}
+.guide-in{color:var(--ink)!important;text-shadow:none!important}
+.guide-in .num{background:var(--ink)!important;color:var(--paper)!important}
+.recent li{background:var(--card)!important;border:1px solid var(--line)}
+.bdates:not(.bcol) button{border-color:var(--line)!important}
+.bdates button{color:var(--ink)!important;background:var(--card)!important}
+.bdates button[aria-pressed=true]{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+.blabel{opacity:1!important;color:var(--ink2)}
+.cbar-in{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.cbar-in .sw{border-color:var(--line)!important}
+.cbar-in .sk{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.sticky.on{color:#111}
+
+/* ===== 外觀 v2：倉庫地面標示 =====
+   地面灰（貼紙 7 色才看得準）／深藍墨色／地面黃膠帶只用在「指定位置、正在找」／紅印章只用在「今天出貨」 */
+:root{ --paper:#E7EAED; --card:#FFFFFF; --ink:#14213D; --ink2:#566175; --line:#C9D0D8; --tape:#FFD60A; --ok:#1F7A3A; --carbon:#14213D; --carbon-soft:#DDE3EB; }
+body{letter-spacing:.01em}
+.meta{font-size:13px;color:var(--ink2);font-weight:500}
+/* 第一層切換（登記／查詢）：深色底條，選到的是白色 */
+.mode{background:var(--ink);border:0;border-radius:14px;padding:4px;margin-bottom:14px}
+.mode button{color:rgba(255,255,255,.72);padding:11px 9px;border-radius:10px;font-weight:700;font-size:17px}
+.mode button[aria-pressed=true]{background:#fff;color:var(--ink)}
+/* 第二層切換：安靜的灰底，選到的是白卡 */
+.mode.smode{background:var(--carbon-soft);padding:3px;border-radius:11px;margin:4px 0 12px}
+.mode.smode button{color:var(--ink2);padding:9px;border-radius:8px;font-size:15px;font-weight:700}
+.mode.smode button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line), 0 0 0 1px var(--line)}
+.bhint{background:none;border-left:3px solid var(--line);border-radius:0;padding:2px 0 2px 10px;color:var(--ink2);font-size:13.5px;margin:0 0 12px}
+/* 輸入、選單：白底、沒有陰影、同一種圓角 */
+.manual input,.mfdate,.alt button,.datectl input[type=date],#month{border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.manual input:focus,.mfdate:focus{border-color:var(--ink);outline:0}
+.manual button{border-radius:10px;background:var(--ink);font-size:16px}
+.nav{border:1.5px solid var(--line)!important;border-radius:10px!important;background:#fff!important}
+.check{color:var(--ink);font-size:14px;gap:10px}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+/* 掃描：整頁最主要的按鈕 */
+.scanbtn{background:var(--ink)!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:17px!important;font-size:19px!important;font-weight:900!important;box-shadow:0 3px 0 #0a1226}
+.scanbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1226}
+/* 按鈕只有三種：主要（深藍）、一般（白底深藍框）、拿走（綠） */
+.donebtn{border:1.5px solid var(--ink);color:var(--ink);background:#fff;border-radius:9px;padding:6px 12px;font-size:14px;font-weight:700}
+.donebtn:disabled{opacity:.3}
+[data-act="done"],[data-lookdone]{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.mapgo{border:1.5px solid var(--ink)!important;color:var(--ink)!important;background:#fff!important;border-radius:10px!important;font-weight:700}
+.linkbtn{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+/* 貼紙顏色、尺寸 */
+.cchip{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:7px 8px}
+.cchip[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.cchip i{width:28px;height:28px;border:1.5px solid rgba(20,33,61,.35)}
+/* 指定位置：地面黃膠帶（左邊斜紋）— 全頁唯一的強調 */
+.strow.on,.sticky.on{background:var(--tape);color:#14213D;border-radius:10px;padding:9px 10px 9px 22px;position:relative;overflow:hidden}
+.strow.on::before,.sticky.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(135deg,#14213D 0 6px,var(--tape) 6px 12px)}
+.sticky button{border:1.5px solid currentColor;border-radius:9px;padding:6px 11px;background:rgba(255,255,255,.55)}
+.sticky.light{color:var(--ink2)}
+.sticky.light .strow:not(.on) button{background:#fff;color:var(--ink);border-color:var(--ink)}
+.stkd button.on{background:#14213D;border-color:#14213D}
+/* 查詢結果 */
+.lookup{border:0;border-radius:16px;padding:16px 14px;box-shadow:0 0 0 1.5px var(--line)}
+.lookup .code{font-size:15px;letter-spacing:.06em;color:var(--ink2);font-weight:700}
+.lookup .bd{font-size:36px;letter-spacing:-.01em}
+.lookup .bs{border-radius:10px}
+/* 位置牌：貨架標示 */
+.locbig.plate{display:block;background:var(--ink);color:#fff;border-radius:12px;padding:12px 10px 10px;margin:10px 0;text-align:left;font-size:inherit;font-weight:inherit}
+.psegs{display:flex;flex-wrap:wrap;gap:6px}
+.pseg{background:rgba(255,255,255,.1);border-radius:8px;padding:6px 10px;font-size:19px;font-weight:700;line-height:1.2;white-space:nowrap}
+.pseg b{font-size:1.3em;font-weight:900;color:var(--tape);font-variant-numeric:tabular-nums;margin:0 1px}
+.pseg.p0{background:var(--tape);color:#14213D}
+.pseg.p0 b{color:#14213D}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ptag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 10px}
+.ptag i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+/* 分頁 */
+.tabs{margin:22px 0 12px;border-bottom:2px solid var(--line)}
+.tabs button{font-size:17px;padding:11px 0;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:900}
+/* 地圖 */
+.daytot{margin:6px 0 8px}
+.daytot span{background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:8px;color:var(--ink)}
+.daytot span b{font-variant-numeric:tabular-nums}
+.daytot span.on{background:var(--ink);color:#fff;box-shadow:none}
+.daytot span.t{background:#fff;color:var(--stamp);box-shadow:0 0 0 1.5px var(--stamp)}
+.w3d{background:#F3F5F7;border-radius:12px}
+.maptabs button{border:1.5px solid var(--line);font-weight:700;background:#fff}
+.maptabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.miswarn{background:var(--tape);color:#14213D;border-radius:10px}
+.inlegend{font-size:12.5px}
+.vlab{border-radius:7px!important;font-weight:900}
+.vadd{border-radius:10px}
+.vname b{font-weight:900}
+/* 傳票清單 */
+.slip{border:0;border-left:7px solid var(--c,var(--sx));border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.slip.foundli{outline:0;box-shadow:0 0 0 3px var(--tape);background:#fff}
+.slip .code{letter-spacing:.03em}
+/* 月總覽 */
+.board{border:0;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.board th{font-weight:700}
+.board tr.today td{background:#FDF1EF}
+.board td button{border-radius:7px;min-width:36px;padding:4px 6px}
+td.min,th.min{color:var(--ok)}
+/* 選位置的面板 */
+.lpin{border-radius:20px 20px 0 0;padding-top:10px}
+.lpin::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.lphead{font-size:18px}
+.lprow button{border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.lprow button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.lpauto{border:1.5px dashed var(--ink2);border-radius:10px;color:var(--ink);font-weight:700}
+.rpcol button{border:1.5px solid var(--line);border-radius:10px}
+.rpcol button.some{background:var(--carbon-soft)}
+.rpcol button.on{background:var(--ink);border-color:var(--ink)}
+.foot{border-top:1px solid var(--line);padding-top:14px}
+.foot button{border:1.5px solid var(--line);border-radius:9px;background:#fff}
+.msg.ok{color:var(--ok);font-weight:700} .msg.warn{font-weight:700}
+@media (prefers-reduced-motion: reduce){ .scanbtn:active{transform:none} }
 </style>
 </head>
 <body>
@@ -395,7 +722,7 @@ body.camOn{overflow:hidden}
 
   <div class="mode" role="group" aria-label="模式">
     <button id="mAdd" aria-pressed="true">登記傳票</button>
-    <button id="mLook" aria-pressed="false">揀貨・查詢</button>
+    <button id="mLook" aria-pressed="false">🔍 查詢</button>
   </div>
 
   <div id="pickPanel" hidden>
@@ -411,7 +738,7 @@ body.camOn{overflow:hidden}
       <button id="smEach" aria-pressed="true">逐張判斷</button>
       <button id="smBatch" aria-pressed="false">📦 批次掃描</button>
     </div>
-    <div class="bhint" id="bHint" hidden>把同一天的傳票放一疊 → 選好日期 → 連續掃。換下一疊時在相機畫面直接換日期。</div>
+    <div class="bhint" id="bHint" hidden>把同一天、同顏色的傳票放一疊 → 選好出貨日和貼紙顏色 → 連續掃。換下一疊時在相機畫面直接換。</div>
     <div class="datebar">
       <div class="stamp" id="stamp" aria-hidden="true"><span class="m"></span><span class="d"></span><span class="w"></span></div>
       <div class="datectl">
@@ -424,6 +751,10 @@ body.camOn{overflow:hidden}
         <button class="linkbtn" id="today">回到今天</button>
       </div>
     </div>
+    <div id="bColorMode" hidden>
+      <div class="meta">這批的貼紙顏色（注文日）</div>
+      <div class="cchips" id="bColors"></div>
+    </div>
     <div id="bSizeMode" hidden>
       <div class="meta">箱子尺寸</div>
       <div class="mode smode" role="group" aria-label="尺寸">
@@ -435,7 +766,9 @@ body.camOn{overflow:hidden}
     <div class="sizes" id="sizeBar"></div></div>
     <input type="checkbox" id="askEach" checked hidden>
     <div class="sticky light" id="stickyMain"></div>
-    <div class="period"><span>📅 出貨期間</span><input type="date" id="pStart"><span>～</span><input type="date" id="pEnd"></div>
+    <div class="period" hidden style="display:none"><span>📅 出貨期間</span><input type="date" id="pStart"><span>～</span><input type="date" id="pEnd"></div>
+    <label class="check"><input type="checkbox" id="gunOn" checked> 🔫 條碼槍模式（不用點輸入框，直接掃）</label>
+    <label class="check"><input type="checkbox" id="beepOn" checked> 🔊 掃到時嗶一聲（重複或錯誤是「嗶嗶」）</label>
     <label class="check"><input type="checkbox" id="onlyTrack" checked> 只讀追蹤號碼（お問合せNo 12 碼），忽略傳票上其他條碼</label>
     <div id="eachOpts">
     <label class="check"><input type="checkbox" id="ocrDate" checked> 自動讀取傳票上的「発送日」當出貨日</label>
@@ -451,6 +784,7 @@ body.camOn{overflow:hidden}
     </div>
   </div>
 
+  <div class="gunbar" id="gunBar"><span class="gdot"></span><span id="gunTxt">條碼槍待命中：直接掃就會登記</span></div>
   <button class="scanbtn" id="scan">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>
     <span id="scanLbl">用相機掃描</span>
@@ -475,7 +809,7 @@ body.camOn{overflow:hidden}
       <div class="cbar" id="cBar" hidden><div class="cbar-in"><span class="sw" id="cSw"></span><span class="lb" id="cLb"></span><button class="go" id="cGo">取色</button><button class="sk" id="cSk">跳過</button></div></div>
       <div class="camlook" id="camLook"></div>
       <div class="sticky" id="stickyBar"></div>
-      <div id="bPanel" hidden><div class="blabel">這批的出貨日（點一下換）</div><div class="bdates" id="bDates"></div></div>
+      <div id="bPanel" hidden><div class="blabel">這批的出貨日（點一下換）</div><div class="bdates" id="bDates"></div><div class="blabel" style="margin-top:6px">這批的貼紙顏色（點一下換）</div><div class="bdates bcol" id="bColors2"></div></div>
       <ul class="recent" id="recent"></ul>
     </div>
   </div>
@@ -488,10 +822,11 @@ body.camOn{overflow:hidden}
     <button id="addManual">確定</button>
   </form>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <ul class="lastlist" id="lastList"></ul>
 
   <div class="tabs" role="tablist">
-    <button role="tab" id="tabDay" aria-selected="true">當日</button>
-    <button role="tab" id="tabFind" aria-selected="false">🔍 找貨</button>
+    <button role="tab" id="tabDay" aria-selected="false" style="display:none">當日</button>
+    <button role="tab" id="tabFind" aria-selected="false" style="display:none">🔍 找貨</button>
     <button role="tab" id="tabMap" aria-selected="false">📍 地圖</button>
     <button role="tab" id="tabMonth" aria-selected="false">月總覽</button>
   </div>
@@ -519,6 +854,10 @@ body.camOn{overflow:hidden}
     </div>
     <select class="mfdate" id="mfDate" aria-label="出貨日"></select>
     <label class="check"><input type="checkbox" id="autoExp" checked> 出貨日過了就自動從地圖移除（不用按已出貨）</label>
+    <div class="mapsum" id="mapSum"></div>
+    <div class="mapwarn" id="mapWarn" hidden></div>
+    <div class="mapbanner" id="mapBanner" hidden></div>
+    <div class="mode smode" role="group" aria-label="地圖樣式" style="margin-top:6px"><button id="v3d" aria-pressed="true">🧊 3D</button><button id="v2d" aria-pressed="false">平面</button></div>
     <div class="mapwrap" id="map"></div>
     <div class="maplegend"><span><b class="lg today"></b>有今天出貨</span><span>粗體日期＝目前有貨</span><button class="linkbtn" id="mapEditBtn" style="margin-left:auto">✏️ 編輯位置</button></div>
     <div id="mapCell"></div>
@@ -530,8 +869,8 @@ body.camOn{overflow:hidden}
   </section>
 
   <div class="foot">
-    <span id="syncState">連線中…</span>
-    <span class="row" style="flex-wrap:wrap;justify-content:flex-end"><button id="install" hidden>安裝到手機</button><button id="csv">匯出 CSV</button></span>
+    <span><span id="syncState">連線中…</span> <small id="appVer" style="opacity:.6;margin-left:6px;white-space:nowrap">版本 v112</small></span>
+    <span class="row" style="flex-wrap:wrap;justify-content:flex-end"><button id="install" hidden>安裝到手機</button><button id="csv">匯出 CSV</button><button id="wipe" style="color:var(--stamp);border-color:var(--stamp)">🗑 清除資料</button></span>
   </div>
   <div class="foot">
     <span>文字大小</span>
@@ -541,6 +880,14 @@ body.camOn{overflow:hidden}
   </div>
 </div>
 
+<div class="lpick" id="rpick" hidden role="dialog" aria-modal="true"><div class="lpin"><div class="lphead"><b id="rpTitle">放第幾列、第幾格？</b><button id="rpClose" aria-label="關閉">✕</button></div><div id="rpGrid"></div></div></div>
+<div class="lpick" id="wipePanel" hidden role="dialog" aria-modal="true" aria-labelledby="wpTitle"><div class="lpin">
+  <div class="lphead"><b id="wpTitle">🗑 清除資料：勾要刪的日期</b><button id="wpClose" aria-label="關閉">✕</button></div>
+  <div class="wpq"><button type="button" data-wpq="past">出貨日已過的</button><button type="button" data-wpq="all">全選</button><button type="button" data-wpq="none">全不選</button></div>
+  <div id="wpList" class="wplist"></div>
+  <p class="meta">尺寸、顏色、地圖配置不會刪。</p>
+  <button type="button" id="wpGo" class="wpgo">先勾要刪的日期</button>
+</div></div>
 <div class="lpick" id="lpick" hidden role="dialog" aria-modal="true" aria-labelledby="lpTitle"><div class="lpin">
   <div class="lphead"><b id="lpTitle">選擇放置位置</b><button id="lpClose" aria-label="關閉">✕</button></div>
   <button class="lpauto" data-lp="">🔄 自動（依出貨日・尺寸）</button>
@@ -558,8 +905,8 @@ body.camOn{overflow:hidden}
   <div class="meta">② 點尺寸就儲存　<span id="shLoc" class="locpill"></span></div>
   <div class="sizes" id="shSizes"></div>
   <div id="shMore">
-  <div class="meta" style="margin-top:6px">注文日（微調）</div>
-  <div class="row" id="shOrdRow" style="gap:6px;margin:4px 0 10px">
+  <div class="meta" style="margin-top:6px" hidden>注文日（微調）</div>
+  <div class="row" id="shOrdRow" hidden style="gap:6px;margin:4px 0 10px">
     <button class="nav" id="shOrdPrev" aria-label="前一週">‹週</button>
     <input type="date" id="shOrd" aria-label="訂貨日" style="flex:1">
     <button class="nav" id="shOrdNext" aria-label="後一週">週›</button>
@@ -580,7 +927,7 @@ body.camOn{overflow:hidden}
   const parse = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
   const md = s => { const d=parse(s); return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')'; };
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const TODAY = ymd(new Date());
+  let TODAY = ymd(new Date());
 
   let current = TODAY, month = TODAY.slice(0,7);
   let days = {};
@@ -590,12 +937,23 @@ body.camOn{overflow:hidden}
   let freshId = null, cellSel = null;
 
   const sizeColor = s => { const i = sizes.indexOf(s); return i<0 ? 'var(--sx)' : 'var(--s'+(i%7)+')'; };
-  const sizeLbl = s => s ? s : '未分';
+  // 尺寸顯示名稱（資料裡還是存 60/80…，只改畫面上的字）
+  const SZNAME={'60':'XS','80':'S/M','100':'M','140':'成品箱/L'};
+  const sizeLbl = s => s ? (SZNAME[String(s)]||String(s)) : '未分';
+  // XXS：一樣是 60 的箱子，只是可以疊比較高（另外設定疊幾箱）。分區時跟 60 放同一區
+  const sizeBase = s => /^X*S$/i.test(String(s||'')) ? '60' : String(s||'');
+  function ensureXXS(){   // 一次性：尺寸裡加上 XXS（放在 60 前面）。之後自己刪掉也不會再加回來
+    let done=false; try{ done=localStorage.getItem('slipXXSv1')==='1'; }catch(_){}
+    if(done) return false; try{ localStorage.setItem('slipXXSv1','1'); }catch(_){}
+    if(sizes.includes('XXS')) return false;
+    const i=sizes.indexOf('60'); sizes.splice(i<0?0:i,0,'XXS'); return true;
+  }
 
   /* ---------- storage ---------- */
   function loadLocal(){
     try{ days = JSON.parse(localStorage.getItem('slipDays')||'{}'); }catch(e){ days = {}; }
     try{ const s = JSON.parse(localStorage.getItem('slipSizes')||'null'); if(Array.isArray(s)&&s.length) sizes = s; }catch(e){}
+    try{ if(localStorage.getItem('slipXXSv1')!=='1' && !sizes.includes('XXS')){ const i=sizes.indexOf('60'); sizes.splice(i<0?0:i,0,'XXS'); } }catch(e){}   // 先顯示，雲端那邊會正式存
     try{ const c = localStorage.getItem('slipCurSize'); if(c) curSize = c; }catch(e){}
   }
   function saveLocal(){ try{ localStorage.setItem('slipDays', JSON.stringify(days)); localStorage.setItem('slipSizes', JSON.stringify(sizes)); }catch(e){} }
@@ -603,27 +961,34 @@ body.camOn{overflow:hidden}
   const ROOT='slipScan';
   // 每張傳票各自一筆（days/日期/items/id）→ 多人同時登記不會互相覆蓋
   const itemPath=(date,id)=>'days/'+date+'/items/'+id;
-  const cleanOne=i=>({id:i.id, code:i.code, size:i.size||'', order:i.order||'', note:i.note||'', t:i.t||'', ts:i.ts||0, done:!!i.done, loc:i.loc||'', row:i.row||0, idx:i.idx||0});
+  let DEV=''; try{ DEV=localStorage.getItem('slipDev')||''; if(!DEV){ DEV=Math.random().toString(36).slice(2,8); localStorage.setItem('slipDev',DEV); } }catch(_){ DEV=Math.random().toString(36).slice(2,8); }   // 這支手機的代號
+  const cleanOne=i=>({id:i.id, code:i.code, size:i.size||'', order:i.order||'', note:i.note||'', t:i.t||'', at:i.at||0, ts:i.ts||0, done:!!i.done, loc:i.loc||'', row:i.row||0, idx:i.idx||0, oh:i.oh||'', dv:i.dv||''});
   const tsOf=i=>i.ts || parseInt(String(i.id).slice(0,8),36) || 0;
   const keyOf=code=>'c_'+String(code).replace(/[.#$\[\]\/\s]/g,'_');   // 用追蹤號碼當 key：兩台同時掃同一張只會有一筆
   let Q=[]; try{ Q=JSON.parse(localStorage.getItem('slipQ')||'[]'); }catch(_){ Q=[]; }
   const saveQ=()=>{ try{ localStorage.setItem('slipQ', JSON.stringify(Q)); }catch(_){} };
   let cloudCfg=false, flushing=false;
+  // 大量寫入時（例如一次補 2000 筆位置）先累積，最後一次存檔、一次上傳
+  let bulk=0;
+  function withBulk(fn){ bulk++; try{ return fn(); } finally { bulk--; if(!bulk){ saveLocal(); if(cloudCfg){ saveQ(); setSync(); flush(); } } } }
   function dbOp(path,val){
-    saveLocal();
+    if(!bulk) saveLocal();
     if(!cloudCfg) return;
-    Q.push({p:path, v:val==null?null:val}); saveQ(); setSync(); flush();
+    Q.push({p:path, v:val==null?null:val});
+    if(!bulk){ saveQ(); setSync(); flush(); }
   }
   async function flush(){
     if(mode!=='db' || !rtdb || flushing) return; flushing=true;
     while(Q.length){
-      const op=Q[0];
-      try{ await rtdb.ref(ROOT+'/'+op.p).set(op.v); Q.shift(); saveQ(); }
+      const n=Math.min(Q.length, 300), upd={};
+      for(let k=0;k<n;k++) upd[Q[k].p]=Q[k].v;            // 一次最多 300 筆一起送（同一筆以最後為準）
+      try{ await rtdb.ref(ROOT).update(upd); Q.splice(0,n); saveQ(); }
       catch(e){ say('儲存失敗：'+(e.code||e.message)+'（請檢查資料庫規則）','warn'); break; }
       setSync();
     }
     flushing=false; setSync();
   }
+
   const putItem=(date,it)=>dbOp(itemPath(date,it.id), cleanOne(it));
   const delItem=(date,id)=>dbOp(itemPath(date,id), null);
   function applyQ(next){
@@ -640,6 +1005,27 @@ body.camOn{overflow:hidden}
     try{ await rtdb.ref(ROOT+'/sizes').set(sizes); }catch(e){ say('尺寸設定儲存失敗','warn'); }
   }
 
+  /* 兩支手機同時把貨排到同一個位置 → 比較晚登記的那箱，由登記它的手機重新排，並提醒 */
+  function fixClash(){
+    LIX=null; const seen=new Map(), bad=[];
+    for(const d in days) for(const it of days[d].items){ if(!it.row || gone(d,it)) continue;
+      const k=laneOnly(d,it.size,it.loc)+'|'+it.row+'|'+it.idx, o=seen.get(k);
+      if(!o){ seen.set(k,[d,it]); continue; }
+      const itLater = tsOf(it)>tsOf(o[1]) || (tsOf(it)===tsOf(o[1]) && it.id>o[1].id);
+      if(itLater) bad.push([d,it]); else { bad.push(o); seen.set(k,[d,it]); } }
+    const mine=bad.filter(([d,it])=>!it.dv || it.dv===DEV); if(!mine.length) return 0;
+    const msgs=[];
+    let moved=0;
+    withBulk(()=>mine.forEach(([d,it])=>{
+      if(pileMode()){   // 同一疊（同顏色同尺寸）就往上疊一層，不用搬
+        const ln=laneOnly(d,it.size,it.loc), g=gOf(it.idx), stk=STK(), cap=stkOf(it.size), used=new Set(); let same=true;
+        for(const d2 in days) for(const x of days[d2].items){ if(x===it || gone(d2,x) || x.row!==it.row || gOf(x.idx)!==g || laneOnly(d2,x.size,x.loc)!==ln) continue; used.add(lvOf(x.idx)); if(wdOf(x.order)!==wdOf(it.order) || (!layout.pileMix && String(x.size)!==String(it.size))) same=false; }
+        if(same){ for(let l=1;l<=cap;l++) if(!used.has(l)){ it.idx=(g-1)*stk+l; putItem(d,it); return; } }
+      }
+      if(stickyRow>0) stickyActive=true; placeItem(d,it); stickyActive=false; putItem(d,it); moved++; msgs.push(fmtCode(it.code)+' → '+locText(d,it.size,it.loc,it,it.order)); }));
+    LIX=null; if(moved) say('⚠ 另一支手機同時放了同一個位置，'+moved+' 箱改放：'+msgs.slice(0,3).join('、')+(msgs.length>3?' …':''),'warn');
+    return mine.length;
+  }
   let rtdb=null, online=false;
   async function init(){
     loadLocal(); if(assignMissingPos()) saveLocal(); render();
@@ -663,9 +1049,9 @@ body.camOn{overflow:hidden}
       if(first){
         first=false;
         const toPush=localDays.filter(d=>!next[d] && !Q.some(op=>op.p.startsWith('days/'+d+'/')));
-        if(toPush.length){ toPush.forEach(d=>(days[d]?days[d].items:[]).forEach(i=>putItem(d,i))); say('已把本機的 '+toPush.length+' 天資料上傳雲端','ok'); }
+        if(toPush.length){ withBulk(()=>toPush.forEach(d=>(days[d]?days[d].items:[]).forEach(i=>putItem(d,i)))); say('已把本機的 '+toPush.length+' 天資料上傳雲端','ok'); }
       }
-      days=applyQ(next); saveLocal(); if(assignMissingPos()) saveLocal(); render();
+      days=applyQ(next); saveLocal(); if(assignMissingPos()) saveLocal(); fixClash(); render();
     }, e=>{ say('雲端讀取失敗：'+(e.code||e.message)+'（請檢查資料庫規則）','warn'); mode='local'; setSync(); });
     rtdb.ref(ROOT+'/colors').on('value',s=>{
       const v=s.val(); if(v && typeof v==='object'){ let changed=false;
@@ -673,12 +1059,12 @@ body.camOn{overflow:hidden}
         if(changed){ try{ localStorage.setItem('slipColors', JSON.stringify(colors)); }catch(_){} renderColors(); } }
     }, ()=>{});
     rtdb.ref(ROOT+'/layout').on('value',s=>{ const v=s.val(); if(v&&v.rows&&!mapEdit){ v.subs=v.subs?Object.values(v.subs).map(t=>{ const [n,ss]=String(t).split(':'); return {n, s:(ss||'').split(',').filter(Boolean)}; }):layout.subs;
-      v.rows=Object.values(v.rows).map(row=>Object.values(row||{}).map(x=>typeof x==='string'?(x==='-'?[]:x.split(',').filter(Boolean)):(Array.isArray(x)?x:[]))); layout=v; try{localStorage.setItem('slipLayout',JSON.stringify(v));}catch(_){} render(); } }, ()=>{});
+      v.rows=Object.values(v.rows).map(row=>Object.values(row||{}).map(x=>typeof x==='string'?(x==='-'?[]:x.split(',').filter(Boolean)):(Array.isArray(x)?x:[]))); if(v.rmap) v.rmap=Object.values(v.rmap); if(v.names) v.names=Object.values(v.names); layout=v; try{localStorage.setItem('slipLayout',JSON.stringify(v));}catch(_){} migrateBC(); render(); } }, ()=>{});
     rtdb.ref(ROOT+'/period').on('value',s=>{ const v=s.val(); if(v&&v.start){ period=v; $('pStart').value=v.start; $('pEnd').value=v.end||''; try{localStorage.setItem('slipPeriod',JSON.stringify(v));}catch(_){} renderBatchDates(); renderMap(); } }, ()=>{});
     rtdb.ref(ROOT+'/shipOffset').on('value',s=>{ const v=s.val(); if(v!==null && v!==undefined && document.activeElement!==$('cOff')){ $('cOff').value=v; try{localStorage.setItem('slipOff',v);}catch(_){} } }, ()=>{});
     rtdb.ref(ROOT+'/sizes').on('value',s=>{
       const v=s.val(); const list=Array.isArray(v)?v:(v?Object.values(v):null);
-      if(list&&list.length){ sizes=list.map(String); if(!sizes.includes(curSize)) curSize=sizes[0]; saveLocal(); render(); }
+      if(list&&list.length){ sizes=list.map(String); const add=ensureXXS(); if(!sizes.includes(curSize)) curSize=sizes[0]; saveLocal(); render(); if(add) persistSizes(); }
     }, ()=>{});
   }
   function setSync(cached){ $('syncState').textContent = mode==='db' ? (Q.length ? '⏳ '+Q.length+' 筆等待上傳'+(online?'…':'（離線中）') : online?'✓ 已同步雲端':'離線中，連線後自動同步') : '儲存在這台裝置'; }
@@ -831,24 +1217,62 @@ body.camOn{overflow:hidden}
 
   /* ---------- 放置位置：自動 or 指定（固定一段時間都放同一個地方） ---------- */
   let stickyLoc=''; try{ stickyLoc=localStorage.getItem('slipSticky')||''; }catch(_){}
+  let stickyRow=0, stickyG=0, stickySub=-1, stickyActive=false; try{ stickyRow=+localStorage.getItem('slipStickyRow')||0; stickyG=+localStorage.getItem('slipStickyG')||0; const v=localStorage.getItem('slipStickySub'); stickySub=v===null?-1:+v; }catch(_){}
+  const saveSR=()=>{ try{ localStorage.setItem('slipStickyRow',stickyRow); localStorage.setItem('slipStickyG',stickyG); localStorage.setItem('slipStickySub',stickySub); }catch(_){} };
   function locShort(loc){ return loc ? placeLabel(placeOf(TODAY,'',loc)) : ''; }
-  function renderSticky(){
-    const t = stickyLoc ? '📍 現在全部放：<b>'+esc(locShort(stickyLoc))+'</b>' : '📍 放置位置：自動（依出貨日）';
-    const btn = stickyLoc ? '<button data-sticky="clear">改回自動</button>' : '<button data-sticky="set">指定位置</button>';
-    [$('stickyBar'),$('stickyMain')].forEach(el=>{ if(!el) return; el.innerHTML='<span style="flex:1">'+t+'</span>'+btn; el.classList.toggle('on', !!stickyLoc); });
+  let rpCb=null;
+  // 選「第幾列・第幾格」：loc＝哪一格的哪一區（沒有就不顯示數量）；cb(r,g)；r=0 表示自動
+  let rpSub=0, rpArgs=null;
+  function openRowPick(loc, cb, exceptId, title){
+    rpArgs=[loc,cb,exceptId,title];
+    rpCb=cb; const has=/^\d+-\d+-/.test(loc||''), S0=layout.subs||[]; if(rpSub>=S0.length) rpSub=0;
+    let eff=has?loc:'';   // 沒指定位置 → 用目前出貨日那一格＋選的區來算數量
+    if(!has){ const s=slotOf(current); if(s) eff=s.r+'-'+s.c+'-'+(S0.length>1?rpSub:subOf('')); }
+    const L=eff?lix().get(placeOf(TODAY,'',eff).key):null, stk=STK(), G=CAP(), cnt={}, psz={};
+    let maxR=0; if(L) L.forEach((R,row)=>R.ids.forEach((idx,id)=>{ if(id===exceptId) return; const k=row+'-'+gOf(idx); cnt[k]=(cnt[k]||0)+1; if(R.cw&&!psz[k]) psz[k]=String(R.cw.get(id)||'').split('|')[1]; maxR=Math.max(maxR,row); }));
+    const NR=Math.max(MAXR()&&MAXR()<=8?MAXR():1, maxR+(maxR>=(MAXR()||1)?1:0));
+    const cur=exceptId?null:[stickyRow,stickyG];
+    const S=layout.subs||[]; if(rpSub>=S.length) rpSub=0;
+    let h='<button class="lpauto" data-rp="0-0">🔄 自動（不指定）</button>';
+    if(!has && S.length>1) h+='<div class="meta" style="margin-top:8px">先選哪一區</div><div class="maptabs" style="margin:4px 0 2px">'+S.map((x,i)=>'<button data-rps="'+i+'" aria-pressed="'+(i===rpSub)+'">'+esc(x.n)+'</button>').join('')+'</div>';   // 沒選位置時：先選左／中／右
+    h+='<div class="rpcols">';
+    for(let r=1;r<=NR;r++){ h+='<div class="rpcol"><div class="rph">第 '+r+' 列</div>';
+      for(let g=1;g<=G;g++){ const n=cnt[r+'-'+g]||0, on=cur&&cur[0]===r&&cur[1]===g, ch=stkOf(psz[r+'-'+g]);
+        h+='<button data-rp="'+r+'-'+g+'" class="'+(n>=ch?'full':n?'some':'')+(on?' on':'')+'"><b>第 '+g+' 格</b><small>'+(n?n+'/'+ch+'箱':'空')+'</small></button>'; }
+      h+='</div>'; }
+    $('rpTitle').textContent=title||((has?locShort(loc)+'：':(eff?md(current)+' '+locShort(eff).replace(/・[^・]*$/,'')+'：':''))+'放哪一區、第幾列、第幾格？'); $('rpGrid').innerHTML=h+'</div><p class="meta">放滿了會自動接下一格。</p>'; $('rpick').hidden=false;
   }
-  function setSticky(v){ stickyLoc=v||''; try{ localStorage.setItem('slipSticky',stickyLoc); }catch(_){} renderSticky(); if(camOn()) setStage(stage); }
+  // 指定的列・格裡第一個空的位置（滿了接下一格）
+  function freeInPile(date,size,loc,r,g,exceptId){
+    const rows=laneRows(laneOnly(date,size,loc),exceptId), stk=STK(), G=CAP();
+    for(let n=0;n<2000;n++){ const used=rows[r]?rows[r].idx:new Set(); for(let l=1;l<=stkOf(size);l++){ const i=(g-1)*stk+l; if(!used.has(i)) return {row:r, idx:i}; } if(++g>G){ g=1; r++; } }
+    return {row:r, idx:1};
+  }
+  function renderSticky(){
+    const t = stickyLoc ? '📍 現在全部放：<b>'+esc(locShort(stickyLoc))+'</b>'+(()=>{ const D=stickyDates(); return D.length?'<br><span class="stkd">出貨日：'+D.map(d=>'<button type="button" data-stkdate="'+d+'" class="'+(d===current?'on':'')+'">'+md(d)+'</button>').join('')+'</span>':''; })() : '📍 放置位置：自動（依出貨日）';
+    const btn = (pileMode()&&layout.colDir!=='h'?'<button data-sticky="map">🗺 地圖上點</button>':'')+(stickyLoc ? '<button data-sticky="clear">改回自動</button>' : '<button data-sticky="set">指定位置</button>');
+    const t2 = stickyRow ? '📏 現在放：<b>'+(stickySub>=0&&!stickyLoc?esc(subName(stickySub))+'・':'')+'第 '+stickyRow+' 列'+(pileMode()&&stickyG?'・第 '+stickyG+' 格':'')+'</b>（滿了接下一'+(pileMode()&&stickyG?'格':'列')+'）' : '📏 列・格：自動';
+    const b2 = stickyRow ? '<button data-srow="clear">改回自動</button>' : '<button data-srow="set">指定列・格</button>';
+    [$('stickyBar'),$('stickyMain')].forEach(el=>{ if(!el) return; el.innerHTML='<div class="strow'+(stickyLoc?' on':'')+'"><span style="flex:1">'+t+'</span>'+btn+'</div><div class="strow'+(stickyRow?' on':'')+'"><span style="flex:1">'+t2+'</span>'+b2+'</div>'; el.classList.remove('on'); });
+  }
+  function setSticky(v){ stickyLoc=v||''; try{ localStorage.setItem('slipSticky',stickyLoc); }catch(_){}
+    const D=stickyDates();   // 選了格子 → 出貨日自動改成這格的日期（怕上面忘了調）
+    if(D.length && !D.includes(current)){ const pick=D.find(d=>d>=TODAY)||D[D.length-1]; go(pick); say('出貨日已自動改成 '+md(pick)+(D.length>1?'（這格還有 '+D.filter(d=>d!==pick).map(md).join('、')+'，在黃色欄可以換）':''),'ok'); }
+    renderSticky(); if(camOn()) setStage(stage); }
   let lpCb=null, lpRow=null;
   function openPicker(title, cur, cb){
-    lpCb=cb; lpRow=null; $('lpTitle').textContent=title; $('lpFree').value=cur&&cur.startsWith('x:')?cur.slice(2):'';
+    lpCb=cb; lpRow=null; $('lpTitle').textContent=title;
+    { const m=cur&&String(cur).match(/^(?:o:)?(\d+)-/); lpMap = m ? rmapOf(+m[1]) : theMap(); } $('lpFree').value=cur&&cur.startsWith('x:')?cur.slice(2):'';
     renderPicker(cur); $('lpick').hidden=false;
   }
+  let lpMap='';
   function renderPicker(cur){
     const m=cur&&cur.match(/^(\d+)-(\d+)-/);
-    let h='';
-    layout.rows.forEach((row,r)=>{
+    const ML=mapList(); if(!ML.includes(lpMap)) lpMap=ML[0];
+    let h = ML.length>1 ? '<div class="maptabs" style="margin:6px 0 2px">'+ML.map(x=>'<button type="button" data-lpmap="'+esc(x)+'" aria-pressed="'+(x===lpMap)+'">'+esc(x)+'</button>').join('')+'</div>' : '';   // 先選哪一張地圖
+    layout.rows.forEach((row,r)=>{ if(rmapOf(r)!==lpMap) return;
       h+='<div class="meta">'+esc((layout.names&&layout.names[r])||('第'+(r+1)+'排'))+'</div><div class="lprow" style="grid-template-columns:repeat('+row.length+',1fr)">'+
-        row.map((k,c)=>'<button data-lps="'+r+'-'+c+'" aria-pressed="'+(lpRow===r+'-'+c || (!lpRow && m && +m[1]===r && +m[2]===c))+'">'+(c+1)+'</button>').join('')+'</div>';
+        row.map((k,c)=>'<button data-lps="'+r+'-'+c+'" aria-pressed="'+(lpRow===r+'-'+c || (!lpRow && m && +m[1]===r && +m[2]===c))+'"><b>'+(c+1)+'</b>'+((k||[]).length?(k||[]).map(x=>'<small>'+mdk(x)+'</small>').join(''):'<small class="e">—</small>')+'</button>').join('')+'</div>';
     });
     if(lpRow){ const [r,c]=lpRow.split('-').map(Number);
       h+='<div class="meta">'+esc(slotName({r,c}))+' 的哪一格？</div><div class="lpsubs">'+((layout.subs||[]).length?(layout.subs.map((x,i)=>'<button data-lp="'+lpRow+'-'+i+'">'+esc(x.n)+'</button>').join('')):'<button data-lp="'+lpRow+'--1">整格</button>')+'</div>'; }
@@ -856,27 +1280,53 @@ body.camOn{overflow:hidden}
   }
   $('lpick').addEventListener('click',e=>{
     if(e.target===$('lpick') || e.target.closest('#lpClose')){ $('lpick').hidden=true; return; }
+    const lm=e.target.closest('[data-lpmap]'); if(lm){ lpMap=lm.dataset.lpmap; lpRow=null; renderPicker(''); return; }
     const s=e.target.closest('[data-lps]'); if(s){ lpRow=s.dataset.lps; renderPicker(''); return; }
     const p=e.target.closest('[data-lp]'); if(p){ $('lpick').hidden=true; lpCb&&lpCb(p.dataset.lp); return; }
   });
   $('lpFreeOk').onclick=()=>{ const v=$('lpFree').value.trim(); if(!v) return; $('lpick').hidden=true; lpCb&&lpCb('x:'+v); };
   document.addEventListener('click',e=>{
-    const st=e.target.closest('[data-sticky]'); if(st){ if(st.dataset.sticky==='clear') setSticky(''); else openPicker('之後掃的全部放到…', stickyLoc, v=>setSticky(v)); return; }
+    const sr=e.target.closest('[data-srow]'); if(sr){
+      if(sr.dataset.srow==='clear'){ stickyRow=0; stickyG=0; stickySub=-1; }
+      else if(pileMode()){ if(stickySub>=0) rpSub=stickySub; openRowPick(stickyLoc, (r,g,sub)=>{ stickyRow=r; stickyG=g; stickySub = r && !/^\d+-\d+-/.test(stickyLoc) && (layout.subs||[]).length>1 ? sub : -1; saveSR(); renderSticky(); if(pending) renderSheet(); if(camOn()) setStage(stage); if(r) say('之後掃的放：'+(stickySub>=0?subName(stickySub)+'・':'')+'第 '+r+' 列・第 '+g+' 格','ok'); }); return; }   // 先選了位置 → 直接點要哪一列、哪一格
+      else { const v=prompt('之後掃的貨，要從第幾列開始放？\n（這一列放滿了會自動接下一列）\n要指定到「第幾格」，請先按上面「指定位置」選好位置', stickyRow||''); if(v===null) return; stickyRow=Math.max(0,parseInt(v)||0); stickyG=0; }
+      saveSR(); renderSticky(); if(pending) renderSheet(); if(camOn()) setStage(stage); return; }
+    const rs=e.target.closest('[data-rps]'); if(rs){ rpSub=+rs.dataset.rps; openRowPick(...rpArgs); return; }
+    const rp=e.target.closest('[data-rp]'); if(rp){ const [r,g]=rp.dataset.rp.split('-').map(Number); $('rpick').hidden=true; rpCb&&rpCb(r,g,rpSub); return; }
+    if(e.target.id==='rpick' || e.target.closest('#rpClose')){ $('rpick').hidden=true; return; }
+    const sd=e.target.closest('[data-stkdate]'); if(sd){ go(sd.dataset.stkdate); renderSticky(); if(camOn()) setStage(stage); say('出貨日改成 '+md(sd.dataset.stkdate),'ok'); return; }
+    const st=e.target.closest('[data-sticky]'); if(st){ if(st.dataset.sticky==='map'){ mapPickStart(); return; } if(st.dataset.sticky==='clear'){ setSticky(''); stickyRow=0; stickyG=0; stickySub=-1; saveSR(); renderSticky(); } else openPicker('之後掃的全部放到…', stickyLoc, v=>setSticky(v)); return; }
     if(e.target.closest('#shLocBtn') && pending){ openPicker('這張放到…', pending.loc, v=>{ pending.loc=v; renderSheet(); }); return; }
   });
 
   let stage='scan', sessionList=[];
-  function renderRecent(){
-    $('recent').innerHTML = sessionList.length ? '<div class="hd">剛剛登記</div>'+sessionList.slice(0,6).map(x=>'<li><span class="badge" style="--c:'+sizeColor(x.size)+'">'+esc(sizeLbl(x.size))+'</span><span class="c">'+esc(fmtCode(x.code))+'</span><span class="d">'+md(x.date)+'</span></li>').join('') : '';
+  let lastSzOpen='';   // 正在改尺寸的那一張
+  function renderLast(){   // 相機外也看得到：最近登記的 3 張＋位置＋「搬」
+    const el=$('lastList'); if(!el) return; const L=sessionList.slice(0,3);
+    el.innerHTML=L.length?'<li class="lh">剛剛登記（尺寸錯了點尺寸、放錯了按「↔ 搬」）</li>'+L.map(x=>{ const it=itemOf(x.code), live=it&&!it.done, w=live?whereIs(x.code):'', tt=inTime(it), sz=it?it.size:x.size;
+      const szBtn=live?'<button type="button" class="szfix" data-szopen="'+esc(x.code)+'" style="--c:'+sizeColor(sz)+'" aria-expanded="'+(lastSzOpen===x.code)+'" aria-label="改尺寸">'+esc(sizeLbl(sz))+' ✎</button>':'';
+      const pick=live&&lastSzOpen===x.code?'<div class="szpick">'+sizes.map(z=>'<button type="button" class="sz" data-setsz="'+esc(x.code)+'|'+esc(z)+'" style="--c:'+sizeColor(z)+'" aria-pressed="'+(z===sz)+'">'+esc(sizeLbl(z))+'</button>').join('')+'</div>':'';
+      return '<li class="'+(pick?'open':'')+'"><div class="lrow">'+szBtn+'<div class="lc"><b>'+esc(fmtCode(x.code))+'</b>'+(tt?'<span class="rtm">🕒 '+esc(tt)+'</span>':'')+'<div class="lw">'+(w?'📍 '+esc(w):esc(md(x.date)))+'</div></div>'+(live&&canMapPick()?'<button type="button" class="mvbtn" data-mvcode="'+esc(x.code)+'">↔ 搬</button>':'')+'</div>'+pick+'</li>'; }).join(''):'';
+  }
+  function renderRecent(){ renderLast();
+    $('recent').innerHTML = sessionList.length ? '<div class="hd">剛剛登記</div>'+sessionList.slice(0,6).map(x=>'<li><span class="badge" style="--c:'+sizeColor(x.size)+'">'+esc(sizeLbl(x.size))+'</span><span class="c">'+esc(fmtCode(x.code))+'</span><span class="d">'+md(x.date)+'</span>'+(()=>{ const tt=inTime(itemOf(x.code)); return tt?'<span class="rtm">🕒 '+esc(tt)+'</span>':''; })()+(()=>{ const w=whereIs(x.code); return w?'<span class="rloc">📍 '+esc(w)+(canMapPick()?' <button type="button" class="mvbtn" data-mvcode="'+esc(x.code)+'">↔ 搬</button>':'')+'</span>':''; })()+'</li>').join('') : '';
   }
   /* 出貨期間（例：情人節檔期 1/20～2/10）：日期按鈕只列這段期間 */
   let period={start:'',end:''};
   try{ period=JSON.parse(localStorage.getItem('slipPeriod')||'null')||period; }catch(_){}
   if(!period.start){ const y=new Date().getMonth()>=2?new Date().getFullYear()+1:new Date().getFullYear(); period={start:y+'-01-20', end:y+'-02-13'}; }
-  function periodDates(){
-    if(!period.start||!period.end||period.end<period.start) return [];
-    const out=[]; for(let d=period.start; d<=period.end && out.length<120; d=addDays(d,1)) out.push(d); return out;
+  // 日期按鈕：直接用地圖上各格設定的出貨日（所有地圖），不用另外設期間
+  function keyToDate(k){   // '01-27' → 最接近的那一天（今天前 45 天～之後）
+    const t=parse(TODAY), y=t.getFullYear(), [m,d]=k.split('-').map(Number); let best=null;
+    for(const yy of [y-1,y,y+1]){ const dt=new Date(yy,m-1,d); const diff=(dt-t)/864e5; if(diff>=-45 && (best===null || diff<best.diff)) best={diff,s:ymd(dt)}; }
+    return best?best.s:null;
   }
+  function periodDates(){
+    const keys=new Set(); (layout.rows||[]).forEach(row=>row.forEach(k=>(k||[]).forEach(x=>keys.add(x))));
+    return [...keys].map(keyToDate).filter(Boolean).sort();
+  }
+  // 指定位置那一格放的出貨日
+  function stickyDates(){ const m=String(stickyLoc||'').match(/^(\d+)-(\d+)-/); if(!m) return []; return ((layout.rows[+m[1]]||[])[+m[2]]||[]).map(keyToDate).filter(Boolean).sort(); }
   function quickDates(){
     const P=periodDates(); if(P.length) return P;
     const arr=[]; for(let i=-1;i<14;i++){ const d=new Date(); d.setDate(d.getDate()+i); arr.push(ymd(d)); } return arr;
@@ -897,7 +1347,7 @@ body.camOn{overflow:hidden}
   function applyMode(){
     $('smEach').setAttribute('aria-pressed', !isBatch()); $('smBatch').setAttribute('aria-pressed', isBatch());
     $('szEach').setAttribute('aria-pressed', !sizeFixed); $('szFix').setAttribute('aria-pressed', sizeFixed);
-    $('bHint').hidden=!isBatch(); $('bSizeMode').hidden=!isBatch(); $('eachOpts').hidden=isBatch();
+    $('bHint').hidden=!isBatch(); $('bSizeMode').hidden=!isBatch(); $('bColorMode').hidden=!isBatch(); $('eachOpts').hidden=isBatch();
     $('sizeBarWrap').hidden = isBatch() && !sizeFixed;
     $('sizeLbl').textContent = isBatch() ? '這批的箱子尺寸' : '預設箱子尺寸';
     $('dateLbl').textContent = isBatch() ? '這批的出貨日' : '預設出貨日';
@@ -906,7 +1356,17 @@ body.camOn{overflow:hidden}
     try{ localStorage.setItem('slipMode',scanMode); localStorage.setItem('slipSizeFix',sizeFixed?'1':'0'); }catch(_){}
     renderBatchDates();
   }
+  // 批次：先選好貼紙顏色，這批掃的全部記成這個注文日（出貨日當天或之前最近的那個星期幾）
+  let batchW=''; try{ batchW=localStorage.getItem('slipBatchW')||''; }catch(_){}
+  function batchOrd(){ if(batchW==='') return ''; const w=+batchW, x=parse(current); while(x.getDay()!==w) x.setDate(x.getDate()-1); return ymd(x); }
+  function renderBatchColors(){
+    const chip=(w,big)=>'<button class="cchip" data-bw="'+w+'" aria-pressed="'+(String(w)===batchW)+'">'+(w===''?'<i class="none"></i>不選':swatch(w)+WD[w]+(colors[w]&&colors[w].name?'<small>'+esc(colors[w].name)+'</small>':''))+'</button>';
+    $('bColors').innerHTML=[...WD_ORDER,''].map(w=>chip(w)).join('');
+    if($('bColors2')) $('bColors2').innerHTML=[...WD_ORDER,''].map(w=>'<button data-bw="'+w+'" aria-pressed="'+(String(w)===batchW)+'"'+(w!==''?' style="border-color:rgb('+colors[w].rgb.join(',')+')"':'')+'>'+(w===''?'不選':esc(COLNAME(w))+WD[w])+'</button>').join('');
+  }
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-bw]'); if(!b) return; batchW=b.dataset.bw; try{ localStorage.setItem('slipBatchW',batchW); }catch(_){} renderBatchColors(); if(camOn()) setStage(stage); buzz(30); });
   function renderBatchDates(){
+    renderBatchColors();
     $('bPanel').hidden = !(isBatch() && appMode==='add' && camPurpose==='scan');
     if($('bPanel').hidden) return;
     const arr=quickDates();
@@ -934,7 +1394,7 @@ body.camOn{overflow:hidden}
     $('camTtl').textContent = camPurpose==='calib'?'貼紙顏色校正':appMode==='look'?'包貨查詢':'登記傳票';
     const n = i>=0 && L.length>1 ? '<span class="num">'+(i+1)+'</span>' : '';
     let g1='', g2='';
-    if(st==='scan' && isBatch() && appMode==='add'){ g1=n+'掃 <u>'+md(current)+'</u> 的傳票'; g2 = sizeFixed ? '全部存成這天・<span class="badge" style="--c:'+sizeColor(curSize)+'">'+esc(curSize)+'</span>' : '全部存成這天，掃到後選尺寸'; }
+    if(st==='scan' && isBatch() && appMode==='add'){ g1=n+'掃 <u>'+md(current)+'</u>'+(batchW!==''?'・<span style="background:rgb('+colors[+batchW].rgb.join(',')+');color:#222;border-radius:6px;padding:0 6px">'+esc(COLNAME(+batchW))+'</span>':'')+' 的傳票'; g2 = sizeFixed ? '全部存成這天・<span class="badge" style="--c:'+sizeColor(curSize)+'">'+esc(curSize)+'</span>' : '全部存成這天，掃到後選尺寸'; }
     else if(st==='scan'){ g1=n+(appMode==='look'?'掃條碼查詢':'對準傳票條碼');
       g2 = appMode==='look' ? (pickDay?'揀 '+md(pickDay)+' 的貨：綠色要出、紅色放回':'掃傳票，顯示貨放在哪裡') : ($('onlyTrack').checked?'對準「お問合せNo」上方的條碼':'條碼放進白框，紅線會自動讀取'); }
     else if(st==='color'){ g1=n+'移到日期貼紙'; g2='讓貼紙在圓圈裡，自動判斷顏色'; }
@@ -955,38 +1415,71 @@ body.camOn{overflow:hidden}
   setInterval(()=>{ if(camOn()) placeVF(); }, 500);
   window.addEventListener('resize', ()=>{ if(camOn()) placeVF(); });
   function vfGot(){ const vf=$('vf'); vf.classList.add('got'); }
+  // 這張傳票現在放哪裡（相機提示、剛剛登記清單用）
+  function whereIs(code){ const h=findCode(code).find(x=>!gone(x.date,x.item)); if(!h) return ''; const P=placeOf(h.date,h.item.size,h.item.loc); if(!P) return '還沒分配格子'; return locText(h.date,h.item.size,h.item.loc,h.item,h.item.order).replace(/（[^（）]*・[^（）]*）\s*✋?\s*$/,'').replace(/\s*✋\s*$/,''); }
   function doneToast(title, code, date, size){
     buzz(80);
     sessionN++; if(!sheetOpen) setTimeout(()=>{ if(camOn()&&!colorStep&&!sheetOpen) setStage('scan'); },700);
-    camToast(title, esc(fmtCode(code))+'<br>'+md(date)+'　<span class="badge" style="--c:'+sizeColor(size)+'">'+esc(sizeLbl(size))+'</span>'); camInfo();
+    const w=whereIs(code);
+    camToast(title, esc(fmtCode(code))+'<br>'+md(date)+'　<span class="badge" style="--c:'+sizeColor(size)+'">'+esc(sizeLbl(size))+'</span>'+(w?'<div class="tloc">📍 '+esc(w)+'</div>':'')); camInfo();
   }
   // explicit=true：從尺寸選單儲存（使用者確認過）→ 已存在就更新；連續掃描模式則不動舊資料
+  // 照「指定列・格」重新放一箱（重掃、改日期時用）
+  function reSticky(date,it,sp0){
+    stickyActive=true; placeItem(date,it); stickyActive=false; if(sp0) compactRow(sp0);
+    if(pileMode() && stickyG>0 && it.row && (it.row!==stickyRow || gOf(it.idx)!==stickyG)){ stickyRow=it.row; stickyG=gOf(it.idx); saveSR(); renderSticky(); }
+    else if(!(pileMode()&&stickyG>0) && it.row>stickyRow){ stickyRow=it.row; saveSR(); renderSticky(); }
+  }
+  // 指定位置是某一格，但這箱的出貨日不在那一格 → 改放到「這天的格子」的同一區（列・格照指定）
+  function locForDate(date, loc){
+    const m=String(loc||'').match(/^(\d+)-(\d+)-(-?\d+)$/); if(!m) return loc;
+    const s=slotOf(date); if(!s || (s.r===+m[1] && s.c===+m[2])) return loc;
+    return s.r+'-'+s.c+'-'+m[3];
+  }
   async function addItem(code, date, size, order, explicit, loc){
     if(loc===undefined) loc=stickyLoc;
-    const hits=findCode(code), same=hits.find(h=>h.date===date);
+    if(loc && loc===stickyLoc) loc=locForDate(date, loc);
+    const hits=findCode(code);
+    if(hits.length && !hits.some(h=>!gone(h.date,h.item))){   // 以前登記過、但已拿走或日期已過 → 當作重新入庫，重新給位置
+      const h=hits[0], it=h.item, from=h.date;
+      hits.forEach(x=>{ days[x.date].items=days[x.date].items.filter(i=>i!==x.item); if(!days[x.date].items.length) delete days[x.date]; if(x.date!==date) delItem(x.date,x.item.id); });
+      const t1=new Date(); Object.assign(it,{done:false, size, loc:loc||'', oh:'', row:0, idx:0, t:pad(t1.getHours())+':'+pad(t1.getMinutes()), at:t1.getTime(), ts:Date.now(), dv:DEV}); if(order) it.order=order;
+      (days[date]||(days[date]={date,items:[]})).items.unshift(it); LIX=null;
+      stickyActive=true; placeItem(date,it); stickyActive=false;
+      freshId=it.id; putItem(date,it); sessionList.unshift({code,date,size,order}); renderRecent();
+      say('重新入庫 '+fmtCode(code)+'（之前 '+md(from)+' 已出貨）→ '+locText(date,it.size,it.loc,it,it.order),'ok'); doneToast('✓ 重新入庫', code, date, size); render(); return;
+    }
+    const same=hits.find(h=>h.date===date);
     if(same){
-      if(explicit && (same.item.size!==size || (order && same.item.order!==order) || (loc && same.item.loc!==loc))){
-        const ok0=laneKey(date,same.item.size,same.item.loc,same.item.order); same.item.size=size; if(order) same.item.order=order; if(loc) same.item.loc=loc; fixPos(date,same.item,ok0); freshId=same.item.id;
+      if(stickyRow>0 || (explicit && (same.item.size!==size || (order && same.item.order!==order) || (loc && same.item.loc!==loc)))){
+        const it=same.item, ok0=laneKey(date,it.size,it.loc,it.order), sp0=spotOf(date,it);
+        if(explicit){ it.size=size; if(order) it.order=order; } if(loc) it.loc=loc;
+        if(stickyRow>0) reSticky(date,it,sp0);   // 重掃＝照現在指定的列・格重新放
+        else fixPos(date,it,ok0);
+        freshId=it.id; putItem(date,it); say('已更新 '+fmtCode(code)+' → '+locText(date,it.size,it.loc,it,it.order),'ok'); doneToast('✓ 已更新', code, date, it.size); render(); return;
         say('已更新 '+fmtCode(code)+' → '+sizeLbl(size),'ok'); doneToast('✓ 已更新', code, date, size); render(); putItem(date,same.item);
-      } else { say('「'+fmtCode(code)+'」在 '+md(date)+' 已經登記過了','warn'); camToast('已經登記過', esc(fmtCode(code))+'<br>'+md(date), true); buzz([60,60,60]); }
+      } else { dupAlert(fmtCode(code), md(date)+'　📍 '+whereIs(code)); say('「'+fmtCode(code)+'」在 '+md(date)+' 已經登記過了：'+locText(date,same.item.size,same.item.loc,same.item,same.item.order),'warn'); }
       return;
     }
     if(hits.length){
-      if(!explicit){ say('「'+fmtCode(code)+'」已登記在 '+hits.map(h=>md(h.date)).join('、')+'，沒有變更','warn'); camToast('已登記在 '+md(hits[0].date), esc(fmtCode(code))+'<br>沒有變更', true); buzz([60,60,60]); return; }
+      if(!explicit && stickyRow>0){ const h=hits[0], it=h.item, sp0=spotOf(h.date,it); if(loc) it.loc=loc; reSticky(h.date,it,sp0); freshId=it.id; putItem(h.date,it); say('已更新 '+fmtCode(code)+' → '+locText(h.date,it.size,it.loc,it,it.order),'ok'); doneToast('✓ 已更新', code, h.date, it.size); render(); return; }
+      if(!explicit){ dupAlert(fmtCode(code), whereIs(code)); const h0=hits.find(h=>!gone(h.date,h.item))||hits[0]; say('「'+fmtCode(code)+'」已登記在 '+hits.map(h=>md(h.date)).join('、')+'，沒有變更：'+locText(h0.date,h0.item.size,h0.item.loc,h0.item,h0.item.order),'warn'); return; }
       const h=hits[0], it=h.item, from=h.date;
       days[from].items=days[from].items.filter(i=>i!==it); if(!days[from].items.length) delete days[from];
       hits.slice(1).forEach(x=>{ days[x.date].items=days[x.date].items.filter(i=>i!==x.item); if(!days[x.date].items.length) delete days[x.date]; delItem(x.date,x.item.id); });
       const ok1=laneKey(from,it.size,it.loc,it.order); it.size=size; if(order) it.order=order; if(loc) it.loc=loc; it.ts=Date.now();
-      (days[date]||(days[date]={date,items:[]})).items.unshift(it); fixPos(date,it,ok1); freshId=it.id;
-      say('已把 '+fmtCode(code)+' 從 '+md(from)+' 改到 '+md(date),'ok');
+      (days[date]||(days[date]={date,items:[]})).items.unshift(it); if(stickyRow>0) reSticky(date,it,null); else fixPos(date,it,ok1); freshId=it.id;
+      say('已把 '+fmtCode(code)+' 從 '+md(from)+' 改到 '+md(date)+' → '+locText(date,it.size,it.loc,it,it.order),'ok');
       sessionList.unshift({code,date,size,order}); renderRecent();
       doneToast('✓ 已改到 '+md(date), code, date, size); render();
       delItem(from,it.id); putItem(date,it); return;
     }
     const d = days[date] || (days[date]={date, items:[]});
     const t = new Date();
-    const item = {id:keyOf(code), code, size, order:order||'', loc:loc||'', note:'', t:pad(t.getHours())+':'+pad(t.getMinutes()), ts:Date.now()};
-    placeItem(date,item);
+    const item = {id:keyOf(code), code, size, order:order||'', loc:loc||'', note:'', t:pad(t.getHours())+':'+pad(t.getMinutes()), at:t.getTime(), ts:Date.now(), dv:DEV};
+    stickyActive=true; placeItem(date,item); stickyActive=false;
+    if(stickyRow>0 && pileMode() && stickyG>0 && item.row && (item.row!==stickyRow || gOf(item.idx)!==stickyG)){ const o='第 '+stickyRow+' 列第 '+stickyG+' 格'; stickyRow=item.row; stickyG=gOf(item.idx); saveSR(); renderSticky(); camToast(o+'滿了','接著放第 '+stickyRow+' 列第 '+stickyG+' 格'); }
+    else if(stickyRow>0 && item.row>stickyRow){ const old=stickyRow; stickyRow=item.row; saveSR(); renderSticky(); camToast('第 '+old+' 列滿了','接著放第 '+stickyRow+' 列'); }
     d.items.unshift(item);
     freshId = item.id;
     say('已登記 '+fmtCode(code)+' → '+md(date)+'・'+sizeLbl(size),'ok');
@@ -996,20 +1489,22 @@ body.camOn{overflow:hidden}
     putItem(date,item);
   }
   async function removeItem(date,id){
-    const d=days[date]; if(!d) return;
+    const d=days[date]; if(!d) return; const it0=d.items.find(i=>i.id===id), sp0=it0&&spotOf(date,it0);
     d.items=d.items.filter(i=>i.id!==id); if(!d.items.length) delete days[date];
-    render(); delItem(date,id);
+    delItem(date,id); compactRow(sp0); render();
   }
   async function patchItem(date,id,patch){
     const d=days[date]; if(!d) return; const it=d.items.find(i=>i.id===id); if(!it) return;
-    const pk=laneKey(date,it.size,it.loc,it.order); Object.assign(it,patch); if(!('row' in patch) && !('idx' in patch)) fixPos(date,it,pk); render(); putItem(date,it);
+    const pk=laneKey(date,it.size,it.loc,it.order), sp0=spotOf(date,it); Object.assign(it,patch); if(!('row' in patch) && !('idx' in patch)) fixPos(date,it,pk); putItem(date,it); if(sp0.row!==it.row || sp0.lane!==laneOnly(date,it.size,it.loc) || ('idx' in patch)) compactRow(sp0); render();
   }
   async function moveItem(from,id,to){
     if(!to||to===from) return;
     const d=days[from]; if(!d) return; const it=d.items.find(i=>i.id===id); if(!it) return;
+    const sp0=spotOf(from,it);
     d.items=d.items.filter(i=>i.id!==id); if(!d.items.length) delete days[from];
     (days[to]||(days[to]={date:to,items:[]})).items.unshift(it);
-    { const k0=laneKey(from,it.size,it.loc,it.order); fixPos(to,it,k0); }
+    { const k0=laneKey(from,it.size,it.loc,it.order); if(stickyRow>0 && laneOnly(to,it.size,it.loc)!==sp0.lane) reSticky(to,it,null); else fixPos(to,it,k0); }
+    setTimeout(()=>{ if(compactRow(sp0)) render(); },0);
     freshId=it.id; render(); delItem(from,id); putItem(to,it);
     say('已移到 '+md(to),'ok');
   }
@@ -1032,6 +1527,14 @@ body.camOn{overflow:hidden}
   let wrongAt=0;
   function onCode(raw, manual){
     let code=normCode(raw); if(!code) return;
+    if(appMode==='look' && manual && code.length<12){   // 查詢：輸入後幾碼也找得到
+      const q=code.toLowerCase(), M=[], M2=[]; for(const d in days) days[d].items.forEach(i=>{ if(i.code.toLowerCase().endsWith(q)) (gone(d,i)?M2:M).push(i.code); });
+      let U=[...new Set(M)]; if(!U.length) U=[...new Set(M2)];   // 在庫的優先；找不到才找已出貨的
+      if(U.length===1) code=U[0];
+      else if(U.length>1){ say('有 '+U.length+' 張的後幾碼一樣，請多輸入幾碼：'+U.slice(0,5).map(fmtCode).join('、'),'warn'); return; }
+      else { say('找不到「'+raw+'」','warn'); return; }
+      showLookup(code); return;
+    }
     if($('onlyTrack').checked && !isTrack(code)){
       if(manual){ say('「'+raw+'」不是 12 碼追蹤號碼，已照輸入登記','warn'); }
       else { const n=Date.now(); if(n-wrongAt>2500){ wrongAt=n; $('camSub').innerHTML='<span style="color:#ffb4a8">讀到其他條碼，請對準「お問合せNo」上方的條碼</span>'; setTimeout(()=>{ if(stage==='scan') setStage('scan'); },2500); } return; }
@@ -1040,9 +1543,13 @@ body.camOn{overflow:hidden}
     if(sheetOpen) return;
     lastCode=code; lastAt=now;
     if(appMode==='look'){ showLookup(code); return; }
+    if(appMode==='add'){   // 已經在倉庫的 → 馬上提醒重複，不再問尺寸
+      const live=findCode(code).find(h=>!gone(h.date,h.item));
+      if(live){ const w=whereIs(code); dupAlert(fmtCode(code), md(live.date)+(w?'　📍 '+w:'')); say('「'+fmtCode(code)+'」已經登記過了（'+md(live.date)+'）'+(w?'：'+w:''),'warn'); return; }
+    }
     if(appMode==='add' && isBatch()){
-      if(sizeFixed) addItem(code, current, curSize, '', true);
-      else openSheet(code, '', false);
+      if(sizeFixed) addItem(code, current, curSize, batchOrd(), true);
+      else openSheet(code, batchOrd(), false);
       return;
     }
     if(appMode==='add' && !manual) ocrStart(code);
@@ -1051,13 +1558,13 @@ body.camOn{overflow:hidden}
   }
 
   /* ---------- 揀貨：選出貨日 → 掃箱子 → 綠色＝要出、紅色＝不是這天 ---------- */
-  let pickDay=TODAY;
+  let pickDay='';   // 預設「只找位置」，要揀貨再選日期
   function renderPick(){
     if($('pickPanel').hidden) return;
     const cnt={}; for(const d in days) days[d].items.forEach(i=>{ if(!i.done) cnt[d]=(cnt[d]||0)+1; });
     const ds=[...new Set([TODAY, ...periodDates(), ...Object.keys(cnt)])].sort();
     $('pickDate').innerHTML='<option value=""'+(pickDay===''?' selected':'')+'>📍 只找位置（不揀貨）</option>'+ds.map(d=>'<option value="'+d+'"'+(d===pickDay?' selected':'')+'>'+md(d)+(d===TODAY?' 今天':'')+'　剩 '+(cnt[d]||0)+' 箱</option>').join('');
-    if(!pickDay){ $('pickProg').innerHTML='<span style="font-size:15px">掃傳票就顯示貨放在哪裡</span>'; $('pickLeft').innerHTML=''; return; }
+    if(!pickDay){ $('pickProg').innerHTML='<span style="font-size:15px">輸入追蹤號碼就顯示貨放在哪裡</span>'; $('pickLeft').innerHTML=''; return; }
     const L=(days[pickDay]&&days[pickDay].items)||[], done=L.filter(i=>i.done).length;
     $('pickProg').innerHTML = L.length ? md(pickDay)+' 已揀 '+done+' / '+L.length+' 箱<div class="bar"><i style="width:'+(done/L.length*100)+'%"></i></div>' : md(pickDay)+' 沒有要出的貨';
     const g={}; L.filter(i=>!i.done).forEach(i=>{ const P0=placeOf(pickDay,i.size,i.loc); const k=placeLabel(P0)+(P0&&P0.free==null?'・'+colLbl(i.order):'')+'｜'+sizeLbl(i.size); g[k]=(g[k]||0)+1; });
@@ -1072,19 +1579,19 @@ body.camOn{overflow:hidden}
     const hit=hits.find(h=>h.date===pickDay);
     if(hits.length && pickDay){
       const flash=(ok)=>{ if(camOn()){ const c=$('cam'); c.classList.remove('hit','bad'); void c.offsetWidth; c.classList.add(ok?'hit':'bad'); setTimeout(()=>c.classList.remove('hit','bad'),900); } };
-      const locOf=(d,it)=>'<div class="locbig" style="background:var(--carbon-soft);color:var(--carbon)">📍 '+esc(locText(d,it.size,it.loc,it,it.order))+'</div>';
+      const locOf=(d,it)=>locPlate(d,it)+'<button class="mapgo" data-showmap="'+d+'|'+it.id+'">🗺 在地圖上看</button>';
       if(hit){
         const was=hit.item.done; if(!was && $('pickAuto').checked) setDone(hit.date, hit.item.id, true);
         const L=days[pickDay].items, done=L.filter(i=>i.done).length;
         box.className='lookup on yes';
         box.innerHTML='<div class="verdict">✓ 要出貨</div><div class="code">'+esc(fmtCode(code))+'</div>'+locOf(hit.date,hit.item)+
           '<div class="meta">'+(was?'（之前已標記過）':'')+md(pickDay)+' 已揀 '+done+' / '+L.length+'</div>'+
-          (!$('pickAuto').checked && !hit.item.done ? '<div><button class="donebtn" data-lookdone="'+hit.date+'|'+hit.item.id+'" style="font-size:16px;padding:8px 16px;margin-top:6px">✓ 出貨了</button></div>':'');
+          (!$('pickAuto').checked && !hit.item.done ? '<div><button class="donebtn" data-lookdone="'+hit.date+'|'+hit.item.id+'" style="font-size:16px;padding:8px 16px;margin-top:6px">✓ 出貨了</button></div>':'')+(!hit.item.done && canMapPick() ? '<div><button type="button" class="mvbtn" data-mvcode="'+esc(hit.item.code)+'" style="margin:6px 0 0;min-height:40px;font-size:15px">↔ 搬到別格</button></div>':'');
         buzz(80); flash(true); if(camOn()){ sessionN++; camInfo(); } renderPick(); return;
       } else {
         const h=hits[0];
         box.className='lookup on no';
-        box.innerHTML='<div class="verdict">✗ 不是 '+md(pickDay)+' 的</div><div class="code">'+esc(fmtCode(code))+'</div><div class="big"><div class="bd">'+md(h.date)+' 出貨</div></div>'+locOf(h.date,h.item)+'<div class="meta">放回去</div>';
+        box.innerHTML='<div class="verdict">✗ 放回去</div><div class="code">'+esc(fmtCode(code))+'</div><div class="big"><div class="bd">這張是 '+md(h.date)+' 出貨</div></div><div class="meta">（現在揀的是 '+md(pickDay)+'，這張不用拿）</div>'+locOf(h.date,h.item);
         buzz([80,60,80]); flash(false); return;
       }
     }
@@ -1097,9 +1604,9 @@ body.camOn{overflow:hidden}
     box.className='lookup on';
     box.innerHTML='<div class="code">'+esc(fmtCode(code))+'</div>'+hits.map(h=>{
       const late = h.date<TODAY ? '<div class="meta" style="color:var(--stamp)">出貨日已過</div>' : (h.date===TODAY?'<div class="meta" style="color:var(--stamp)">今天出貨</div>':'');
-      const loc = '<div class="locbig" style="background:var(--carbon-soft);color:var(--carbon)">📍 '+esc(locText(h.date,h.item.size,h.item.loc,h.item,h.item.order))+'</div>';
+      const loc = locPlate(h.date,h.item)+'<button class="mapgo" data-showmap="'+h.date+'|'+h.item.id+'">🗺 在地圖上看</button>';
       return '<div class="big"><div class="bd">'+md(h.date)+'</div><div class="bs" style="--c:'+sizeColor(h.item.size)+'">'+esc(sizeLbl(h.item.size))+'</div></div>'+loc+late+
-        (h.item.done?'<div class="meta" style="color:var(--ok)">✓ 已出貨</div>':'<div><button class="donebtn" data-lookdone="'+h.date+'|'+h.item.id+'" style="font-size:16px;padding:8px 16px;margin-top:6px">✓ 出貨了</button></div>')+
+        (h.item.done?'<div class="meta" style="color:var(--ok)">✓ 已拿走／出貨</div><div><button class="donebtn" data-lookundo="'+h.date+'|'+h.item.id+'|'+esc(h.item.code)+'" style="font-size:16px;padding:8px 16px;margin-top:6px;border-color:var(--stamp);color:var(--stamp)">↩ 復原（還在倉庫）</button></div>':'<div><button class="donebtn" data-lookdone="'+h.date+'|'+h.item.id+'" style="font-size:16px;padding:8px 16px;margin-top:6px">✓ 出貨了</button></div>')+
         (h.item.note?'<div class="meta">'+esc(h.item.note)+'</div>':'');
     }).join('')+(hits.length>1?'<div class="meta" style="color:var(--stamp)">這張登記在 '+hits.length+' 個日期</div>':'');
     buzz(80); if(camOn()){ sessionN++; camInfo(); const c=$('cam'); c.classList.remove('hit','bad'); void c.offsetWidth; c.classList.add('hit'); setTimeout(()=>c.classList.remove('hit'),800); }
@@ -1139,15 +1646,76 @@ body.camOn{overflow:hidden}
     $('shQuick').innerHTML=arr.map(d=>'<button data-qd="'+d+'" aria-pressed="'+(d===pending.date)+'">'+(d===TODAY?'今天 ':'')+md(d)+'</button>').join('');
     const od = pending.order ? parse(pending.order).getDay() : -1;
     $('shOrd').value = pending.order||'';
-    $('shLoc').innerHTML = '📍 '+esc(locText(pending.date, curSize, pending.loc, previewSpot(pending.date,curSize,pending.loc,pending.order), pending.order))+' <button class="linkbtn" id="shLocBtn" style="font-size:14px">換位置</button>';
+    $('shLoc').setAttribute('style', stkStyle(pending.order)); $('shLoc').innerHTML = '📍 '+esc(locText(pending.date, curSize, (pending.loc===stickyLoc?locForDate(pending.date,pending.loc):pending.loc), previewSpot(pending.date,curSize,(pending.loc===stickyLoc?locForDate(pending.date,pending.loc):pending.loc),pending.order), pending.order))+' <button class="linkbtn" id="shLocBtn" style="font-size:14px">換位置</button>';
     $('shColors').innerHTML = WD_ORDER.map(w=>'<button class="cchip" data-cw="'+w+'" aria-pressed="'+(w===od)+'">'+swatch(w)+WD[w]+(colors[w]&&colors[w].name?'<small>'+esc(colors[w].name)+'</small>':'')+'</button>').join('');
-    $('shSizes').innerHTML=sizes.map(s=>'<button class="sz" data-shs="'+esc(s)+'" style="--c:'+sizeColor(s)+'" aria-pressed="'+(s===curSize)+'">'+esc(s)+'</button>').join('');
+    $('shSizes').innerHTML=sizes.map(s=>'<button class="sz" data-shs="'+esc(s)+'" style="--c:'+sizeColor(s)+'" aria-pressed="'+(s===curSize)+'">'+esc(sizeLbl(s))+'</button>').join('');
     const q=$('shQuick').querySelector('[aria-pressed=true]'); q&&q.scrollIntoView({inline:'center',block:'nearest'});
   }
 
   /* ---------- render ---------- */
+  // 重複掃到：畫面中間大大的提醒＋低音嗶嗶（相機畫面也看得到）
+  let dupTimer=0;
+  function dupAlert(code, sub){ buzz([80,60,80]); bigAlert('⚠ 重複掃到', code, '已經登記過了'+(sub?'<br>'+esc(sub):''), false);
+    camToast('⚠ 重複掃到', esc(code)+'<br>已經登記過了'+(sub?'<br>'+esc(sub):''), true); }
+  function bigAlert(title, big, subHtml, ok){
+    let el=$('dupAlert'); if(!el){ el=document.createElement('div'); el.id='dupAlert'; el.setAttribute('role','alert'); document.body.appendChild(el); el.onclick=()=>el.classList.remove('on'); }
+    el.className=ok?'ok':''; el.innerHTML='<div class="da-in"><div class="da-t">'+esc(title)+'</div><div class="da-c">'+esc(big)+'</div><div class="da-s">'+subHtml+'</div></div>';
+    void el.offsetWidth; el.classList.add('on'); clearTimeout(dupTimer); dupTimer=setTimeout(()=>el.classList.remove('on'),2600);
+  }
+  // 地圖上點一格 → 設成「指定位置＋列・格」
+  function setFromMap(v){
+    const [loc,r,g]=v.split('|'); setSticky(loc);
+    stickyRow=+r; stickyG=pileMode()?+g:0; stickySub=-1; saveSR(); renderSticky();
+    mapPick=false; renderMap(); if(pending) renderSheet(); if(camOn()) setStage(stage);
+    const t=locShort(loc)+'・第 '+r+' 列'+(stickyG?'・第 '+g+' 格':'');
+    say('之後掃的放：'+t,'ok'); beep(true); bigAlert('📍 已指定位置', t, '之後掃的都放這裡<br>滿了會自動接下一格', true);
+  }
+  const canMapPick=()=>pileMode()&&layout.colDir!=='h';
+  // 搬一箱：打開那一格 → 點要搬去的格子
+  function moveStart(date,id){
+    const it=days[date]&&days[date].items.find(i=>i.id===id); if(!it) return;
+    const P=placeOf(date,it.size,it.loc); if(!P||P.free!=null){ say('這箱沒有在地圖格子裡，請用「改位置」','warn'); return; }
+    showTab('map'); mapEdit=false; mapPick=true; mapMove={date,id}; cellHi=null;
+    setMap(rmapOf(P.r)); mapSel=P.r+'-'+P.c; renderMap();
+    setTimeout(()=>{ const el=$('mapCell'); if(el) el.scrollIntoView({block:'start',behavior:'smooth'}); },60);
+  }
+  function moveCode(code){ const h=findCode(code).find(q=>!gone(q.date,q.item)); if(!h){ say('找不到在庫的這一張','warn'); return; } moveStart(h.date,h.item.id); }
+  function doMove(v){
+    const mv=mapMove; mapMove=null; mapPick=false;
+    const d=mv&&days[mv.date], it=d&&d.items.find(i=>i.id===mv.id); if(!it){ renderMap(); return; }
+    const [loc,r,g]=v.split('|'), m=loc.match(/^(\d+)-(\d+)-(-?\d+)$/);
+    // 搬去的格子不是這天的 → 出貨日也跟著改成那一格的日期（最接近原本的那天）
+    let nd=mv.date; const ds=((layout.rows[+m[1]]||[])[+m[2]]||[]).map(keyToDate).filter(Boolean);
+    if(ds.length && !ds.includes(nd)) nd=ds.slice().sort((a,b)=>Math.abs(parse(a)-parse(mv.date))-Math.abs(parse(b)-parse(mv.date)))[0];
+    const sp0=spotOf(mv.date,it);
+    if(nd!==mv.date){ d.items=d.items.filter(i=>i.id!==it.id); if(!d.items.length) delete days[mv.date]; (days[nd]||(days[nd]={date:nd,items:[]})).items.unshift(it); delItem(mv.date,it.id); }
+    const H=placeOf(nd,it.size,''); it.loc=(H&&H.key===loc)?'':loc;
+    const keep=[stickyRow,stickyG,stickySub]; stickyRow=+r; stickyG=pileMode()?+g:0; stickySub=-1;
+    stickyActive=true; placeItem(nd,it); stickyActive=false; [stickyRow,stickyG,stickySub]=keep;
+    it.ts=Date.now(); it.dv=DEV; putItem(nd,it); setTimeout(()=>{ if(compactRow(sp0)) render(); },0);
+    freshId=it.id; findHi=it.id; render(); renderMap();
+    const t=locText(nd,it.size,it.loc,it,it.order);
+    say('已搬：'+fmtCode(it.code)+' → '+t,'ok'); beep(true);
+    bigAlert('↔ 已搬好', fmtCode(it.code), esc(t)+(nd!==mv.date?'<br>出貨日改成 '+md(nd):''), true);
+  }
+  // 從黃色欄直接打開地圖點位置
+  function mapPickStart(){
+    showTab('map'); mapEdit=false; mapPick=true; cellHi=null;
+    const m=String(stickyLoc).match(/^(\d+)-(\d+)-/), s=m?{r:+m[1],c:+m[2]}:slotOf(current);
+    if(s){ setMap(rmapOf(s.r)); mapSel=s.r+'-'+s.c; } renderMap();
+    setTimeout(()=>{ const el=$('mapCell'); if(el) el.scrollIntoView({block:'start',behavior:'smooth'}); },60);
+    if(!s) say('先在地圖上點要放的格子，再按「📍 點一格」','ok');
+  }
   function say(t,cls){ const m=$('msg'); m.textContent=t; m.className='msg'+(cls?' '+cls:''); }
-  function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
+  // 像超商收銀：掃到就「嗶」一聲；錯誤或重複是低音「嗶嗶」
+  let AC=null; const soundOn=()=>{ try{ return localStorage.getItem('slipBeep')!=='0'; }catch(_){ return true; } };
+  function unlockAudio(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(C) AC=new C(); } if(AC&&AC.state==='suspended') AC.resume(); }catch(_){} }
+  let lastBeep=0;
+  function beep(ok){ if(!soundOn()) return; const nw=Date.now(); if(ok && nw-lastBeep<250) return; lastBeep=nw; try{ unlockAudio(); if(!AC) return; const t=AC.currentTime;
+    const tone=(f,st,du)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t+st); g.gain.exponentialRampToValueAtTime(0.18,t+st+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+st+du); o.connect(g); g.connect(AC.destination); o.start(t+st); o.stop(t+st+du+0.02); };
+    if(ok) tone(2700,0,0.09); else { tone(420,0,0.13); tone(420,0.18,0.13); } }catch(_){} }
+  function buzz(p){ beep(!Array.isArray(p)); try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
+  ['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{once:true,passive:true}));
 
   function sizeCounts(items){
     const c={}; items.forEach(i=>{ const k=i.size||''; c[k]=(c[k]||0)+1; }); return c;
@@ -1167,18 +1735,39 @@ body.camOn{overflow:hidden}
   ], names:['上排','下排'], subs:[{n:'左',s:['60']},{n:'中',s:['80']},{n:'右',s:['100','120','140','白盒']}]};
   let layout=DEF_LAYOUT; try{ const v=JSON.parse(localStorage.getItem('slipLayout')||'null'); if(v&&v.rows) layout=v; }catch(_){}
   if(!layout.subs) layout.subs=DEF_LAYOUT.subs;
-  function slotOf(date){
-    const k=date.slice(5);
-    for(let r=0;r<layout.rows.length;r++) for(let c=0;c<layout.rows[r].length;c++) if((layout.rows[r][c]||[]).includes(k)) return {r,c,id:r+'-'+c};
-    return null;
+  if(layout.maxRows===undefined) layout.maxRows=15;
+  // 一次性：改成「一開始就分顏色」，在庫的貨照新規則重排
+  let bcMigrated=false;
+  function migrateBC(){
+    const v0=+layout.bcv||0; if(v0>=4 || bcMigrated) return; bcMigrated=true;
+    // 照現場手繪：每區 2 直排、一排 7 格、每格一色往上疊 10 箱
+    if(v0<3){ layout.byColor=true; layout.cmode='dyn'; layout.stk=10; layout.cap=7; layout.maxRows=2; }
+    layout.anySize=true; layout.bcv=4;   // 左中右不分尺寸，依序放
+    setTimeout(()=>{ saveLayout(); const n=replaceAll(); say('已改成：左中右不分尺寸，左邊滿了放中間、再放右邊'+(n?'（在庫 '+n+' 箱已重新排）':''),'ok'); }, 800);
   }
-  const slotName=s=>(layout.names&&layout.names[s.r]||('第'+(s.r+1)+'排'))+' '+(s.c+1)+' 號';
+  let slotCache=new Map(), slotLayout=null;
+  function slotOf(date){
+    if(slotLayout!==layout){ slotCache.clear(); slotLayout=layout; }
+    const k=date.slice(5); if(slotCache.has(k)) return slotCache.get(k);
+    let res=null;
+    for(let r=0;r<layout.rows.length && !res;r++) for(let c=0;c<layout.rows[r].length;c++) if((layout.rows[r][c]||[]).includes(k)){ res={r,c,id:r+'-'+c}; break; }
+    slotCache.set(k,res); return res;
+  }
+  /* 多張地圖：每一排屬於哪張地圖（layout.rmap），可以切換 */
+  const rmapOf=r=>(layout.rmap&&layout.rmap[r])||'倉庫1';
+  const mapList=()=>[...new Set(layout.rows.map((_,r)=>rmapOf(r)))];
+  let curMap=''; try{ curMap=localStorage.getItem('slipCurMap')||''; }catch(_){}
+  const theMap=()=>{ const L=mapList(); return L.includes(curMap)?curMap:L[0]; };
+  const setMap=m=>{ curMap=m; try{ localStorage.setItem('slipCurMap',m); }catch(_){} };
+  const visRows=()=>layout.rows.map((_,r)=>r).filter(r=>rmapOf(r)===theMap());
+  const slotName=s=>(mapList().length>1?rmapOf(s.r)+'・':'')+(layout.names&&layout.names[s.r]||('第'+(s.r+1)+'排'))+' '+(s.c+1)+' 號';
   // 格子裡依尺寸分小格（沒列到的尺寸放最後一小格）
-  function subOf(size){ const S=layout.subs||[]; if(!S.length) return -1; const i=S.findIndex(x=>(x.s||[]).includes(String(size||''))); return i<0?S.length-1:i; }
+  function subOf(size){ const S=layout.subs||[]; if(!S.length) return -1; if(layout.anySize) return 0; let i=S.findIndex(x=>(x.s||[]).includes(String(size||''))); if(i<0) i=S.findIndex(x=>(x.s||[]).includes(sizeBase(size))); return i<0?S.length-1:i; }
   const subName=i=>i<0?'':((layout.subs[i]||{}).n||'');
   // 位置：有指定（loc）就用指定的，否則依出貨日＋尺寸自動算。loc 格式：'排-格-小格' 或 'x:自由文字'
   function placeOf(date,size,loc){
     if(loc && loc.startsWith('x:')) return {free:loc.slice(2), key:loc, manual:true};
+    if(loc && loc.startsWith('o:')){ const q=loc.slice(2).match(/^(\d+)-(\d+)-(-?\d+)$/); if(q) return {r:+q[1], c:+q[2], i:+q[3], key:loc.slice(2), ovf:true}; }
     const m=loc && loc.match(/^(\d+)-(\d+)-(-?\d+)$/);
     if(m) return {r:+m[1], c:+m[2], i:+m[3], key:loc, manual:true};
     const s=slotOf(date); if(!s) return null;
@@ -1186,43 +1775,156 @@ body.camOn{overflow:hidden}
   }
   function placeLabel(P){ if(!P) return '未分配位置'; if(P.free!=null) return P.free; return slotName(P)+(P.i>=0&&subName(P.i)?'・'+subName(P.i):''); }
   const wdOf=o=>o?parse(o).getDay():'x';
+  // 位置牌：像貨架標示，一段一段分開（哪一格｜區｜列｜格｜第幾箱）＋貼紙顏色、尺寸
+  // 入庫（掃描）時間：at＝完整時間；舊資料只有 t（時:分）
+  function inTime(it,full){ if(!it) return ''; if(it.at){ const d=new Date(it.at); const hm=pad(d.getHours())+':'+pad(d.getMinutes());
+      return (full||d.toDateString()!==new Date().toDateString()?(d.getMonth()+1)+'/'+d.getDate()+' ':'')+hm; } return it.t||''; }
+  function itemOf(code){ const h=findCode(code); const x=h.find(q=>!gone(q.date,q.item))||h[0]; return x?x.item:null; }
+  function locPlate(d,it){
+    const P=placeOf(d,it.size,it.loc); const txt=(placeLabel(P)+(P?spotTxt(it):'')).replace(/^・/,'').replace(/（疊第 (\d+) 箱）/,'・由下數第 $1 箱');
+    const seg=txt.split('・').filter(Boolean), w=wdOf(it.order);
+    return '<div class="locbig plate"><div class="psegs">'+seg.map((x,i)=>'<span class="pseg'+(i===0?' p0':'')+'">'+esc(x).replace(/(\d+)/g,'<b>$1</b>')+'</span>').join('')+'</div>'+
+      '<div class="ptags">'+(inTime(it)?'<span class="ptag">🕒 '+esc(inTime(it,true))+' 入庫</span>':'')+'<span class="ptag"><i style="background:'+(w==='x'?'#cfd5dd':'rgb('+colors[w].rgb.join(',')+')')+'"></i>'+esc(colLbl(it.order))+'</span><span class="ptag">'+esc(sizeLbl(it.size))+'</span>'+(P&&P.manual?'<span class="ptag">手動指定</span>':'')+'</div></div>';
+  }
+  const stkStyle=o=>o?'background:rgb('+colors[parse(o).getDay()].rgb.join(',')+');color:#222':'background:var(--carbon-soft);color:var(--carbon)';
   const colLbl=o=>o?COLNAME(parse(o).getDay())+'色':'無貼紙';
   // 位置的最後兩層：第幾列（由上往下）、第幾個（一列最多 cap 個）。每個貼紙顏色從新的一列開始
-  const CAP=()=>Math.max(1, +layout.cap || 15);
-  const spotTxt=sp=>sp&&sp.row?'・第 '+sp.row+' 列・第 '+sp.idx+' 個':'';
-  function locText(date,size,loc,sp,order){ const P=placeOf(date,size,loc); return placeLabel(P)+(P?spotTxt(sp):'')+'（'+(P&&P.free==null?colLbl(order)+'・':'')+sizeLbl(size)+'）'+(P&&P.manual?' ✋':''); }
+  const CAP=()=>Math.max(1, +layout.cap || 15);          // 每列幾格
+  // 每種尺寸可以疊幾箱（沒填＝用「每格往上疊」）；layout.stkBy 存 {'60':10,'80':8} 或 '60:10,80:8'
+  const stkBy=()=>{ const v=layout.stkBy; if(!v) return {}; if(typeof v==='object') return v; const o={}; String(v).split(',').forEach(t=>{ const [k,n]=t.split(':'); if(k&&+n>0) o[k.trim()]=+n; }); return o; };
+  const stkOf=sz=>{ const n=+stkBy()[String(sz||'')]; return n>0?n:Math.max(1,+layout.stk||1); };
+  const STK=()=>Math.max(1, +layout.stk || 1, ...Object.values(stkBy()).map(Number).filter(n=>n>0));   // 每格最多疊幾箱（編號用）
+  const RCAP=()=>CAP()*STK();                             // 一列總共幾箱
+  const gOf=i=>Math.ceil((i||1)/STK()), lvOf=i=>((i||1)-1)%STK()+1;   // 第幾格、由下往上第幾箱
+  const spotTxt=sp=>sp&&sp.row?(STK()>1?'・第 '+sp.row+' 列・第 '+gOf(sp.idx)+' 格（疊第 '+lvOf(sp.idx)+' 箱）':'・第 '+sp.row+' 列・第 '+sp.idx+' 個'):'';
+  function locText(date,size,loc,sp,order){ if(sp && sp.ovf!==undefined) loc=sp.ovf; const P=placeOf(date,size,loc); return placeLabel(P)+(P?spotTxt(sp):'')+'（'+(P&&P.free==null?colLbl(order)+'・':'')+sizeLbl(size)+'）'+(P&&P.manual?' ✋':''); }
   const laneOnly=(date,size,loc)=>{ const P=placeOf(date,size,loc); return P?P.key:'none'; };
-  const laneKey=(date,size,loc,order)=>laneOnly(date,size,loc)+'|'+wdOf(order);
+  const byColor=()=>layout.byColor!==false;
+  const dynColor=()=>byColor() && layout.cmode!=='fix';   // 依現場：沒有固定列，新顏色開新列，多的接在同顏色旁邊
+  // 每個顏色預留幾列（例如白色比較多就留 2 列）：白 1-2、黃 3、藍 4…
+  const RESV=w=>{ const a=String(layout.resv||'').split(','); const n=parseInt(a[WD_ORDER.indexOf(w)]); return n>0?n:1; };
+  function colorRows(w){ let st=1; for(const x of WD_ORDER){ if(x===w) break; st+=RESV(x); } const out=[]; for(let i=0;i<RESV(w);i++) out.push(st+i); return out; }
+  const RESV_TOTAL=()=>WD_ORDER.reduce((a,w)=>a+RESV(w),0);
+  function colorOfRow(r){ for(const w of WD_ORDER) if(colorRows(w).includes(r)) return w; return null; }   // 預設：一開始就分顏色（日＝第1列…土＝第7列）   // 預設：照順序放，不依顏色分列
+  const laneKey=(date,size,loc,order)=>laneOnly(date,size,loc)+'|'+(byColor()?wdOf(order):'');
+  /* 位置索引（大量件數也快）：lane → row → {w, ids:Map(id→idx)}；每次畫面更新時重建一次 */
+  let LIX=null, LPOS=null;
+  function lix(){
+    if(LIX) return LIX; LIX=new Map(); LPOS=new Map();
+    for(const d in days) for(const it of days[d].items){ if(!it.row || gone(d,it)) continue; lixAdd(laneOnly(d,it.size,it.loc), it); }
+    return LIX;
+  }
+  function lixAdd(lane,it){
+    let L=LIX.get(lane); if(!L) LIX.set(lane, L=new Map());
+    let R=L.get(it.row); if(!R) L.set(it.row, R={w:wdOf(it.order), ids:new Map()});
+    R.ids.set(it.id, it.idx); (R.cw=R.cw||new Map()).set(it.id, wdOf(it.order)+'|'+(it.size||'')); LPOS.set(it.id,[lane,it.row]);
+  }
+  function lixDel(id){ const p=LPOS&&LPOS.get(id); if(!p) return; const R=LIX.get(p[0])&&LIX.get(p[0]).get(p[1]); if(R){ R.ids.delete(id); if(R.cw) R.cw.delete(id); if(!R.ids.size) LIX.get(p[0]).delete(p[1]); } LPOS.delete(id); }
   function laneRows(lane, exceptId){
-    const rows={};   // row → {w, idx:Set}
-    for(const d in days) for(const it of days[d].items){
-      if(it.id===exceptId || gone(d,it) || !it.row) continue;
-      if(laneOnly(d,it.size,it.loc)!==lane) continue;
-      const r=rows[it.row]||(rows[it.row]={w:wdOf(it.order), idx:new Set()}); r.idx.add(it.idx);
-    }
+    const rows={}, L=lix().get(lane); if(!L) return rows;
+    L.forEach((R,row)=>{ const idx=new Set(); R.ids.forEach((v,id)=>{ if(id!==exceptId) idx.add(v); }); if(idx.size) rows[row]={w:R.w, idx}; });
     return rows;
   }
+  // 每排最多幾列（0＝不限）。滿了自動改放同一格的隔壁排
+  const MAXR=()=>layout.maxRows===undefined?15:Math.max(0, +layout.maxRows||0);
   function allocSpot(date,size,loc,order,exceptId){
-    const lane=laneOnly(date,size,loc), w=wdOf(order), rows=laneRows(lane,exceptId), cap=CAP();
-    const mine=Object.keys(rows).map(Number).filter(r=>rows[r].w===w).sort((a,b)=>a-b);
-    for(const r of mine){ for(let i=1;i<=cap;i++) if(!rows[r].idx.has(i)) return {row:r, idx:i}; }
-    let r=1; while(rows[r]) r++;                 // 沒有空位 → 用最上面的空列
-    return {row:r, idx:1};
+    const w=wdOf(order), cap=RCAP(), M=MAXR();
+    if(stickyRow>0 && (stickyActive || exceptId==='__preview__')){   // 指定列：從第 N 列開始放，滿了接下一列
+      let lane=laneOnly(date,size,loc), ovf=(loc&&loc.startsWith('o:'))?'':undefined, home;
+      if(stickySub>=0 && !stickyLoc && !String(loc||'').startsWith('x:')){   // 指定了哪一區
+        const mm=String(loc||'').match(/^(\d+)-(\d+)-(-?\d+)$/), H=placeOf(date,size,'');
+        if(mm){ lane=mm[1]+'-'+mm[2]+'-'+stickySub; ovf=lane; }   // 原本手動放的：同一格、換到指定的區
+        else if(H && H.free==null){ lane=H.r+'-'+H.c+'-'+stickySub; ovf = stickySub===H.i ? '' : 'o:'+lane; home=H.key; } }
+      const rows=laneRows(lane,exceptId);
+      if(pileMode() && stickyG>0){ const stk=STK(), G=CAP(); let r=stickyRow, g=stickyG;   // 指定格：疊滿了接下一格，再下一列
+        for(let n=0;n<2000;n++){ const used=rows[r]?rows[r].idx:new Set(); for(let l=1;l<=stkOf(size);l++){ const i=(g-1)*stk+l; if(!used.has(i)) return {row:r, idx:i, ovf, home}; } if(++g>G){ g=1; r++; } } }
+      for(let r=stickyRow; r<stickyRow+200; r++){ const used=rows[r]?rows[r].idx:new Set(); for(let i=1;i<=cap;i++) if(!used.has(i)) return {row:r, idx:i, ovf, home}; }
+    }
+    const tryLane=(lane,limit)=>{
+      if(pileMode()) return pileSpot(lane,limit,w+'|'+(size||''),exceptId);
+      const rows=laneRows(lane,exceptId);
+      const mine=Object.keys(rows).map(Number).filter(r=>(!byColor() || rows[r].w===w) && (!limit || r<=limit)).sort((a,b)=>a-b);
+      for(const r of mine){ for(let i=1;i<=cap;i++) if(!rows[r].idx.has(i)) return {row:r, idx:i}; }
+      let r=1;
+      if(dynColor()){
+        if(w!=='x'){ const mineAll=Object.keys(rows).map(Number).filter(x=>rows[x].w===w).sort((a,b)=>a-b);
+          if(mineAll.length){ const nx=mineAll[mineAll.length-1]+1;            // 同顏色滿了 → 接在它旁邊（下一列）
+            if(limit && nx>limit) return null;
+            return rows[nx] ? {row:nx, idx:1, shift:{lane, from:nx}} : {row:nx, idx:1}; } }
+        while(rows[r]) r++;                                                   // 新顏色 → 第一個空列
+      } else if(byColor()){   // 分顏色：每個顏色先用自己固定的列（日＝第1列、月＝第2列…土＝第7列），滿了再往第8列之後開
+        const mineRes = w==='x' ? [] : colorRows(w).filter(x=>!rows[x]);
+        if(mineRes.length) r=mineRes[0]; else { r=RESV_TOTAL()+1; while(rows[r]) r++; }
+      } else { while(rows[r]) r++; }
+      return (limit && r>limit) ? null : {row:r, idx:1};
+    };
+    const auto = !loc || loc.startsWith('o:');
+    if(!auto) return tryLane(laneOnly(date,size,loc),0);
+    const home=placeOf(date,size,'');
+    if(!home || home.free!=null || !M){ const sp=tryLane(laneOnly(date,size,''),0); sp.ovf=''; return sp; }
+    const n=(layout.subs||[]).length, order2=[home.i];
+    if(n>1) for(let d=1; d<n; d++){ if(home.i+d<n) order2.push(home.i+d); if(home.i-d>=0) order2.push(home.i-d); }
+    if(pileMode()) for(const j of order2){ const lane=home.r+'-'+home.c+'-'+j, sp=pileSpot(lane,M,w+'|'+(size||''),exceptId,true); if(sp){ sp.ovf = j===home.i ? '' : 'o:'+lane; sp.home=home.key; return sp; } }   // 先找同顏色同尺寸還沒疊滿的
+    for(const j of order2){ const lane=home.r+'-'+home.c+'-'+j, sp=tryLane(lane,M); if(sp){ sp.ovf = j===home.i ? '' : 'o:'+lane; sp.home=home.key; return sp; } }
+    const sp=tryLane(home.key,0); sp.ovf=''; sp.full=true; return sp;   // 整格都滿了 → 還是放原排，並提醒
+  }
+  /* 每格一色、往上疊（照現場手繪）：同顏色那疊還沒滿 → 疊上去；滿了 → 旁邊空的一格；新顏色 → 第一個空格 */
+  const pileMode=()=>byColor() && STK()>1;
+  function pileSpot(lane,limit,w,exceptId,onlyOld){
+    const stk=STK(), G=CAP(), L=lix().get(lane), P=new Map();   // 'r|g' → {w, lv:Set}
+    if(L) L.forEach((R,row)=>R.ids.forEach((idx,id)=>{ if(id===exceptId) return; const g=gOf(idx), k=row+'|'+g; let p=P.get(k); if(!p) P.set(k,p={r:row,g,w:R.cw?R.cw.get(id):R.w,lv:new Set()}); p.lv.add(lvOf(idx)); }));
+    const capH=layout.pileMix?stk:stkOf(String(w).split('|')[1]);   // 這個尺寸可以疊幾箱
+    const freeLv=p=>{ for(let l=1;l<=capH;l++) if(!p.lv.has(l)) return l; return 0; };
+    const K=k=>layout.pileMix?String(k).split('|')[0]:String(k);   // 歸貨照尺寸分：同顏色＋同尺寸才疊在一起
+    const mine=[...P.values()].filter(p=>K(p.w)===K(w) && (!limit||p.r<=limit)).sort((a,b)=>a.r-b.r||a.g-b.g);
+    for(const p of mine){ const l=freeLv(p); if(l) return {row:p.r, idx:(p.g-1)*stk+l}; }
+    if(onlyOld) return null;
+    const empty=(r,g)=>!P.has(r+'|'+g);
+    if(mine.length){ const last=mine[mine.length-1];   // 接在同顏色旁邊
+      for(let d=1; d<G; d++) for(const g of [last.g+d,last.g-d]) if(g>=1&&g<=G&&empty(last.r,g)) return {row:last.r, idx:(g-1)*stk+1}; }
+    const maxR=Math.max(0,...[...P.values()].map(p=>p.r));
+    for(let r=1; r<=maxR+1; r++){ if(limit && r>limit) return null; for(let g=1; g<=G; g++) if(empty(r,g)) return {row:r, idx:(g-1)*stk+1}; }
+    return null;
   }
   const previewSpot=(date,size,loc,order)=>allocSpot(date,size,loc,order,'__preview__');
-  function placeItem(date,it){ const sp=allocSpot(date,it.size,it.loc,it.order,it.id); it.row=sp.row; it.idx=sp.idx; }
+  // 有貨被拿走 → 同一列後面的往前補（1,2,4,5 → 1,2,3,4）
+  const autoCompact=()=>layout.compact!==false;
+  const spotOf=(date,it)=>({lane:laneOnly(date,it.size,it.loc), row:it.row});
+  function compactRow(sp, force){
+    LIX=null;
+    if(!sp || !sp.row || (!force && !autoCompact())) return 0;
+    const L=[]; for(const d in days) for(const it of days[d].items) if(!gone(d,it) && it.row===sp.row && laneOnly(d,it.size,it.loc)===sp.lane) L.push([d,it]);
+    L.sort((a,b)=>(a[1].idx||99)-(b[1].idx||99)); let n=0;
+    if(pileMode()){ const stk=STK(), cnt={};   // 每一疊自己往下補，不換格
+      withBulk(()=>L.forEach(([d,it])=>{ const g=gOf(it.idx); cnt[g]=(cnt[g]||0)+1; const v=(g-1)*stk+cnt[g]; if(it.idx!==v){ it.idx=v; putItem(d,it); n++; } })); return n; }
+    withBulk(()=>L.forEach(([d,it],i)=>{ if(it.idx!==i+1){ it.idx=i+1; putItem(d,it); n++; } }));
+    return n;
+  }
+  function moveInRow(date,id,dir){
+    const it=days[date]&&days[date].items.find(i=>i.id===id); if(!it) return;
+    const lane=laneOnly(date,it.size,it.loc); let other=null;
+    for(const d in days) for(const x of days[d].items) if(!gone(d,x) && x.row===it.row && laneOnly(d,x.size,x.loc)===lane && x.idx===it.idx+dir) other=[d,x];
+    if(!other) return;
+    other[1].idx=it.idx; it.idx+=dir; putItem(other[0],other[1]); putItem(date,it); render();
+  }
+  function shiftRows(sh, exceptId){   // 插入一列：後面的列號全部 +1
+    const L=[]; for(const d in days) for(const x of days[d].items) if(x.id!==exceptId && !gone(d,x) && x.row>=sh.from && laneOnly(d,x.size,x.loc)===sh.lane) L.push([d,x]);
+    withBulk(()=>L.forEach(([d,x])=>{ x.row++; putItem(d,x); })); LIX=null; return L.length;
+  }
+  function placeItem(date,it){ const sp=allocSpot(date,it.size,it.loc,it.order,it.id); if(sp.shift){ const n=shiftRows(sp.shift,it.id); if(n && !bulk) say('同顏色放滿了，接在旁邊開新的一列（後面 '+n+' 箱的列號 +1）','ok'); } if(sp.ovf!==undefined){ it.loc=sp.ovf; it.oh=sp.ovf?sp.home:''; } it.row=sp.row; it.idx=sp.idx; if(sp.full && !bulk) say('⚠ 這一格的排都滿了（每排 '+MAXR()+' 列），請考慮放到臨時區','warn'); if(LIX){ lixDel(it.id); if(!gone(date,it)) lixAdd(laneOnly(date,it.size,it.loc), it); } }
   let numbering=false;
   function assignMissingPos(){
-    if(numbering) return 0; numbering=true;
+    if(numbering) return 0; numbering=true; LIX=null;
     const miss=[]; for(const d in days) for(const it of days[d].items) if(!it.row && !gone(d,it)) miss.push([d,it]);
-    miss.sort((a,b)=>tsOf(a[1])-tsOf(b[1])).forEach(([d,it])=>{ placeItem(d,it); putItem(d,it); });
+    withBulk(()=>miss.sort((a,b)=>tsOf(a[1])-tsOf(b[1])).forEach(([d,it])=>{ placeItem(d,it); putItem(d,it); }));
     numbering=false; return miss.length;
   }
-  function fixPos(date,it,oldKey){ const k=laneKey(date,it.size,it.loc,it.order); if(!it.row || k!==oldKey) placeItem(date,it); }
+  function fixPos(date,it,oldKey){ if(it.loc && it.loc.startsWith('o:')){ if(laneOnly(date,it.size,'')!==it.oh) placeItem(date,it); return; } const k=laneKey(date,it.size,it.loc,it.order); if(!it.row || k!==oldKey) placeItem(date,it); }
   const mdk=k=>{ const [m,d]=k.split('-'); return (+m)+'/'+(+d); };
   function saveLayout(){
+    slotCache.clear(); LIX=null;
     try{ localStorage.setItem('slipLayout', JSON.stringify(layout)); }catch(_){}
-    if(mode==='db' && rtdb) rtdb.ref(ROOT+'/layout').set({names:layout.names||[], rows:layout.rows.map(row=>row.map(k=>(k||[]).join(',')||'-')), subs:(layout.subs||[]).map(x=>x.n+':'+(x.s||[]).join(',')), subDir:layout.subDir||'v', posFrom:layout.posFrom||'in', cap:CAP()}).catch(()=>{});   // 雲端存字串，空格存 '-'
+    if(mode==='db' && rtdb) rtdb.ref(ROOT+'/layout').set({rmap:layout.rows.map((_,r)=>rmapOf(r)), names:layout.names||[], rows:layout.rows.map(row=>row.map(k=>(k||[]).join(',')||'-')), subs:(layout.subs||[]).map(x=>x.n+':'+(x.s||[]).join(',')), subDir:layout.subDir||'v', posFrom:layout.posFrom||'in', cap:CAP(), stk:Math.max(1,+layout.stk||1), stkBy:Object.entries(stkBy()).map(([k,n])=>k+':'+n).join(','), compact:autoCompact(), byColor:byColor(), maxRows:MAXR(), anySize:!!layout.anySize, bcv:4, resv:layout.resv||'', cmode:layout.cmode||'dyn'}).catch(()=>{});   // 雲端存字串，空格存 '-'
   }
   let mapFilter='all', mapSel=null;
   const autoExp=()=>!$('autoExp') || $('autoExp').checked;
@@ -1231,7 +1933,246 @@ body.camOn{overflow:hidden}
     const out=[]; for(const d in days) for(const it of days[d].items) if(!gone(d,it)) out.push({date:d,it});
     return out;
   }
-  let mapEdit=false;
+  let mapEdit=false, findHi=null, cellHi=null, mapPick=false, mapMove=null;   // mapMove：{date,id} 搬這一箱   // mapPick：在地圖上點一格當作指定位置
+  /* ===== 3D 倉庫圖（等角視角）：每格的貨疊成一堆，高度＝箱數，顏色＝貼紙顏色 ===== */
+  let view3d=true; try{ view3d=localStorage.getItem('slipV3d')!=='0'; }catch(_){}
+  // 手動放到「不是自己出貨日的格子」的貨
+  function misplaced(){
+    const L=[]; for(const d in days) for(const it of days[d].items){ if(gone(d,it)) continue;
+      const m=String(it.loc||'').match(/^(\d+)-(\d+)-(-?\d+)$/); if(!m) continue; const s=slotOf(d); if(s && (s.r!==+m[1] || s.c!==+m[2])) L.push([d,it,s,+m[3]]); }
+    return L;
+  }
+  function fixMisplaced(){
+    const L=misplaced(); if(!L.length) return;
+    if(!confirm('把 '+L.length+' 箱移回自己出貨日的格子？\n（區照原本的，列・格會重新排）\n移完照畫面上的新位置擺放。')) return;
+    LIX=null; withBulk(()=>L.forEach(([d,it,sl,i])=>{ it.loc=sl.r+'-'+sl.c+'-'+i; it.oh=''; placeItem(d,it); putItem(d,it); }));
+    LIX=null; render(); say('已把 '+L.length+' 箱移回自己日期的格子，點上面的日期可以看在哪','ok');
+  }
+  function draw3D(cell, focus){
+    // 斜前方俯視（像站在倉庫門口看）：x＝左右、y＝前後（0＝最裡面）、z＝高度
+    const W=10, D=9, G=2.4, A=15, KX=-0.32, KY=0.62;
+    const P=(x,y,z)=>[x + y*KX, y*KY - z];
+    const VR=visRows(), rowsN=VR.length, colsN=Math.max(1,...VR.map(r=>layout.rows[r].length));
+    let maxC=1; VR.forEach(r=>layout.rows[r].forEach((k,c)=>{ maxC=Math.max(maxC,(cell[r+'-'+c]||[]).length); }));
+    const HMAX=7;   // 只看有多少貨：矮一點，不擋到後面
+    const pts=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+    const shade=(rgb,f)=>'rgb('+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*f)))).join(',')+')';
+    const prism=(x,y,z,w,d,h,rgb)=>{
+      const top=[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+      const fr=[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+      const rt=[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)];
+      return '<polygon points="'+pts(rt)+'" fill="'+shade(rgb,.70)+'" stroke="rgba(0,0,0,.28)" stroke-width=".18"/>'+
+             '<polygon points="'+pts(fr)+'" fill="'+shade(rgb,.86)+'" stroke="rgba(0,0,0,.28)" stroke-width=".18"/>'+
+             '<polygon points="'+pts(top)+'" fill="'+shade(rgb,1.05)+'" stroke="rgba(0,0,0,.28)" stroke-width=".18"/>';
+    };
+    const XW=colsN*(W+G)-G, rowY=r=>r*(D+A);
+    const YD=rowY(rowsN-1)+D;
+    let out='<polygon points="'+pts([P(-2,-2,0),P(XW+2,-2,0),P(XW+2,YD+11,0),P(-2,YD+11,0)])+'" fill="#eef1f5" stroke="#cfd6df" stroke-width=".3"/>';
+    for(let r=0;r<rowsN-1;r++){ const y1=rowY(r)+D+8.5, y2=rowY(r+1)-1.2;
+      out+='<polygon points="'+pts([P(-2,y1,0),P(XW+2,y1,0),P(XW+2,y2,0),P(-2,y2,0)])+'" fill="#fafbfc"/>';
+      const m=P(XW/2,(y1+y2)/2,0); out+='<text x="'+m[0].toFixed(1)+'" y="'+(m[1]+1).toFixed(1)+'" class="t3a">通　道</text>'; }
+    let labels='', allLab='';
+    let rowLab='';
+    VR.forEach((r,vi)=>{ const row=layout.rows[r];
+      labels='';
+      const lp=P(-6, rowY(vi)+D/2, 0); rowLab+='<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+1).toFixed(1)+'" class="t3r">'+esc((layout.names&&layout.names[r])||('第'+(r+1)+'排'))+'</text>';
+      row.forEach((keys,c)=>{
+        const id=r+'-'+c, L=cell[id]||[], x=c*(W+G), y=rowY(vi);
+        const isToday=L.some(q=>q.date===TODAY), isFound=(findHi&&L.some(q=>q.it.id===findHi))||(focus&&L.length);
+        const sel = mapSel && !mapSel.startsWith('x:') && mapSel.split('-').slice(0,2).join('-')===id;
+        let g='<g class="s3'+(isToday?' t':'')+(isFound?' f':'')+(sel?' sel':'')+'" data-slot="'+id+'"'+(isFound?' data-found="1"':'')+'>';
+        g+='<polygon class="tile" points="'+pts([P(x,y,0),P(x+W,y,0),P(x+W,y+D,0),P(x,y+D,0)])+'" fill="'+(isFound?'#ffb340':L.length?'#d3deeb':'#f6f8fa')+'" stroke="'+(isToday?'#c8372d':isFound?'#e08600':'#a9b3bf')+'" stroke-width="'+(isToday||isFound?.9:.3)+'"/>';
+        let h=0;
+        if(L.length){
+          h=Math.max(1.6, HMAX*Math.sqrt(L.length/maxC));
+          h=0;   // 平的：不畫立體，箱數寫在格子裡
+        }
+        out+=g+'</g>';
+        const tp=P(x+W/2,y+D/2,h);
+        if(L.length) labels+=(isToday?'<text x="'+tp[0].toFixed(1)+'" y="'+(tp[1]-3).toFixed(1)+'" class="t3t">今天</text>':'');
+        const fp=P(x+W/2, y+D+1.4, 0);
+        labels+='<text x="'+fp[0].toFixed(1)+'" y="'+(fp[1]+2).toFixed(1)+'" class="t3d"><tspan class="t3no">'+(c+1)+'</tspan>'+[...keys, ...[...new Set(L.map(q=>q.date.slice(5)))].filter(k=>!keys.includes(k)).sort()].map((k,j)=>'<tspan x="'+fp[0].toFixed(1)+'" dy="'+(j?3.1:3.4)+'"'+(L.some(q=>q.date.slice(5)===k)?' class="on"':'')+'>'+(keys.includes(k)?'':'＋')+mdk(k)+(()=>{ const n=L.filter(q=>q.date.slice(5)===k).length; return n?' <tspan class="t3c">'+n+'箱</tspan>':''; })()+'</tspan>').join('')+'</text>';
+      });
+      allLab+=labels;
+    });
+    const corners=[P(-2,-2,0),P(XW+2,-2,0),P(XW+2,YD+11,0),P(-2,YD+11,0),P(0,0,4),P(XW,0,4)];
+    const minX=Math.min(...corners.map(p=>p[0]))-13, maxX=Math.max(...corners.map(p=>p[0]))+2, minY=Math.min(...corners.map(p=>p[1]))-2, maxY=Math.max(...corners.map(p=>p[1]))+3;
+    const byD={}; VR.forEach(r=>layout.rows[r].forEach((k,c)=>(cell[r+'-'+c]||[]).forEach(q=>{ byD[q.date]=(byD[q.date]||0)+1; })));
+    const ds=Object.keys(byD).sort();
+    const mis=misplaced();
+    return (mis.length?'<div class="miswarn">⚠ 有 <b>'+mis.length+'</b> 箱放在別天的格子（地圖上「＋」的那些）<br><button type="button" class="donebtn" data-fixmis="1">移回自己日期的格子</button></div>':'')+'<div class="daytot">'+(ds.length?ds.map(d=>'<span data-day="'+d+'" class="'+(d===TODAY?'t':'')+(mapFilter==='d:'+d?' on':'')+'" role="button">'+md(d)+'<b>'+byD[d]+'</b>箱</span>').join(''):'<span>沒有在庫的貨</span>')+'</div>'+
+      '<div class="w3d"><svg viewBox="'+minX.toFixed(1)+' '+minY.toFixed(1)+' '+(maxX-minX).toFixed(1)+' '+(maxY-minY).toFixed(1)+'" role="img" aria-label="倉庫 3D 圖">'+out+allLab+rowLab+'</svg></div>'+
+      '<p class="meta" style="margin:4px 8px">上面＝每一天有幾箱（點一下只看那天的貨在哪），<b style="color:#e08600">橘色</b>＝要找的貨在這一格。點一格看裡面怎麼擺。</p>';
+  }
+  /* 格子內部 3D：一列 15 個小箱子，第 1 列在最裡面（最上面），往前排 */
+  function draw3DLane(byR, order, cap){
+    const U=4, GX=.5, RD=6.6, H=2.2, KX=-0.22, KY=0.9;
+    const P=(x,y,z)=>[x + y*KX, y*KY - z];
+    const pts=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+    const shade=(rgb,f)=>'rgb('+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*f)))).join(',')+')';
+    let n=cap; order.forEach(r=>{ const R=byR[r]||{}; Object.keys(R).forEach(k=>n=Math.max(n,+k)); });
+    const LW=11, XW=LW+n*(U+GX), YD=order.length*RD+1;
+    let out='<polygon points="'+pts([P(-1,-1,0),P(XW+1,-1,0),P(XW+1,YD,0),P(-1,YD,0)])+'" fill="#eef1f5" stroke="#cfd6df" stroke-width=".25"/>';
+    order.forEach((r,ri)=>{
+      const R=byR[r]||{}, items=Object.values(R), y=ri*RD+.6;
+      const fixedW = byColor() && !dynColor() ? colorOfRow(r) : null;
+      const ws=[...new Set(items.map(x=>wdOf(x.it.order)))], w = fixedW!=null?fixedW : (ws.length===1?ws[0]:null);
+      const lbg = w==null||w==='x' ? [210,216,224] : colors[w].rgb;
+      const hi=items.some(x=>x.it.id===findHi);
+      // 列名牌（地上）
+      out+='<polygon points="'+pts([P(0,y,0),P(LW-1.2,y,0),P(LW-1.2,y+U,0),P(0,y+U,0)])+'" fill="'+shade(lbg,1)+'" stroke="'+(hi?'#ff9500':'rgba(0,0,0,.25)')+'" stroke-width="'+(hi?.8:.2)+'"/>';
+      const lp=P((LW-1.2)/2, y+U/2, 0);
+      out+='<text x="'+lp[0].toFixed(2)+'" y="'+(lp[1]+.9).toFixed(2)+'" class="t4l">'+r+(w==null?'':' '+(w==='x'?'無':esc(COLNAME(w))))+'</text>';
+      for(let k=1;k<=n;k++){
+        const x0=LW+(k-1)*(U+GX), q=R[k];
+        if(!q){ out+='<polygon points="'+pts([P(x0,y,0),P(x0+U,y,0),P(x0+U,y+U,0),P(x0,y+U,0)])+'" fill="none" stroke="#c3cad4" stroke-width=".18" stroke-dasharray=".6 .5"/>'; continue; }
+        const qw=wdOf(q.it.order), rgb = qw==='x'?[205,211,219]:colors[qw].rgb;
+        const isT=q.date===TODAY, isF=q.it.id===findHi, isS=q.it.id===cellHi;
+        const top=[P(x0,y,H),P(x0+U,y,H),P(x0+U,y+U,H),P(x0,y+U,H)];
+        const fr=[P(x0,y+U,0),P(x0+U,y+U,0),P(x0+U,y+U,H),P(x0,y+U,H)];
+        const rt=[P(x0+U,y,0),P(x0+U,y+U,0),P(x0+U,y+U,H),P(x0+U,y,H)];
+        const st=isS?'#1d2a44':isF?'#ff9500':isT?'#c8372d':'rgba(0,0,0,.3)', sw=(isS||isF||isT)?.6:.15;
+        out+='<g class="c3'+(isF?' f':'')+'" data-cell="'+q.date+'|'+q.it.id+'">'+
+          '<polygon points="'+pts(rt)+'" fill="'+shade(rgb,.70)+'" stroke="'+st+'" stroke-width="'+sw+'"/>'+
+          '<polygon points="'+pts(fr)+'" fill="'+shade(rgb,.86)+'" stroke="'+st+'" stroke-width="'+sw+'"/>'+
+          '<polygon points="'+pts(top)+'" fill="'+shade(rgb,1.05)+'" stroke="'+st+'" stroke-width="'+sw+'"/>';
+        const tp=P(x0+U/2,y+U/2,H); out+='<text x="'+tp[0].toFixed(2)+'" y="'+(tp[1]+.8).toFixed(2)+'" class="t4n">'+k+'</text></g>';
+      }
+    });
+    const c=[P(-1,-1,0),P(XW+1,-1,0),P(XW+1,YD,0),P(-1,YD,0),P(0,0,H+1),P(XW,0,H+1)];
+    const minX=Math.min(...c.map(p=>p[0]))-1, maxX=Math.max(...c.map(p=>p[0]))+1, minY=Math.min(...c.map(p=>p[1]))-1, maxY=Math.max(...c.map(p=>p[1]))+1;
+    return '<svg class="lane3d" viewBox="'+minX.toFixed(1)+' '+minY.toFixed(1)+' '+(maxX-minX).toFixed(1)+' '+(maxY-minY).toFixed(1)+'" role="img" aria-label="這一排的 3D 圖">'+out+'</svg>';
+  }
+  /* 照現場手繪圖：尺寸區左右並排、中間是通路；每一「列」是直的一排（由上往下放），列號由左往右 */
+  function slotAreas(sid, S, cell, cap){
+    return S.map((sub,i)=>{
+      const M=cell[sid+'-'+(S.length&&sub.n!==''?i:-1)]||cell[sid+'-'+i]||[];
+      const byR={}; M.forEach(x=>{ (byR[x.it.row||0]=byR[x.it.row||0]||{})[x.it.idx||0]=x; });
+      const used=Object.keys(byR).map(Number).filter(Boolean);
+      let n=used.length?Math.max(...used):0;
+      n = pileMode() ? Math.max(n, MAXR()&&MAXR()<=8?MAXR():1) : byColor()&&!dynColor() ? Math.max(n,RESV_TOTAL()) : Math.max(n+(M.length?0:1),1);
+      let depth=cap; Object.values(byR).forEach(R=>Object.keys(R).forEach(k=>depth=Math.max(depth,+k)));
+      depth=Math.ceil(depth/STK());   // 幾格（每格往上疊 STK 箱）
+      const cols=[]; for(let r=1;r<=Math.min(n,80);r++){
+        const R=byR[r]||{}, items=Object.values(R), fixedW = byColor()&&!dynColor() ? colorOfRow(r) : null;
+        const ws=[...new Set(items.map(x=>wdOf(x.it.order)))], w = fixedW!=null?fixedW:(ws.length===1?ws[0]:null);
+        const G={}; items.forEach(x=>{ const g=gOf(x.it.idx); (G[g]=G[g]||[]).push(x); }); Object.values(G).forEach(a=>a.sort((p,q)=>(p.it.idx||0)-(q.it.idx||0)));
+        cols.push({r, R:G, w, hi:items.some(x=>x.it.id===findHi)});
+      }
+      return {sub, i, M, cols, depth};
+    });
+  }
+  function drawSlotV(sid, S, cell, si, cap){
+    const areas=slotAreas(sid,S,cell,cap);
+    const addBtn=pos=>'<button type="button" class="vadd" data-addsub="'+pos+'" aria-label="'+(pos===0?'在最左邊加一區':'在最右邊加一區')+'"><b>＋</b><span>加<br>一<br>區</span></button>';
+    if(!view3d || mapPick){   // 平面（點選位置時一定用平面，比較好點）
+      let h='<div class="vmap">'+addBtn(0);
+      areas.forEach((A,ai)=>{
+        if(ai) h+='<div class="vaisle"><span>通<br>路</span></div>';
+        h+='<div class="varea'+(si===A.i?' insel':'')+'"'+(si===A.i?' id="inSel"':'')+'><div class="vcols">';
+        A.cols.forEach(C=>{
+          const lbg = C.w==null||C.w==='x' ? 'var(--line)' : 'rgb('+colors[C.w].rgb.join(',')+')';
+          h+='<div class="vcol'+(C.hi?' hi':'')+'"><span class="vlab" style="background:var(--line)">'+C.r+'</span>';
+          const subI=(layout.subs||[]).length?A.i:-1;
+          for(let k=1;k<=A.depth;k++){ const pile=C.R[k];
+            const isStk = stickyLoc===sid+'-'+subI && stickyRow===C.r && (!pileMode()||stickyG===k);
+            if(mapPick){ const n=pile?pile.length:0, ch=stkOf(n?pile[0].it.size:'');
+              const ws=n?[...new Set(pile.map(q=>wdOf(q.it.order)))]:[], cs=ws.map(w=>w==='x'?'#cfd5dd':'rgb('+colors[w].rgb.join(',')+')');
+              const bg=!n?'':cs.length===1?cs[0]:'linear-gradient(to top,'+cs.map((c,i)=>c+' '+(i*100/cs.length)+'% '+((i+1)*100/cs.length)+'%').join(',')+')';
+              const cn=ws.map(w=>w==='x'?'無':COLNAME(w)).join('・');
+              const isCur=mapMove&&n&&pile.some(q=>q.it.id===mapMove.id);
+              h+='<button type="button" class="ic pk'+(isCur?' cur':'')+(n?' some':'')+(n>=ch?' full2':'')+(isStk?' stk':'')+'"'+(n?' style="background:'+bg+'"':'')+' data-setloc="'+sid+'-'+subI+'|'+C.r+'|'+k+'" aria-label="指定放第'+C.r+'列第'+k+'格'+(n?'，'+cn+' '+n+'箱':'，空的')+'">'+(n?'<b>'+n+'</b><small>'+esc(cn)+'</small>':'')+'</button>'; continue; }
+            if(!pile||!pile.length){ h+='<span class="ic'+(isStk?' stk':'')+'"></span>'; continue; }
+            const x=pile.find(q=>q.it.id===findHi)||pile.find(q=>q.it.id===cellHi)||pile[pile.length-1];
+            const cs=pile.map(q=>{ const qw=wdOf(q.it.order); return qw==='x'?'#cfd5dd':'rgb('+colors[qw].rgb.join(',')+')'; });
+            const bg=[...new Set(cs)].length===1?cs[0]:'linear-gradient(to top,'+cs.map((c,i)=>c+' '+(i*100/cs.length)+'% '+((i+1)*100/cs.length)+'%').join(',')+')';
+            const any=f=>pile.some(f), stk=STK();
+            h+='<button class="ic full'+(isStk?' stk':'')+(any(q=>q.date===TODAY)?' t':'')+(any(q=>q.it.id===findHi)?' f':'')+(any(q=>q.it.id===cellHi)?' sel':'')+'" style="background:'+bg+'" data-cell="'+x.date+'|'+x.it.id+'" aria-label="第'+C.r+'列第'+k+'格，疊'+pile.length+'箱">'+(stk>1?'<b>'+pile.length+'</b><small>'+'箱'+'</small>':k)+'</button>'; }
+          h+='</div>';
+        });
+        h+='</div><div class="vname"><b>'+esc(A.sub.n||'')+'</b> '+(layout.anySize?'':esc((A.sub.s||[]).length>2?A.sub.s[0]+'〜':(A.sub.s||[]).join('・')))+'<br><span class="meta">'+A.M.length+' 箱</span></div></div>';
+      });
+      return h+addBtn(S.length)+'</div>';
+    }
+    // 3D
+    const U=4, GX=.7, DY=4.6, LH=8, AW=9, H=2.4, KX=-0.18, KY=0.78, HS=STK()>1?Math.min(2.4,4.2/STK()):H;
+    const P=(x,y,z)=>[x + y*KX, y*KY - z];
+    const pts=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+    const shade=(rgb,f)=>'rgb('+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*f)))).join(',')+')';
+    const depth=Math.max(...areas.map(A=>A.depth));
+    let x=0; const pos=[];
+    areas.forEach((A,ai)=>{ if(ai) x+=AW; pos.push(x); x+=A.cols.length*(U+GX)-GX; });
+    const XW=x, YD=LH+depth*DY, FR=STK()>1, PY=FR?YD:0, EX=FR?6.8:0;   // 疊高時列名牌放前面，才不會被擋住
+    let out='<polygon points="'+pts([P(-1.5,-1,0),P(XW+1.5,-1,0),P(XW+1.5,YD+7+EX,0),P(-1.5,YD+7+EX,0)])+'" fill="#eef1f5" stroke="#cfd6df" stroke-width=".25"/>';
+    areas.forEach((A,ai)=>{ if(ai){ const ax=pos[ai]-AW+.8, aw=AW-1.6;
+      out+='<polygon points="'+pts([P(ax,-1,0),P(ax+aw,-1,0),P(ax+aw,YD+7+EX,0),P(ax,YD+7+EX,0)])+'" fill="#fbfcfd" stroke="#d6dbe2" stroke-dasharray="1 1" stroke-width=".25"/>';
+      const m=P(ax+aw/2, YD/2, 0); out+='<text x="'+m[0].toFixed(1)+'" y="'+m[1].toFixed(1)+'" class="t5a">通</text><text x="'+m[0].toFixed(1)+'" y="'+(m[1]+4).toFixed(1)+'" class="t5a">路</text>'; } });
+    // 列名牌（最裡面）
+    areas.forEach((A,ai)=>A.cols.forEach((C,ci)=>{ const x0=pos[ai]+ci*(U+GX);
+      const lbg = [214,220,228];
+      out+='<polygon points="'+pts([P(x0,PY,0),P(x0+U,PY,0),P(x0+U,PY+LH-3.4,0),P(x0,PY+LH-3.4,0)])+'" fill="'+shade(lbg,1)+'" stroke="'+(C.hi?'#ff9500':'rgba(0,0,0,.25)')+'" stroke-width="'+(C.hi?.7:.2)+'"/>';
+      const lp=P(x0+U/2,PY+(LH-3.4)/2,0); out+='<text x="'+lp[0].toFixed(2)+'" y="'+(lp[1]+1.1).toFixed(2)+'" class="t5l">'+C.r+'</text>';
+    }));
+    // 箱子：由裡到外、由左到右
+    for(let k=1;k<=depth;k++){
+      areas.forEach((A,ai)=>A.cols.forEach((C,ci)=>{
+        const x0=pos[ai]+ci*(U+GX), y=LH+(k-1)*DY, pile=C.R[k]||[];
+        if(k>A.depth) return;
+        if(!pile.length){ out+='<polygon points="'+pts([P(x0,y,0),P(x0+U,y,0),P(x0+U,y+DY-.6,0),P(x0,y+DY-.6,0)])+'" fill="none" stroke="#c3cad4" stroke-width=".18" stroke-dasharray=".6 .5"/>'; return; }
+        pile.forEach((q,li)=>{
+        const qw=wdOf(q.it.order), rgb=qw==='x'?[205,211,219]:colors[qw].rgb, d=DY-.6, z0=li*HS, z1=z0+HS;
+        const isT=q.date===TODAY, isF=q.it.id===findHi, isS=pileMode()?pile.some(z=>z.it.id===cellHi):q.it.id===cellHi;
+        const st=isS?'#1d2a44':isF?'#ff9500':isT?'#c8372d':'rgba(0,0,0,.3)', sw=(isS||isF||isT)?.6:.15;
+        const top=[P(x0,y,z1),P(x0+U,y,z1),P(x0+U,y+d,z1),P(x0,y+d,z1)], fr=[P(x0,y+d,z0),P(x0+U,y+d,z0),P(x0+U,y+d,z1),P(x0,y+d,z1)], rt=[P(x0+U,y,z0),P(x0+U,y+d,z0),P(x0+U,y+d,z1),P(x0+U,y,z1)];
+        out+='<g class="c3'+(isF?' f':'')+'" data-cell="'+q.date+'|'+q.it.id+'"><polygon points="'+pts(rt)+'" fill="'+shade(rgb,.70)+'" stroke="'+st+'" stroke-width="'+sw+'"/><polygon points="'+pts(fr)+'" fill="'+shade(rgb,.86)+'" stroke="'+st+'" stroke-width="'+sw+'"/><polygon points="'+pts(top)+'" fill="'+shade(rgb,1.05)+'" stroke="'+st+'" stroke-width="'+sw+'"/>';
+        if(li===pile.length-1){ const tp=P(x0+U/2,y+d/2,z1); out+='<text x="'+tp[0].toFixed(2)+'" y="'+(tp[1]+.7).toFixed(2)+'" class="t4n">'+(STK()>1?pile.length:k)+'</text>'; }
+        out+='</g>'; });
+        { const top=pile[pile.length-1], zt=Math.max(pile.length*HS,2), xa=x0-GX/2, xb=x0+U+GX/2, ya=y-.3, yb=y+DY-.3;   // 點的範圍放大：整疊＋周圍
+          out+='<g class="c3 hit" data-cell="'+top.date+'|'+top.it.id+'"><polygon points="'+pts([P(xa,ya,zt),P(xb,ya,zt),P(xb,yb,zt),P(xa,yb,zt)])+'"/><polygon points="'+pts([P(xa,yb,0),P(xb,yb,0),P(xb,yb,zt),P(xa,yb,zt)])+'"/><polygon points="'+pts([P(xb,ya,0),P(xb,yb,0),P(xb,yb,zt),P(xb,ya,zt)])+'"/></g>'; }
+      }));
+    }
+    // 尺寸區名稱（最前面）
+    areas.forEach((A,ai)=>{ const w=A.cols.length*(U+GX)-GX, p=P(pos[ai]+w/2, YD+4+EX, 0);
+      out+='<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" class="t5n'+(si===A.i?' on':'')+'">'+esc(A.sub.n||'')+(A.cols.length>3&&!layout.anySize?'（'+esc((A.sub.s||[]).length>2?A.sub.s[0]+'〜':(A.sub.s||[]).join('/'))+'）':' ')+A.M.length+'箱</text>'; });
+    const c=[P(-1.5,-1,0),P(XW+1.5,-1,0),P(XW+1.5,YD+7+EX,0),P(-1.5,YD+7+EX,0),P(0,LH,Math.max(H,HS*STK())+1)];
+    const minX=Math.min(...c.map(p=>p[0]))-1, maxX=Math.max(...c.map(p=>p[0]))+1, minY=Math.min(...c.map(p=>p[1]))-1, maxY=Math.max(...c.map(p=>p[1]))+1;
+    const ncol=areas.reduce((a,A)=>a+A.cols.length,0);
+    return '<div class="row" style="justify-content:space-between;margin:0 4px 4px"><button type="button" class="donebtn" data-addsub="0">＋ 左邊加一區</button><button type="button" class="donebtn" data-addsub="'+S.length+'">右邊加一區 ＋</button></div><div class="w3d" style="background:none"><svg class="lane3d" style="min-width:'+(ncol>10?ncol*24:0)+'px;max-width:'+Math.max(320,ncol*70+120)+'px;margin:0 auto" viewBox="'+minX.toFixed(1)+' '+minY.toFixed(1)+' '+(maxX-minX).toFixed(1)+' '+(maxY-minY).toFixed(1)+'" role="img" aria-label="格子內部 3D 圖">'+out+'</svg></div>';
+  }
+  const setView=v=>{ view3d=v; try{ localStorage.setItem('slipV3d',v?'1':'0'); }catch(_){} $('v3d').setAttribute('aria-pressed',v); $('v2d').setAttribute('aria-pressed',!v); renderMap(); };
+  // 那一列的 15 格，找到的那一格標出來
+  function rowStrip(date,it){
+    if(!it.row) return '';
+    const lane=laneOnly(date,it.size,it.loc), used=new Set();
+    for(const d in days) for(const x of days[d].items) if(!gone(d,x) && x.row===it.row && laneOnly(d,x.size,x.loc)===lane) used.add(x.idx);
+    if(pileMode()) return '';   // 疊的模式：上面一行已經寫清楚位置，不用再畫
+    if(false){
+      const cnt={}; for(const d in days) for(const x of days[d].items) if(!gone(d,x) && x.row===it.row && laneOnly(d,x.size,x.loc)===lane){ const g=gOf(x.idx); cnt[g]=(cnt[g]||0)+1; }
+      const me=gOf(it.idx), G=Math.max(CAP(), me);   // 直的：跟地圖一樣，第 1 格在最上面
+      let h='<div class="vstrip"><b>第 '+it.row+' 列</b>';
+      for(let g=1; g<=G; g++) h+='<div class="vs'+(g===me?' me':cnt[g]?' on':'')+'"><span>'+g+'</span><i>'+(g===me?'👉 這一格　疊第 '+lvOf(it.idx)+' 箱（共 '+(cnt[me]||0)+' 箱）':cnt[g]?cnt[g]+' 箱':'')+'</i></div>';
+      return h+'</div>';
+    }
+    const cap=Math.max(RCAP(), it.idx||0); let h='<div class="strip"><span>第 '+it.row+' 列</span>';
+    for(let i=1;i<=cap;i++) h+='<i class="'+(i===it.idx?'me':used.has(i)?'on':'')+'">'+(i===it.idx?i:'')+'</i>';
+    return h+'</div>';
+  }
+  function showOnMap(date,id){
+    const it=days[date]&&days[date].items.find(i=>i.id===id); if(!it) return;
+    const P=placeOf(date,it.size,it.loc);
+    findHi=id; cellHi=id; mapFilter='all'; mapEdit=false; if(P && P.free==null && P.r!=null) setMap(rmapOf(P.r));
+    ['mfAll','mfToday','mfTmr'].forEach(x=>$(x).setAttribute('aria-pressed', x==='mfAll'));
+    mapSel = !P ? 'none' : P.free!=null ? 'x:'+P.free : P.r+'-'+P.c+'-'+P.i;
+    if(camOn()) stopScan();
+    showTab('map'); renderMap();
+    $('mapBanner').innerHTML='<b>📍 '+esc(fmtCode(it.code))+'</b><br>'+esc(locText(date,it.size,it.loc,it,it.order))+' <button class="linkbtn" id="mapHiClear">✕</button>'+rowStrip(date,it);
+    $('mapBanner').hidden=false;
+    setTimeout(()=>{ const f=document.querySelector('[data-found]'); if(f) f.scrollIntoView({block:'center',inline:'center',behavior:'smooth'}); else $('viewMap').scrollIntoView({behavior:'smooth'}); },60);
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-showmap]'); if(b){ e.stopPropagation(); const i=b.dataset.showmap.indexOf('|'); showOnMap(b.dataset.showmap.slice(0,i), b.dataset.showmap.slice(i+1)); return; }
+    if(e.target.closest('#mapHiClear')){ findHi=null; $('mapBanner').hidden=true; renderMap(); }
+  }, true);
   function renderMap(){
     if(!$('map')) return;
     const tm=ymd(new Date(Date.now()+864e5));
@@ -1246,97 +2187,275 @@ body.camOn{overflow:hidden}
       if(!P) none.push(x); else if(P.free!=null) (free[P.free]=free[P.free]||[]).push(x);
       else { const sid=P.r+'-'+P.c; (cell[sid+'-'+P.i]=cell[sid+'-'+P.i]||[]).push(x); (cell[sid]=cell[sid]||[]).push(x); } });
     const S=layout.subs||[];
-    let h='<div class="wh">';
-    layout.rows.forEach((row,r)=>{
-      h+='<div class="whlbl">'+esc((layout.names&&layout.names[r])||('第'+(r+1)+'排'))+(mapEdit?'':'　<span style="opacity:.8">● 每條＝一列，數字＝列號・個數（第 1 列在'+(layout.posFrom==='aisle'?'最下面':'最上面')+'）</span>')+'</div><div class="'+(mapEdit?'whedit':'whrow')+'" style="grid-template-columns:repeat('+row.length+',minmax('+(layout.subDir==='h'?96:Math.max(96,(layout.subs||[]).length*44))+'px,1fr))">';
+    let h='<div class="wh">'; const VR=visRows();
+    layout.rows.forEach((row,r)=>{ if(!VR.includes(r)) return;
+      h+='<div class="whlbl">'+esc((layout.names&&layout.names[r])||('第'+(r+1)+'排'))+(mapEdit?' <span class="colbtns"><button type="button" class="colbtn" data-addcol="'+r+'">＋ 加一格</button>'+(row.length>1?'<button type="button" class="colbtn" data-delcol="'+r+'">－ 減最後一格</button>':'')+'<span class="meta">共 '+row.length+' 格</span></span> <button type="button" class="linkbtn" data-delrow="'+r+'" style="color:var(--stamp);margin-left:8px">🗑 刪除這一排</button>':'　<span style="opacity:.8">點格子看裡面怎麼擺</span>')+'</div><div class="'+(mapEdit?'whedit':'whrow')+'" style="grid-template-columns:repeat('+row.length+',minmax(112px,1fr))">';
       row.forEach((keys,c)=>{
         const id=r+'-'+c, L=cell[id]||[];
         if(mapEdit){ h+='<label class="ledit"><span>'+esc((layout.names&&layout.names[r])||'')+' '+(c+1)+' 號</span><input data-lay="'+id+'" value="'+keys.map(mdk).join(', ')+'" placeholder="例：1/27, 2/13" inputmode="text"></label>'; return; }
-        const dl=keys.map(k=>{ const n=L.filter(x=>x.date.slice(5)===k).length; return '<span class="'+(n?'on':'')+'">'+mdk(k)+(n?' <b>'+n+'</b>':'')+'</span>'; }).join('');
-        h+='<div class="slot'+(L.length?'':' empty')+(L.some(x=>x.date===TODAY)?' today':'')+(mapSel===id?' sel':'')+'"><button class="sh" data-slot="'+id+'"><span class="sn">'+(c+1)+'</span><span class="sd">'+dl+'</span><span class="sc">'+(L.length?L.length+' 箱':'空')+'</span></button>';
-        h+='<div class="subs'+(layout.subDir==='h'?' h':'')+'" style="--n:'+Math.max(1,S.length)+'">';
-        S.forEach((sub,i)=>{
-          const k=id+'-'+i, M=cell[k]||[];
-          const byR={}; M.forEach(x=>{ (byR[x.it.row||0]=byR[x.it.row||0]||[]).push(x); });
-          const cap=CAP();
-          const lines=Object.keys(byR).map(Number).sort((a,b)=>a-b).map(r=>{
-            const R=byR[r], w=wdOf(R[0].it.order), bg = w==='x' ? 'var(--line)' : 'rgb('+colors[w].rgb.join(',')+')';
-            const t=R.some(x=>x.date===TODAY);
-            return '<span class="rowln'+(t?' t':'')+'" style="--cb:'+bg+'"><b>'+(r||'?')+'</b><i style="width:'+Math.min(100,R.length/cap*100)+'%"></i><em>'+R.length+'</em></span>';
-          }).join('');
-          h+='<button class="sub'+(M.length?'':' none')+(M.some(x=>x.date===TODAY)?' today':'')+(mapSel===k?' sel':'')+'" data-slot="'+k+'"><span class="subn">'+esc(sub.n)+'<small>'+esc((sub.s||[]).length>2?sub.s[0]+'〜':(sub.s||[]).join('/'))+'</small></span>'+
-            (M.length?lines:'<span class="subd">—</span>')+'</button>';
-        });
-        h+='</div></div>';
+        const dl=[...keys, ...[...new Set(L.map(x=>x.date.slice(5)))].filter(k=>!keys.includes(k)).sort()].map(k=>{ const n=L.filter(x=>x.date.slice(5)===k).length; return '<span class="'+(n?'on':'')+'">'+(keys.includes(k)?'':'＋')+mdk(k)+(n?' <b>'+n+'</b>':'')+'</span>'; }).join('');   // 指定／移位置放進來的別天的貨也列出來（前面加＋）
+        const isFound=(findHi&&L.some(x=>x.it.id===findHi))||(focus&&L.length);
+        // 顏色組成條
+        const cw={}; L.forEach(x=>{ const w=wdOf(x.it.order); cw[w]=(cw[w]||0)+1; });
+        const bar=L.length?'<span class="cbarS">'+[...WD_ORDER,'x'].filter(w=>cw[w]).map(w=>'<i style="flex:'+cw[w]+';background:'+(w==='x'?'var(--line)':'rgb('+colors[w].rgb.join(',')+')')+'"></i>').join('')+'</span>':'';
+        const sz={}; L.forEach(x=>{ const k=x.it.size||''; sz[k]=(sz[k]||0)+1; });
+        const szs=Object.keys(sz).map(k=>'<i style="background:'+sizeColor(k)+'">'+esc(sizeLbl(k))+' '+sz[k]+'</i>').join('');
+        const nt=L.filter(x=>x.date===TODAY).length;
+        h+='<button class="slot2'+(L.length?'':' empty')+(nt?' today':'')+(mapSel&&mapSel.split('-').slice(0,2).join('-')===id&&!mapSel.startsWith('x:')?' sel':'')+(isFound?' found':'')+'" '+(isFound?'data-found="1" ':'')+'data-slot="'+id+'">'+
+          '<span class="sn">'+(c+1)+'</span>'+(nt?'<span class="tbadge">今天 '+nt+'</span>':'')+'<span class="sd">'+dl+'</span><span class="sc">'+(L.length?L.length+'<small> 箱</small>':'空')+'</span>'+bar+'<span class="szs">'+szs+'</span></button>';
       });
-      h+='</div>'; if(r<layout.rows.length-1 && !mapEdit) h+='<div class="aisle">通道</div>';
+      h+='</div>'; if(r!==VR[VR.length-1] && !mapEdit) h+='<div class="aisle">通道</div>';
     });
     h+='</div>';
+    if(mapEdit) h+='<div class="row" style="gap:8px;margin:10px 0;flex-wrap:wrap"><button class="donebtn" id="addRowBtn">＋ 這張地圖加一排</button><button class="donebtn" id="addMapBtn">＋ 新增地圖</button><button class="donebtn" id="renMapBtn">✏️ 地圖改名</button>'+(mapList().length>1?'<button class="donebtn" id="delMapBtn" style="color:var(--stamp);border-color:var(--stamp)">🗑 刪除這張地圖</button>':'')+'</div>';
     if(mapEdit){
       h+='<div class="wh"><div class="whlbl" style="margin-top:12px">格子裡的小格（依尺寸）</div><div class="whedit">'+
-        S.map((x,i)=>'<label class="ledit"><input data-subn="'+i+'" value="'+esc(x.n)+'" style="flex:0 0 4.5em" placeholder="名稱"><input data-subs="'+i+'" value="'+esc((x.s||[]).join(', '))+'" placeholder="尺寸，例：100, 120"></label>').join('')+
+        S.map((x,i)=>'<label class="ledit"><input data-subn="'+i+'" value="'+esc(x.n)+'" style="flex:0 0 4.5em" placeholder="名稱"><input data-subs="'+i+'" value="'+esc((x.s||[]).join(', '))+'" placeholder="尺寸，例：100, 120"><button type="button" class="donebtn" data-submv="'+i+'|-1" aria-label="往左移"'+(i?'':' disabled')+'>◀</button><button type="button" class="donebtn" data-submv="'+i+'|1" aria-label="往右移"'+(i<S.length-1?'':' disabled')+'>▶</button></label>').join('')+
         '<label class="ledit"><span>小格排列</span><select id="subDir" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;color:var(--ink)"><option value="v"'+(layout.subDir!=='h'?' selected':'')+'>直的（左右並排）</option><option value="h"'+(layout.subDir==='h'?' selected':'')+'>橫的（上下疊）</option></select></label>'+
-        '<label class="ledit"><span>每列可放</span><input id="capIn" type="number" min="1" value="'+CAP()+'" style="flex:0 0 5em"><span style="width:auto">個</span></label>'+
+        '<label class="ledit"><span>每排最多</span><input id="mrIn" type="number" min="0" value="'+MAXR()+'" style="flex:0 0 5em"><span style="width:auto">列（滿了放隔壁排，0＝不限）</span></label>'+
+        '<label class="ledit"><span>每列可放</span><input id="capIn" type="number" min="1" value="'+CAP()+'" style="flex:0 0 5em"><span style="width:auto">格</span></label>'+
+        '<label class="ledit"><span>尺寸</span><select id="anyIn" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;color:var(--ink)"><option value="1"'+(layout.anySize?' selected':'')+'>不分尺寸（左滿了放中，再放右）</option><option value="0"'+(!layout.anySize?' selected':'')+'>照上面的尺寸分區</option></select></label>'+
+        '<label class="ledit"><span>每格往上疊</span><input id="stkIn" type="number" min="1" value="'+STK()+'" style="flex:0 0 5em"><span style="width:auto">箱（不疊＝1）</span></label>'+
+        '<div class="ledit" style="flex-wrap:wrap"><span>各尺寸疊</span><span class="resv">'+sizes.map(z=>'<label>'+esc(sizeLbl(z))+'<input data-stkby="'+esc(z)+'" type="number" min="1" style="width:3.6em" placeholder="'+(+layout.stk||1)+'" value="'+(stkBy()[z]||'')+'"></label>').join('')+'</span><span class="meta" style="width:100%">箱。空白＝跟上面「每格往上疊」一樣</span></div>'+
+        '<label class="ledit"><span>放的順序</span><select id="bcIn" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;color:var(--ink)"><option value="d"'+(dynColor()?' selected':'')+'>分顏色・依現場（多的接在同顏色旁邊）</option><option value="1"'+(byColor()&&!dynColor()?' selected':'')+'>分顏色・固定列（白第1列、黃第2列…）</option><option value="0"'+(!byColor()?' selected':'')+'>不分顏色・照順序放</option></select></label>'+
+        '<div class="ledit" style="flex-wrap:wrap"><span>每色預留</span><span class="resv">'+WD_ORDER.map(w=>'<label style="background:rgb('+colors[w].rgb.join(',')+')">'+esc(COLNAME(w))+'<input data-resv="'+w+'" type="number" min="1" value="'+RESV(w)+'"></label>').join('')+'</span><span class="meta" style="width:100%">列（只有「固定列」才用。例如白色比較多，白填 2，白就用第 1～2 列）</span></div>'+
+        '<label class="ledit"><span>拿走後</span><select id="cmpIn" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;color:var(--ink)"><option value="1"'+(autoCompact()?' selected':'')+'>後面的往前補（自動重新排號）</option><option value="0"'+(!autoCompact()?' selected':'')+'>留空位，下次放進來補</option></select></label>'+
         '<label class="ledit"><span>第 1 列在</span><select id="posFrom" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;color:var(--ink)"><option value="in"'+(layout.posFrom!=='aisle'?' selected':'')+'>最上面</option><option value="aisle"'+(layout.posFrom==='aisle'?' selected':'')+'>最下面</option></select></label>'+
         '<label class="ledit"><input data-subn="'+S.length+'" value="" style="flex:0 0 4.5em" placeholder="＋新增"><input data-subs="'+S.length+'" value="" placeholder="尺寸"></label></div>'+
+        '<button class="donebtn" id="replaceBtn" style="margin:8px 0">⟳ 在庫的貨全部照目前規則重新排位置</button>'+
         '<p class="meta" style="font-size:15px">上面：每格輸入要放的出貨日（月/日），兩個日期用逗號分開。<br>這裡：每個小格放哪些尺寸，沒列到的尺寸會放最後一個小格。名稱清空＝刪除。</p></div>';
     }
+    if(view3d && !mapEdit) h=draw3D(cell, focus);
+    { const ML=mapList(); if(ML.length>1 || mapEdit){ const tc={}; all.forEach(x=>{ const P=placeOf(x.date,x.it.size,x.it.loc); if(P&&P.free==null){ const m=rmapOf(P.r); tc[m]=(tc[m]||0)+1; } });
+      h='<div class="maptabs">'+ML.map(m=>'<button data-map="'+esc(m)+'" aria-pressed="'+(m===theMap())+'">'+esc(m)+(tc[m]?' <b>'+tc[m]+'</b>':'')+'</button>').join('')+'</div>'+h; } }
     $('map').innerHTML=h;
+    { const inGrid=all.length-none.length-Object.values(free).reduce((a,b)=>a+b.length,0);
+      const fl = mapFilter==='today'?'今天出貨':mapFilter==='tmr'?'明天出貨':want?md(want)+' 出貨':'全部在庫';
+      let t='目前顯示：<b>'+fl+'</b>　地圖上 <b>'+inGrid+'</b> 箱';
+      if(Object.keys(free).length) t+='　其他位置 <b>'+Object.values(free).reduce((a,b)=>a+b.length,0)+'</b> 箱';
+      if(none.length) t+='　未分配 <b>'+none.length+'</b> 箱';
+      if(!all.length && allStock.length) t+='<br><span style="color:var(--stamp)">這個篩選沒有貨，在庫共 '+allStock.length+' 箱 → 按「全部在庫」</span>';
+      const hidden=[]; for(const d in days) for(const it of days[d].items) if(gone(d,it)) hidden.push(d);
+      if(hidden.length) t+='<br><span class="meta">另有 '+hidden.length+' 箱已出貨或出貨日已過（不顯示）</span>';
+      $('mapSum').innerHTML=t; }
+    // 出貨日不在配置裡的貨：放最上面提醒，點日期就能直接指定放哪一格
+    if(Object.keys(free).length && !mapEdit && !none.length){ $('mapWarn').innerHTML='<b>📍 有貨放在格子以外的位置</b><div class="nwd">'+Object.keys(free).map(k=>'<button data-slot="x:'+esc(k)+'">'+esc(k)+'　'+free[k].length+' 箱</button>').join('')+'</div>'; $('mapWarn').hidden=false; }
+    else if(none.length && !mapEdit){
+      const nd={}; none.forEach(x=>nd[x.date]=(nd[x.date]||0)+1);
+      $('mapWarn').innerHTML='<b>⚠ 有 '+none.length+' 箱沒有出現在地圖上</b><br><span class="meta">這些出貨日還沒分配格子。點日期，選要放哪一格：</span><div class="nwd">'+
+        Object.keys(nd).sort().map(d=>'<button data-assign="'+d+'">'+md(d)+'　'+nd[d]+' 箱</button>').join('')+'</div><button class="linkbtn" data-slot="none">看是哪幾張 ›</button>';
+      $('mapWarn').hidden=false;
+    } else $('mapWarn').hidden=true;
     $('mapEditBtn').textContent = mapEdit ? '✓ 完成' : '✏️ 編輯位置';
     // detail list: grouped by date → size
     let list=null, title='';
-    if(mapSel==='none'){ list=none; title='未分配位置'; }
+    if(!mapSel && focus){ list=all; title=md(focus)+' 出貨的全部'; }
+    else if(mapSel==='none'){ list=none; title='未分配位置'; }
     else if(mapSel && mapSel.startsWith('x:') && free[mapSel.slice(2)]){ list=free[mapSel.slice(2)]; title=mapSel.slice(2); }
     else if(mapSel && cell[mapSel]){ const p=mapSel.split('-').map(Number); list=cell[mapSel]; title=slotName({r:p[0],c:p[1]})+(p.length>2?'・'+subName(p[2]):''); }
     const freeTxt = Object.keys(free).map(k=>'<button class="donebtn" data-slot="x:'+esc(k)+'" style="margin:6px 6px 0 0">📍 '+esc(k)+' '+free[k].length+' 箱</button>').join('');
     const noneTxt = freeTxt + (none.length ? '<button class="donebtn" data-slot="none" style="margin:6px 0;border-color:var(--stamp);color:var(--stamp)">⚠ 未分配位置 '+none.length+' 箱（出貨日不在配置裡）</button>' : '');
+    // ===== 格子內部圖：照現場的樣子畫出 左/中/右 × 第幾列 × 第幾個 =====
+    const slotSel = mapSel && !mapSel.startsWith('x:') && mapSel!=='none' ? mapSel.split('-').map(Number) : null;
+    if(slotSel && !mapEdit){
+      const [rr,cc,si]=slotSel, sid=rr+'-'+cc, keys=layout.rows[rr]&&layout.rows[rr][cc]||[], L=cell[sid]||[];
+      let out=noneTxt+'<div class="inhead"><b>📍 '+esc(slotName({r:rr,c:cc}))+'</b>　'+keys.map(mdk).join('・')+'　共 '+L.length+' 箱</div><div class="pkbar"><button class="donebtn" data-slot="'+sid+'" style="margin:2px 0 6px">✕ 關閉，回到全部</button>'+(pileMode()&&layout.colDir!=='h'?'<button type="button" class="pkbtn'+(mapPick?' on':'')+'" data-mappick>'+(mapMove?'✕ 取消搬移':mapPick?'✕ 取消點選':'📍 點一格，指定之後放這裡')+'</button>':'')+'</div>'+(mapPick?(mapMove?(()=>{ const mi=days[mapMove.date]&&days[mapMove.date].items.find(i=>i.id===mapMove.id); return '<p class="pkhint mvhint">↔ 搬 <b>'+esc(mi?fmtCode(mi.code):'')+'</b>：點要搬去的格子（紅框閃的＝現在的位置）</p>'; })():'<p class="pkhint">點下面任何一格（有貨、空的都可以），之後掃的貨就放那一格，滿了自動接下一格。</p>'):'');
+      out+='<div class="inlegend">'+(pileMode()?'每一格＝一疊，數字＝疊了幾箱':'每一格＝一箱')+'，顏色＝貼紙顏色　<i class="lg2 t"></i>今天出貨　<i class="lg2 f"></i>正在找的</div>';
+      const cap=RCAP(), up=layout.posFrom!=='aisle';
+      if(layout.colDir!=='h'){ out+=drawSlotV(sid, S.length?S:[{n:'',s:[]}], cell, si, cap); }
+      else (S.length?S:[{n:'',s:[]}]).forEach((sub,i)=>{
+        const M=cell[sid+'-'+(S.length?i:-1)]||[];
+        const byR={}; M.forEach(x=>{ (byR[x.it.row||0]=byR[x.it.row||0]||{})[x.it.idx||0]=x; });
+        let rowsN=Object.keys(byR).map(Number).filter(Boolean);
+        let maxR=rowsN.length?Math.max(...rowsN):0;
+        if(byColor() && !dynColor()) maxR=Math.max(maxR,RESV_TOTAL()); else maxR=Math.max(maxR+ (M.length?0:1), 1);
+        const loc=S.map((x,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join('');
+        out+='<div class="inblk'+(si===i?' insel':'')+'" '+(si===i?'id="inSel"':'')+'><div class="inbh"><span class="locmini">'+loc+'</span><b>'+esc(sub.n||'')+'</b>　'+esc((sub.s||[]).length>2?sub.s[0]+'〜':(sub.s||[]).join('・'))+'<span class="meta" style="margin-left:auto">'+M.length+' 箱</span></div>';
+        const order=[]; for(let r=1;r<=Math.min(maxR,80);r++) order.push(r); if(!up) order.reverse();
+        if(view3d){ out+=draw3DLane(byR, order, cap)+'</div>'; return; }
+        out+='<div class="ingrid" style="--cap:'+cap+'">';
+        order.forEach(r=>{
+          const R=byR[r]||{}, items=Object.values(R);
+          const fixedW = byColor() && !dynColor() ? colorOfRow(r) : null;
+          const ws=[...new Set(items.map(x=>wdOf(x.it.order)))], w = fixedW!=null?fixedW : (ws.length===1?ws[0]:null);
+          const lab = w==null ? '' : (w==='x'?'無':esc(COLNAME(w)));
+          const lbg = w==null||w==='x' ? 'var(--line)' : 'rgb('+colors[w].rgb.join(',')+')';
+          out+='<div class="inrow'+(items.some(x=>x.it.id===findHi)?' hi':'')+'"><span class="inlab" style="background:'+lbg+'">'+r+'<small>'+lab+'</small></span>';
+          const n=Math.max(cap, ...Object.keys(R).map(Number));
+          for(let k=1;k<=n;k++){
+            const x=R[k];
+            if(!x){ out+='<span class="ic"></span>'; continue; }
+            const xw=wdOf(x.it.order), bg= xw==='x'?'#cfd5dd':'rgb('+colors[xw].rgb.join(',')+')';
+            out+='<button class="ic full'+(x.date===TODAY?' t':'')+(x.it.id===findHi?' f':'')+(x.it.id===cellHi?' sel':'')+'" style="background:'+bg+'" data-cell="'+x.date+'|'+x.it.id+'" aria-label="第'+r+'列第'+k+'個 '+esc(fmtCode(x.it.code))+'">'+k+'</button>';
+          }
+          out+='</div>';
+        });
+        out+='</div></div>';
+      });
+      // 點到的那一箱
+      if(cellHi){ let hit=null; L.forEach(x=>{ if(x.it.id===cellHi) hit=x; });
+        if(hit){ let grp=[hit];
+          if(pileMode()){ const ln=laneOnly(hit.date,hit.it.size,hit.it.loc), g=gOf(hit.it.idx); grp=L.filter(x=>x.it.row===hit.it.row && gOf(x.it.idx)===g && laneOnly(x.date,x.it.size,x.it.loc)===ln).sort((a,b)=>(b.it.idx||0)-(a.it.idx||0)); }
+          out+='<div id="cellCard">'+(grp.length>1?'<p class="dgrp" style="margin:8px 0 4px"><b>第 '+hit.it.row+' 列・第 '+gOf(hit.it.idx)+' 格</b>　這一疊 '+grp.length+' 箱（最上面在前）</p>':'')+'<ul class="list">'+grp.map(x=>'<li class="slip'+(x===hit?' foundli':'')+'" style="--c:'+sizeColor(x.it.size)+'" data-date="'+x.date+'" data-id="'+x.it.id+'"><div><div class="code">'+esc(fmtCode(x.it.code))+'</div><div class="meta"><b>📍 '+esc(locText(x.date,x.it.size,x.it.loc,x.it,x.it.order))+'</b><br>出貨 '+md(x.date)+(x.date===TODAY?' <b style="color:var(--stamp)">今天</b>':'')+(x.it.note?'　'+esc(x.it.note):'')+'</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="donebtn" data-act="done">拿走／出貨</button><span style="display:flex;gap:4px"><button class="donebtn" data-act="up" aria-label="往前" style="flex:1">▲</button><button class="donebtn" data-act="down" aria-label="往後" style="flex:1">▼</button></span><button class="donebtn" data-act="loc" style="border-color:var(--carbon);color:var(--carbon)">↔ 搬到別格</button></div></li>').join('')+'</ul></div>'; } }
+      else out+='<p class="meta">點任何一格，看是哪一張傳票。</p>';
+      $('mapCell').innerHTML=out;
+      if(si>=0 && $('inSel')) setTimeout(()=>$('inSel').scrollIntoView({block:'nearest',behavior:'smooth'}),60);
+      return;
+    }
     if(list){
       const isSub = mapSel && mapSel.split('-').length===3 && !mapSel.startsWith('x:');
       if(isSub){   // 小格：依「列」分組，由上往下
         const R={}; list.forEach(x=>(R[x.it.row||0]=R[x.it.row||0]||[]).push(x));
         let out=noneTxt+'<div class="grp">📍 '+esc(title)+'　'+list.length+' 箱</div>';
-        Object.keys(R).map(Number).sort((a,b)=>a-b).forEach(r=>{
-          const L=R[r].sort((a,b)=>(a.it.idx||99)-(b.it.idx||99)), w=wdOf(L[0].it.order);
-          const bg = w==='x'?'var(--line)':'rgb('+colors[w].rgb.join(',')+')';
-          out+='<div class="dgrp" style="border-left:8px solid '+bg+';padding-left:8px"><b>第 '+r+' 列</b>　'+(w==='x'?'無貼紙':esc(COLNAME(w))+'色')+'　'+L.length+' / '+CAP()+' 個</div><ul class="list">'+
-            L.map(x=>'<li class="slip" style="--c:'+sizeColor(x.it.size)+'" data-date="'+x.date+'" data-id="'+x.it.id+'"><div><div class="code"><span class="badge" style="--c:var(--ink)">'+(x.it.idx||'?')+'</span> '+esc(fmtCode(x.it.code))+'</div><div class="meta">出貨 '+md(x.date)+(x.date===TODAY?' <b style="color:var(--stamp)">今天</b>':'')+'　<span class="badge" style="--c:'+sizeColor(x.it.size)+'">'+esc(sizeLbl(x.it.size))+'</span>　第 <input type="number" min="1" data-act="row" value="'+(x.it.row||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 列 第 <input type="number" min="1" data-act="idx" value="'+(x.it.idx||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 個</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="donebtn" data-act="done">已出貨</button><button class="donebtn" data-act="loc" style="border-color:var(--carbon);color:var(--carbon)">移位置</button></div></li>').join('')+'</ul>';
+        const RK=Object.keys(R).map(Number).sort((a,b)=>a-b), many=RK.length>3;
+        if(many) out+='<p class="meta">共 '+RK.length+' 列，點列標題展開。</p>';
+        RK.forEach(r=>{
+          const L=R[r].sort((a,b)=>(a.it.idx||99)-(b.it.idx||99)), ws=[...new Set(L.map(x=>wdOf(x.it.order)))], w=ws.length===1?ws[0]:'m';
+          const openIt = !many || L.some(x=>findHi===x.it.id);
+          const bg = (w==='x'||w==='m')?'var(--line)':'rgb('+colors[w].rgb.join(',')+')';
+          out+='<details class="rowdet"'+(openIt?' open':'')+'><summary class="dgrp" style="border-left:8px solid '+bg+';padding-left:8px"><b>第 '+r+' 列</b>　'+(w==='x'?'無貼紙':w==='m'?'':esc(COLNAME(w))+'色')+'　'+L.length+' / '+RCAP()+' 箱 <button class="donebtn" data-compact="'+esc(laneOnly(L[0].date,L[0].it.size,L[0].it.loc))+'|'+r+'" style="margin-left:6px">⟳ 重新排號</button></summary><ul class="list">'+
+            L.map(x=>'<li class="slip'+(findHi===x.it.id?' foundli':'')+'" style="--c:'+sizeColor(x.it.size)+'" data-date="'+x.date+'" data-id="'+x.it.id+'"><div><div class="code"><span class="badge" style="--c:var(--ink)">'+(x.it.idx||'?')+'</span> '+esc(fmtCode(x.it.code))+'</div><div class="meta">出貨 '+md(x.date)+(x.date===TODAY?' <b style="color:var(--stamp)">今天</b>':'')+'　<span class="badge" style="--c:'+sizeColor(x.it.size)+'">'+esc(sizeLbl(x.it.size))+'</span>'+(x.it.order?'　<i class="dot" style="background:rgb('+colors[wdOf(x.it.order)].rgb.join(',')+')"></i>'+esc(COLNAME(wdOf(x.it.order)))+'（週'+WD[wdOf(x.it.order)]+'注文）':'　無貼紙')+'<br>第 <input type="number" min="1" data-act="row" value="'+(x.it.row||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 列 第 <input type="number" min="1" data-act="idx" value="'+(x.it.idx||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 個</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="donebtn" data-act="done">拿走／出貨</button><span style="display:flex;gap:4px"><button class="donebtn" data-act="up" aria-label="往前" style="flex:1">▲</button><button class="donebtn" data-act="down" aria-label="往後" style="flex:1">▼</button></span><button class="donebtn" data-act="loc" style="border-color:var(--carbon);color:var(--carbon)">↔ 搬到別格</button></div></li>').join('')+'</ul></details>';
         });
         $('mapCell').innerHTML=out; return;
       }
       const g={}; list.forEach(x=>(g[x.date]=g[x.date]||[]).push(x));
       let out=noneTxt+'<div class="grp">📍 '+esc(title)+'　'+list.length+' 箱</div>';
       Object.keys(g).sort().forEach(d=>{
-        const L=g[d], sz={}; L.forEach(x=>{ const k=sizeLbl(x.it.size); sz[k]=(sz[k]||0)+1; });
-        out+='<div class="dgrp"><b>'+md(d)+' 出貨'+(d===TODAY?' <span style="color:var(--stamp)">今天</span>':'')+'</b>　'+Object.keys(sz).map(k=>'<span class="badge" style="--c:'+sizeColor(k)+'">'+esc(k)+'</span>×'+sz[k]).join('　')+'</div><ul class="list">'+
-          L.sort((a,b)=>(subOf(a.it.size)-subOf(b.it.size)) || ((a.it.row||999)-(b.it.row||999)) || ((a.it.idx||999)-(b.it.idx||999))).map(x=>'<li class="slip" style="--c:'+sizeColor(x.it.size)+'" data-date="'+x.date+'" data-id="'+x.it.id+'"><div><div class="code">'+esc(fmtCode(x.it.code))+'</div><div class="meta"><span class="badge" style="--c:'+sizeColor(x.it.size)+'">'+esc(sizeLbl(x.it.size))+'</span>　第 <input type="number" min="1" data-act="row" value="'+(x.it.row||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 列 第 <input type="number" min="1" data-act="idx" value="'+(x.it.idx||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 個　'+(x.it.loc?'<b>✋'+esc(placeLabel(placeOf(x.date,x.it.size,x.it.loc)))+'</b>':esc(subName(subOf(x.it.size))))+
-            (x.it.order?'　<i class="dot" style="background:rgb('+colors[parse(x.it.order).getDay()].rgb.join(',')+')"></i>注文 '+md(x.it.order):'')+(x.it.note?'　'+esc(x.it.note):'')+'</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="donebtn" data-act="done">已出貨</button><button class="donebtn" data-act="loc" style="border-color:var(--carbon);color:var(--carbon)">移位置</button></div></li>').join('')+'</ul>';
+        const L=g[d], sz={}; L.forEach(x=>{ const k=x.it.size||''; sz[k]=(sz[k]||0)+1; });
+        out+='<div class="dgrp"><b>'+md(d)+' 出貨'+(d===TODAY?' <span style="color:var(--stamp)">今天</span>':'')+'</b>　'+Object.keys(sz).map(k=>'<span class="badge" style="--c:'+sizeColor(k)+'">'+esc(sizeLbl(k))+'</span>×'+sz[k]).join('　')+'</div><ul class="list">'+
+          L.sort((a,b)=>(subOf(a.it.size)-subOf(b.it.size)) || ((a.it.row||999)-(b.it.row||999)) || ((a.it.idx||999)-(b.it.idx||999))).map(x=>'<li class="slip" style="--c:'+sizeColor(x.it.size)+'" data-date="'+x.date+'" data-id="'+x.it.id+'"><div><div class="code">'+esc(fmtCode(x.it.code))+'</div><div class="meta"><span class="badge" style="--c:'+sizeColor(x.it.size)+'">'+esc(sizeLbl(x.it.size))+'</span>　第 <input type="number" min="1" data-act="row" value="'+(x.it.row||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 列 第 <input type="number" min="1" data-act="idx" value="'+(x.it.idx||'')+'" style="width:3em;padding:2px 4px;border:1px solid var(--line);border-radius:6px;font-size:14px"> 個　'+'<br><b>📍 '+esc(locText(x.date,x.it.size,x.it.loc,x.it,x.it.order))+'</b>'+
+            (x.it.order?'　<i class="dot" style="background:rgb('+colors[parse(x.it.order).getDay()].rgb.join(',')+')"></i>'+esc(COLNAME(wdOf(x.it.order)))+'（週'+WD[wdOf(x.it.order)]+'注文）':'')+(x.it.note?'　'+esc(x.it.note):'')+'</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="donebtn" data-act="done">已出貨</button><button class="donebtn" data-act="loc" style="border-color:var(--carbon);color:var(--carbon)">↔ 搬到別格</button></div></li>').join('')+'</ul>';
       });
       $('mapCell').innerHTML=out;
     } else $('mapCell').innerHTML=noneTxt+'<p class="meta">點格子或小格，看裡面有哪幾張。紅框＝有今天出貨。</p>';
   }
+  // 規則改了 → 把在庫的貨照新規則重新排位置
+  function replaceAll(){
+    let n=0;
+    for(const d in days) for(const it of days[d].items){ if(gone(d,it)) continue;
+      if(!it.loc || it.loc.startsWith('o:')){ it.loc=''; it.oh=''; } it.row=0; it.idx=0; n++; }
+    LIX=null; assignMissingPos(); render(); return n;
+  }
   $('mapEditBtn').onclick=()=>{
+    const before=mapEdit?JSON.stringify([byColor(),dynColor(),CAP(),STK(),JSON.stringify(stkBy()),MAXR(),!!layout.anySize,(layout.subs||[]).map(x=>[x.n,(x.s||[]).join(',')]),WD_ORDER.map(RESV).join(',')]):null;
+    let lanes0=null;
+    if(mapEdit){ lanes0=new Map(); for(const d in days) days[d].items.forEach(it=>{ if(!gone(d,it)) lanes0.set(it.id, laneOnly(d,it.size,it.loc)); }); }
     if(mapEdit){
       document.querySelectorAll('[data-lay]').forEach(t=>{ const [r,c]=t.dataset.lay.split('-').map(Number);
         layout.rows[r][c]=t.value.split(/[\s,，、]+/).map(x=>x.trim()).filter(Boolean).map(x=>{ const m=x.match(/(\d{1,2})[\/月.\-](\d{1,2})/); return m?pad(+m[1])+'-'+pad(+m[2]):null; }).filter(Boolean); });
       const subs=[]; document.querySelectorAll('[data-subn]').forEach(t=>{ const i=t.dataset.subn, n=t.value.trim(); const ss=(document.querySelector('[data-subs="'+i+'"]')||{}).value||'';
         if(n) subs.push({n, s:ss.split(/[\s,，、]+/).map(x=>x.trim()).filter(Boolean)}); });
-      layout.subs=subs; if($('subDir')) layout.subDir=$('subDir').value; if($('posFrom')) layout.posFrom=$('posFrom').value; if($('capIn')) layout.cap=Math.max(1,parseInt($('capIn').value)||15);
-      saveLayout(); say('位置配置已儲存','ok'); render();
+      layout.subs=subs; if($('subDir')) layout.subDir=$('subDir').value; if($('posFrom')) layout.posFrom=$('posFrom').value; if($('capIn')) layout.cap=Math.max(1,parseInt($('capIn').value)||15); if($('anyIn')) layout.anySize=$('anyIn').value==='1'; { const sb=document.querySelectorAll('[data-stkby]'); if(sb.length){ const o={}; sb.forEach(t=>{ const n=parseInt(t.value); if(n>0) o[t.dataset.stkby]=n; }); layout.stkBy=Object.keys(o).map(k=>k+':'+o[k]).join(','); } } if($('stkIn')) layout.stk=Math.max(1,parseInt($('stkIn').value)||1); if($('mrIn')) layout.maxRows=Math.max(0,parseInt($('mrIn').value)||0); if($('cmpIn')) layout.compact=$('cmpIn').value==='1'; if($('bcIn')){ const v=$('bcIn').value; layout.byColor=v!=='0'; layout.cmode = v==='1'?'fix':'dyn'; } if(document.querySelector('[data-resv]')) layout.resv=WD_ORDER.map(w=>Math.max(1,parseInt((document.querySelector('[data-resv="'+w+'"]')||{}).value)||1)).join(',');
+      saveLayout();
+      { let nmv=0; withBulk(()=>{ for(const d in days) days[d].items.forEach(it=>{ if(!lanes0.has(it.id)) return; if(laneOnly(d,it.size,it.loc)!==lanes0.get(it.id)){ placeItem(d,it); putItem(d,it); nmv++; } }); }); LIX=null; if(nmv) say('位置配置已儲存（'+nmv+' 箱換了格子，已重新排）','ok'); else say('位置配置已儲存','ok'); }
+      render();
+      if(before!==JSON.stringify([byColor(),dynColor(),CAP(),STK(),JSON.stringify(stkBy()),MAXR(),!!layout.anySize,(layout.subs||[]).map(x=>[x.n,(x.s||[]).join(',')]),WD_ORDER.map(RESV).join(',')])){
+        const n=stockItems().length;
+        if(n && confirm('排列規則改了。\n要把目前在庫的 '+n+' 箱照新規則重新排位置嗎？\n（現場的貨也要照新位置擺）')){ replaceAll(); say('已依新規則重新排好 '+n+' 箱','ok'); }
+      }
     }
     mapEdit=!mapEdit; mapSel=null; renderMap();
   };
-  async function setDone(date,id,v){ const it=days[date]&&days[date].items.find(i=>i.id===id); if(!it) return; it.done=v; render(); putItem(date,it); }
+  async function setDone(date,id,v){ const it=days[date]&&days[date].items.find(i=>i.id===id); if(!it) return; const sp0=spotOf(date,it); it.done=v; putItem(date,it);
+    if(v) compactRow(sp0); else { placeItem(date,it); putItem(date,it); } render(); }
   try{ const v=localStorage.getItem('slipAutoExp'); if(v!==null) $('autoExp').checked=v==='1'; }catch(_){}
   $('autoExp').onchange=()=>{ try{ localStorage.setItem('slipAutoExp',$('autoExp').checked?'1':'0'); }catch(_){} render(); };
-  $('mfDate').onchange=e=>{ mapFilter=e.target.value?'d:'+e.target.value:'all'; mapSel=null; ['mfAll','mfToday','mfTmr'].forEach(x=>$(x).setAttribute('aria-pressed', x==='mfAll'&&!e.target.value)); renderMap(); };
+  $('mfDate').onchange=e=>{ mapFilter=e.target.value?'d:'+e.target.value:'all'; mapSel=null; setTimeout(()=>{ const f=document.querySelector('[data-found]'); if(f) f.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); else if(!$('mapWarn').hidden) $('mapWarn').scrollIntoView({block:'nearest'}); },60); ['mfAll','mfToday','mfTmr'].forEach(x=>$(x).setAttribute('aria-pressed', x==='mfAll'&&!e.target.value)); renderMap(); };
   ['mfAll','mfToday','mfTmr'].forEach((id,i)=>{ $(id).onclick=()=>{ mapFilter=['all','today','tmr'][i]; mapSel=null; ['mfAll','mfToday','mfTmr'].forEach(x=>$(x).setAttribute('aria-pressed', x===id)); renderMap(); }; });
-  const pickSlot=e=>{ const b=e.target.closest('[data-slot]'); if(!b||mapEdit) return false; mapSel = mapSel===b.dataset.slot ? null : b.dataset.slot; renderMap(); if(mapSel) $('mapCell').scrollIntoView({block:'nearest',behavior:'smooth'}); return true; };
-  $('map').onclick=pickSlot;
+  const pickSlot=e=>{ const b=e.target.closest('[data-slot]'); if(!b||mapEdit) return false; cellHi=null; mapSel = mapSel===b.dataset.slot ? null : b.dataset.slot; renderMap(); if(mapSel) $('mapCell').scrollIntoView({block:'nearest',behavior:'smooth'}); return true; };
+  const readLay=()=>document.querySelectorAll('[data-lay]').forEach(t=>{ const [r,c]=t.dataset.lay.split('-').map(Number);
+      layout.rows[r][c]=t.value.split(/[\s,，、]+/).map(x=>x.trim()).filter(Boolean).map(x=>{ const m=x.match(/(\d{1,2})[\/月.\-](\d{1,2})/); return m?pad(+m[1])+'-'+pad(+m[2]):null; }).filter(Boolean); });
+  // 區（左／中／右）換順序：已放的貨跟著區走，不會跑掉
+  // 區（左／中／右）換順序或新增：已放的貨跟著原本的區走，不會跑掉
+  function remapSubs(change, fn){
+    const homes=new Map(); for(const d in days) days[d].items.forEach(it=>{ if(!it.loc) homes.set(it.id, placeOf(d,it.size,'')); });
+    const fix=v=>{ const m=String(v||'').match(/^(o:)?(\d+-\d+-)(\d+)$/); return m?(m[1]||'')+m[2]+fn(+m[3]):v; };
+    change();
+    slotCache.clear(); LIX=null;
+    withBulk(()=>{ for(const d in days) days[d].items.forEach(it=>{
+      if(it.loc){ const n=fix(it.loc), o=fix(it.oh); if(n!==it.loc||o!==it.oh){ it.loc=n; it.oh=o||''; putItem(d,it); } return; }
+      const H=homes.get(it.id); if(!H||H.free!=null||H.i<0) return; const ni=fn(H.i), now=placeOf(d,it.size,'');
+      if(now && now.i!==ni){ it.loc='o:'+H.r+'-'+H.c+'-'+ni; it.oh=now.key; putItem(d,it); } }); });
+    stickyLoc=fix(stickyLoc); try{ localStorage.setItem('slipSticky',stickyLoc); }catch(_){} if(stickySub>=0){ stickySub=fn(stickySub); saveSR(); }
+    saveLayout(); LIX=null; render(); renderSticky();
+  }
+  // 刪除排（或整張地圖）：放在那裡的貨會變成「未分配位置」，其他排的貨不受影響
+  function delRows(list, mapName){
+    readLay(); fixRmap(); list=[...new Set(list)].sort((a,b)=>a-b); if(!list.length) return;
+    if(layout.rows.length-list.length<1){ say('至少要留一排','warn'); return; }
+    const del=new Set(list), dates=new Set(); list.forEach(r=>layout.rows[r].forEach(k=>(k||[]).forEach(x=>dates.add(x))));
+    let n=0; for(const d in days) days[d].items.forEach(it=>{ if(gone(d,it)) return; const P=placeOf(d,it.size,it.loc); if(P&&P.free==null&&del.has(P.r)) n++; });
+    const what = mapName ? '地圖「'+mapName+'」（'+list.length+' 排）' : '「'+((layout.names&&layout.names[list[0]])||('第'+(list[0]+1)+'排'))+'」';
+    if(!confirm('刪除'+what+'？'+(n?'\n這裡現在有 '+n+' 箱貨，刪除後會變成「未分配位置」，要再移到別的格子。':'')+(dates.size?'\n這些出貨日也會沒有格子：'+[...dates].map(mdk).join('、'):''))) return;
+    const nr=r=>{ let k=0; for(const x of list) if(x<r) k++; return r-k; };
+    const fix=v=>{ const m=String(v||'').match(/^(o:)?(\d+)-(\d+)-(-?\d+)$/); if(!m) return v; return del.has(+m[2]) ? null : (m[1]||'')+nr(+m[2])+'-'+m[3]+'-'+m[4]; };
+    withBulk(()=>{ for(const d in days) days[d].items.forEach(it=>{
+      if(!it.loc){ const P=placeOf(d,it.size,''); if(P&&P.free==null&&del.has(P.r)&&it.row){ it.row=0; it.idx=0; putItem(d,it); } return; }
+      const a=it.loc?fix(it.loc):it.loc, o=it.oh?fix(it.oh):it.oh;
+      if(a!==it.loc || o!==it.oh){ it.loc=a||''; it.oh=o||''; if(a===null){ it.row=0; it.idx=0; } putItem(d,it); } }); });
+    layout.rows=layout.rows.filter((_,r)=>!del.has(r)); layout.names=(layout.names||[]).filter((_,r)=>!del.has(r)); layout.rmap=layout.rmap.filter((_,r)=>!del.has(r));
+    if(stickyLoc){ const v=fix(stickyLoc); stickyLoc=v||''; try{ localStorage.setItem('slipSticky',stickyLoc); }catch(_){} }
+    if(mapName) setMap(mapList()[0]);
+    saveLayout(); LIX=null; mapSel=null; render(); renderSticky(); say('已刪除'+what+(n?'，'+n+' 箱變成未分配位置':''),'ok');
+  }
+  function moveSub(a,b){
+    const S=layout.subs||[]; if(b<0||b>=S.length) return;
+    readLay(); document.querySelectorAll('[data-subn]').forEach(t=>{ const i=+t.dataset.subn, x=S[i]; if(!x) return; x.n=t.value.trim()||x.n; const ss=(document.querySelector('[data-subs="'+i+'"]')||{}).value; if(ss!=null) x.s=ss.split(/[\s,，、]+/).map(v=>v.trim()).filter(Boolean); });
+    remapSubs(()=>{ [S[a],S[b]]=[S[b],S[a]]; }, i=>i===a?b:i===b?a:i);
+    say('已把「'+S[b].n+'」移到'+(b<a?'左':'右')+'邊','ok');
+  }
+  function insertSub(pos){
+    const S=layout.subs||(layout.subs=[]); const nm=(prompt('新的區叫什麼名字？（會加在'+(pos===0?'最左邊':'最右邊')+'）', pos===0?'左2':'右2')||'').trim(); if(!nm) return;
+    if(S.some(x=>x.n===nm)){ say('已經有「'+nm+'」了','warn'); return; }
+    remapSubs(()=>{ S.splice(pos,0,{n:nm,s:[]}); }, i=>i>=pos?i+1:i);
+    say('已在'+(pos===0?'最左邊':'最右邊')+'加了「'+nm+'」','ok');
+  }
+  const fixRmap=()=>{ layout.rmap=layout.rows.map((_,r)=>rmapOf(r)); if(!layout.names) layout.names=[]; };
+  $('map').onclick=e=>{
+    if(e.target.closest('[data-fixmis]')){ fixMisplaced(); return; }
+    const dy=e.target.closest('[data-day]'); if(dy){ const d=dy.dataset.day; mapFilter = mapFilter==='d:'+d ? 'all' : 'd:'+d; mapSel=null; ['mfAll','mfToday','mfTmr'].forEach(x=>$(x).setAttribute('aria-pressed', x==='mfAll'&&mapFilter==='all')); renderMap(); return; }   // 點日期：只看那天的貨在哪
+    const mb=e.target.closest('[data-map]'); if(mb){ if(mapEdit) readLay(); setMap(mb.dataset.map); mapSel=null; renderMap(); return; }
+    const mv=e.target.closest('[data-submv]'); if(mv){ const [a,d]=mv.dataset.submv.split('|').map(Number); moveSub(a,a+d); return; }
+    const dr=e.target.closest('[data-delrow]'); if(dr){ delRows([+dr.dataset.delrow]); return; }
+    const ac=e.target.closest('[data-addcol]'); if(ac){ readLay(); const r=+ac.dataset.addcol; layout.rows[r].push([]); renderMap();
+      say('已加一格（第 '+layout.rows[r].length+' 號），輸入出貨日後按「✏️ 編輯位置」存好','ok'); setTimeout(()=>{ const t=document.querySelector('[data-lay="'+r+'-'+(layout.rows[r].length-1)+'"]'); if(t){ t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); t.focus(); } },50); return; }
+    const dc=e.target.closest('[data-delcol]'); if(dc){ readLay(); const r=+dc.dataset.delcol, c=layout.rows[r].length-1;
+      let n=0; for(const d in days) days[d].items.forEach(it=>{ if(gone(d,it)) return; const P=placeOf(d,it.size,it.loc); if(P&&P.free==null&&P.r===r&&P.c===c) n++; });
+      if(n){ say('第 '+(c+1)+' 號還有 '+n+' 箱貨，先把貨移走才能減','warn'); return; }
+      layout.rows[r].pop(); renderMap(); say('已減掉最後一格，按「✏️ 編輯位置」存好','ok'); return; }
+    if(e.target.closest('#delMapBtn')){ const m=theMap(); delRows(visRows(), m); return; }
+    if(e.target.closest('#addRowBtn')){ readLay(); fixRmap(); const m=theMap(), VR=visRows(), cols=VR.length?layout.rows[VR[0]].length:7;
+      const nm=prompt('新的一排叫什麼名字？', '第'+(VR.length+1)+'排'); if(nm===null) return;
+      layout.rows.push(Array.from({length:cols},()=>[])); layout.names.push(nm.trim()||('第'+(VR.length+1)+'排')); layout.rmap.push(m); renderMap(); say('已加一排，輸入每格的出貨日後按「✏️ 編輯位置」存好','ok'); return; }
+    if(e.target.closest('#addMapBtn')){ readLay(); fixRmap(); const nm=(prompt('新地圖的名字？（例：倉庫2、2樓）','倉庫'+(mapList().length+1))||'').trim(); if(!nm) return;
+      if(mapList().includes(nm)){ say('已經有「'+nm+'」了','warn'); return; }
+      ['上排','下排'].forEach(n=>{ layout.rows.push(Array.from({length:7},()=>[])); layout.names.push(n); layout.rmap.push(nm); }); setMap(nm); renderMap(); say('已新增「'+nm+'」，輸入每格的出貨日後按「✏️ 編輯位置」存好','ok'); return; }
+    if(e.target.closest('#renMapBtn')){ readLay(); fixRmap(); const old=theMap(), nm=(prompt('「'+old+'」改成什麼名字？', old)||'').trim(); if(!nm||nm===old) return;
+      layout.rmap=layout.rmap.map(x=>x===old?nm:x); setMap(nm); renderMap(); return; }
+    return pickSlot(e);
+  };
+  document.addEventListener('click',e=>{ if(e.target.closest('#replaceBtn')){ const n=stockItems().length; if(n && confirm('把在庫的 '+n+' 箱照目前規則重新排位置？')){ mapEdit=false; replaceAll(); say('已重新排好 '+n+' 箱','ok'); } } });
+  $('mapWarn').addEventListener('click',e=>{
+    const a=e.target.closest('[data-assign]');
+    if(a){ const d=a.dataset.assign, k=d.slice(5);
+      openPicker(md(d)+' 的貨放到哪一格？', '', v=>{
+        const m=v&&v.match(/^(\d+)-(\d+)-/); if(!m){ say('請選上排或下排的格子','warn'); return; }
+        const cell=layout.rows[+m[1]][+m[2]]; if(!cell.includes(k)) cell.push(k);
+        saveLayout(); (days[d]?days[d].items:[]).forEach(it=>{ if(!it.loc||it.loc.startsWith('o:')){ it.row=0; it.idx=0; it.loc=''; } }); assignMissingPos();
+        render(); say(md(d)+' 已放到 '+slotName({r:+m[1],c:+m[2]}),'ok');
+      }); return; }
+    if(pickSlot(e)) return;
+  });
+  $('mapCell').addEventListener('click',e=>{
+    const mp=e.target.closest('[data-mappick]'); if(mp){ e.stopImmediatePropagation(); mapPick=!mapPick; mapMove=null; cellHi=null; renderMap(); return; }
+    const sl=e.target.closest('[data-setloc]'); if(sl){ e.stopImmediatePropagation(); if(mapMove) doMove(sl.dataset.setloc); else setFromMap(sl.dataset.setloc); return; }
+    const ad=e.target.closest('[data-addsub]'); if(ad){ e.stopImmediatePropagation(); insertSub(+ad.dataset.addsub); return; } const c=e.target.closest('[data-cell]'); if(!c) return; e.stopImmediatePropagation(); const i=c.dataset.cell.indexOf('|'); cellHi=c.dataset.cell.slice(i+1); renderMap(); setTimeout(()=>{ const k=$('cellCard'); if(k) k.scrollIntoView({block:'nearest',behavior:'smooth'}); },50); }, true);
   $('mapCell').onclick=e=>{
+    const cp=e.target.closest('[data-compact]'); if(cp){ const i=cp.dataset.compact.lastIndexOf('|'); const n=compactRow({lane:cp.dataset.compact.slice(0,i), row:+cp.dataset.compact.slice(i+1)}, true); render(); say(n?'已重新排號':'順序已經是連續的','ok'); return; }
     if(pickSlot(e)) return;
     const a=e.target.closest('[data-alldone]');
     if(a){ const L=[]; for(const d in days) if(d<=TODAY) for(const it of days[d].items){ const c=it.order?parse(it.order).getDay():'x'; if(!it.done && c+'|'+(it.size||'')===a.dataset.alldone) L.push([d,it]); }
-      if(!confirm(L.length+' 箱標記為已出貨？')) return; L.forEach(([d,it])=>{ it.done=true; putItem(d,it); }); render(); say(L.length+' 箱已出貨','ok'); return; }
+      if(!confirm(L.length+' 箱標記為已出貨？')) return; withBulk(()=>L.forEach(([d,it])=>{ it.done=true; putItem(d,it); })); render(); say(L.length+' 箱已出貨','ok'); return; }
   };
 
   let dupIdx={};
@@ -1346,21 +2465,24 @@ body.camOn{overflow:hidden}
     const loc = '　📍'+esc(locText(date,it.size,it.loc,it,it.order));
     const others=(dupIdx[it.code]||[]).filter(d=>d!==date);
     let h='<li class="slip'+(it.done?' done':'')+(it.id===freshId?' flash':'')+'" style="--c:'+c+'" data-date="'+date+'" data-id="'+it.id+'">'+
-      '<div><div class="code">'+esc(fmtCode(it.code))+'</div><div class="meta">'+(search?md(date)+'　':'')+'<span class="badge" style="--c:'+c+'">'+esc(sizeLbl(it.size))+'</span>'+(it.order?'　訂 '+md(it.order):'')+loc+'　'+esc(it.t||'')+(it.done?'　<b style="color:var(--ok)">✓已出貨</b> <button class="linkbtn" data-act="undone" style="font-size:12px">復原</button>':'')+(others.length?'<br><b style="color:var(--stamp)">⚠ 重複：也在 '+others.map(md).join('、')+'</b>':'')+'</div></div>';
+      '<div><div class="code">'+esc(fmtCode(it.code))+'</div><div class="meta">'+(search?md(date)+'　':'')+'<span class="badge" style="--c:'+c+'">'+esc(sizeLbl(it.size))+'</span>'+(it.order?'　'+esc(COLNAME(wdOf(it.order)))+'（週'+WD[wdOf(it.order)]+'注文）':'')+loc+(inTime(it)?'　🕒 '+esc(inTime(it))+' 入庫':'')+(it.done?'　<b style="color:var(--ok)">✓已出貨</b> <button class="linkbtn" data-act="undone" style="font-size:12px">復原</button>':'')+(others.length?'<br><b style="color:var(--stamp)">⚠ 重複：也在 '+others.map(md).join('、')+'</b>':'')+'</div></div>';
     if(search){
       h+='<button class="jump" data-act="jump">看當天</button>'+(it.note?'<div class="full meta">'+esc(it.note)+'</div>':'');
     } else {
       h+='<button class="del" data-act="del" aria-label="刪除 '+esc(it.code)+'">刪除</button>'+
-        '<div class="full mini">'+sizes.map(s=>'<button class="sz" data-act="size" data-s="'+esc(s)+'" style="--c:'+sizeColor(s)+'" aria-pressed="'+(s===it.size)+'">'+esc(s)+'</button>').join('')+'</div>'+
+        '<div class="full mini">'+sizes.map(s=>'<button class="sz" data-act="size" data-s="'+esc(s)+'" style="--c:'+sizeColor(s)+'" aria-pressed="'+(s===it.size)+'">'+esc(sizeLbl(s))+'</button>').join('')+'</div>'+
         '<div class="full note"><input data-act="note" value="'+esc(it.note||'')+'" placeholder="備註（廠商、品項…）"></div>'+
         '<div class="full" style="display:flex;flex-wrap:wrap;gap:4px 14px"><label class="mv">改出貨日 <input type="date" data-act="move" value="'+date+'" style="flex:none;padding:3px 6px;font-size:13px"></label>'+
-        '<button class="mv" data-act="loc">📍 移位置</button><label class="mv">訂貨日 <input type="date" data-act="order" value="'+(it.order||'')+'" style="flex:none;padding:3px 6px;font-size:13px"></label></div>';
+        '<button class="mv" data-act="loc">📍 移位置</button><label class="mv">貼紙 <select data-act="ocol" style="padding:3px 6px;font-size:13px"><option value="">不選</option>'+WD_ORDER.map(w=>'<option value="'+w+'"'+(it.order&&wdOf(it.order)===w?' selected':'')+'>'+esc(COLNAME(w))+'（週'+WD[w]+'）</option>').join('')+'</select></label></div>';
     }
     return h+'</li>';
   }
 
-  function render(){
-    buildDup();
+  let dayLimit=100;
+  document.addEventListener('click',e=>{ if(e.target.closest('#dayMore')){ dayLimit+=100; render(); } });
+  function render(){ try{ renderRecent(); }catch(_){}
+    LIX=null;
+    buildDup(); try{ renderSticky(); }catch(_){}
     // stamp + date
     const dt=parse(current), s=$('stamp');
     s.querySelector('.m').textContent=(dt.getMonth()+1)+'月';
@@ -1368,17 +2490,17 @@ body.camOn{overflow:hidden}
     s.querySelector('.w').textContent='週'+WD[dt.getDay()];
     $('date').value=current;
     $('today').style.visibility=current===TODAY?'hidden':'visible';
-    $('sizeBar').innerHTML=sizes.map(x=>'<button class="sz" data-bar="'+esc(x)+'" style="--c:'+sizeColor(x)+'" aria-pressed="'+(x===curSize)+'">'+esc(x)+'</button>').join('')+
+    $('sizeBar').innerHTML=sizes.map(x=>'<button class="sz" data-bar="'+esc(x)+'" style="--c:'+sizeColor(x)+'" aria-pressed="'+(x===curSize)+'">'+esc(sizeLbl(x))+'</button>').join('')+
       '<button class="sz edit" id="editSizes">編輯尺寸</button>';
 
     // day
     const items=(days[current]&&days[current].items)||[];
     const act=document.activeElement, typing=act&&act.dataset&&act.dataset.act==='note'&&$('dayList').contains(act);
     $('daySum').innerHTML = items.length ? '<span class="meta">'+md(current)+' 共 '+items.length+' 張</span>'+badgesHTML(sizeCounts(items)) : '';
-    if(!typing) $('dayList').innerHTML = items.length ? items.map(it=>slipHTML(it,current,false)).join('')
+    const LIM=dayLimit; if(!typing) $('dayList').innerHTML = items.length ? items.slice(0,LIM).map(it=>slipHTML(it,current,false)).join('')+(items.length>LIM?'<li class="empty"><button class="donebtn" id="dayMore">再顯示 100 張（共 '+items.length+' 張）</button></li>':'')
       : '<li class="empty"><b>'+md(current)+' 還沒有傳票</b>按「用相機掃描」開始登記</li>';
 
-    renderMonth(); renderFind(); renderMap(); renderPick();
+    if(!$('viewMonth').hidden) renderMonth(); if(!$('viewFind').hidden) renderFind(); if(!$('viewMap').hidden) renderMap(); renderPick();
   }
 
   function renderMonth(){
@@ -1388,17 +2510,18 @@ body.camOn{overflow:hidden}
     const used=new Set(); dates.forEach(d=>days[d].items.forEach(i=>used.add(i.size||'')));
     const cols=[...sizes.filter(s=>used.has(s)), ...[...used].filter(k=>!sizes.includes(k))];
     if(!dates.length){ $('board').innerHTML='<div class="empty"><b>'+y+'年'+m+'月 沒有紀錄</b></div>'; $('cell').innerHTML=''; return; }
-    const tot={}; let all=0;
-    let h='<table><thead><tr><th style="text-align:left;padding-left:10px">出貨日</th>'+cols.map(c=>'<th class="szh" style="--c:'+sizeColor(c)+'">'+esc(sizeLbl(c))+'</th>').join('')+'<th>合計</th></tr></thead><tbody>';
+    const tot={}; let all=0, allDone=0, allIn=0, allAuto=0;
+    let h='<table><thead><tr><th style="text-align:left;padding-left:10px">出貨日</th>'+cols.map(c=>'<th class="szh" style="--c:'+sizeColor(c)+'">'+esc(sizeLbl(c))+'</th>').join('')+'<th>合計</th><th class="mdone">拿走</th><th class="mdone">自動<br>出貨</th><th class="min">在庫</th></tr></thead><tbody>';
     dates.forEach(d=>{
       const cnt=sizeCounts(days[d].items); const n=days[d].items.length; all+=n;
+      const nd=days[d].items.filter(i=>i.done).length, ni=days[d].items.filter(i=>!gone(d,i)).length, na=n-nd-ni; allDone+=nd; allIn+=ni; allAuto+=na;
       const cls=[d<TODAY?'past':'', d===TODAY?'today':'', cellSel&&cellSel.date===d?'sel':''].join(' ');
       h+='<tr class="'+cls+'"><td class="d">'+md(d)+(d===TODAY?'<small>今天</small>':'')+'</td>'+cols.map(c=>{
         tot[c]=(tot[c]||0)+(cnt[c]||0);
         return cnt[c] ? '<td><button data-cell="'+d+'|'+esc(c)+'" style="--c:'+sizeColor(c)+'">'+cnt[c]+'</button></td>' : '<td class="z">·</td>';
-      }).join('')+'<td><button data-cell="'+d+'|*" style="--c:var(--ink)">'+n+'</button></td></tr>';
+      }).join('')+'<td><button data-cell="'+d+'|*" style="--c:var(--ink)">'+n+'</button></td><td class="mdone">'+(nd||'·')+'</td><td class="mdone">'+(na||'·')+'</td><td class="min">'+(ni||'·')+'</td></tr>';
     });
-    h+='</tbody><tfoot><tr><td class="d">合計</td>'+cols.map(c=>'<td style="color:'+sizeColor(c)+'">'+tot[c]+'</td>').join('')+'<td>'+all+'</td></tr></tfoot></table>';
+    h+='</tbody><tfoot><tr><td class="d">合計</td>'+cols.map(c=>'<td style="color:'+sizeColor(c)+'">'+tot[c]+'</td>').join('')+'<td>'+all+'</td><td class="mdone">'+allDone+'</td><td class="mdone">'+allAuto+'</td><td class="min">'+allIn+'</td></tr></tfoot></table><p class="meta">合計＝這天登記的全部箱數，拿走＝按過「出貨了／拿走」，自動出貨＝沒按拿走、出貨日過了自動算出貨，在庫＝還在倉庫。合計＝拿走＋自動出貨＋在庫。</p>';
     $('board').innerHTML=h;
     // cell list
     if(cellSel && days[cellSel.date]){
@@ -1415,8 +2538,8 @@ body.camOn{overflow:hidden}
       days[d].items.filter(i=>i.code.toLowerCase().includes(q)||(i.note||'').toLowerCase().includes(q)).forEach(it=>{
         if(gone(d,it)){ old++; return; } n++;
         const dot = it.order ? '<i class="dot" style="background:rgb('+colors[parse(it.order).getDay()].rgb.join(',')+')"></i>' : '';
-        h+='<div class="findcard"><div class="fl" style="background:var(--carbon-soft);color:var(--carbon)">📍 '+esc(locText(d,it.size,it.loc,it,it.order))+'</div>'+
-           '<div class="fr"><b>'+esc(fmtCode(it.code))+'</b><span>出貨 '+md(d)+(it.order?'　'+dot+'注文 '+md(it.order):'')+(d===TODAY?' 今天':'')+'</span>'+(it.note?'<span>'+esc(it.note)+'</span>':'')+'</div></div>';
+        h+='<div class="findcard"><div class="fl" style="'+stkStyle(it.order)+'">📍 '+esc(locText(d,it.size,it.loc,it,it.order))+'</div>'+
+           '<div class="fr"><b>'+esc(fmtCode(it.code))+'</b><span>出貨 '+md(d)+(it.order?'　'+dot+esc(COLNAME(wdOf(it.order)))+'（週'+WD[wdOf(it.order)]+'注文）':'')+(d===TODAY?' 今天':'')+'</span>'+(it.note?'<span>'+esc(it.note)+'</span>':'')+'</div>'+'<button class="mapgo" data-showmap="'+d+'|'+it.id+'">🗺 在地圖上看</button>'+'</div>';
       });
     });
     if(old) h+='<p class="meta">另有 '+old+' 筆已出貨／出貨日已過，不顯示。</p>';
@@ -1427,21 +2550,38 @@ body.camOn{overflow:hidden}
   function shift(n){ const d=parse(current); d.setDate(d.getDate()+n); go(ymd(d)); }
   function shiftMonth(n){ const [y,m]=month.split('-').map(Number); const d=new Date(y,m-1+n,1); month=d.getFullYear()+'-'+pad(d.getMonth()+1); cellSel=null; renderMonth(); }
   function showTab(t){
+    if(t==='day'||t==='find') t='map';   // 只留地圖和月總覽
     [['day','tabDay','viewDay'],['map','tabMap','viewMap'],['month','tabMonth','viewMonth'],['find','tabFind','viewFind']].forEach(([k,tb,v])=>{
       $(tb).setAttribute('aria-selected',t===k); $(v).hidden=t!==k; });
   }
   function setMode(m){
     appMode=m; setTimeout(renderBatchDates,0);
     $('mAdd').setAttribute('aria-pressed',m==='add'); $('mLook').setAttribute('aria-pressed',m==='look');
-    $('addPanel').hidden = m!=='add'; $('pickPanel').hidden = m!=='look'; if(m==='look') renderPick();
+    $('addPanel').hidden = m!=='add'; $('pickPanel').hidden = true; if(m==='look') pickDay='';   // 查詢：只找位置，不用選揀貨日期
+    { const f=document.querySelector('form.manual'); if(m==='look'){ $('lookup').before(f); f.classList.add('big'); setTimeout(()=>$('manual').focus(),50); } else { $('msg').before(f); f.classList.remove('big'); } }
     $('scan').classList.toggle('look',m==='look');
     $('scanLbl').textContent = m==='add' ? '用相機掃描' : '開始揀貨（掃箱子上的傳票）';
+    // 查詢：只用手動輸入（不開相機）
+    $('scan').style.display = m==='look' ? 'none' : ''; document.querySelector('.alt').style.display = m==='look' ? 'none' : '';
+    $('manual').placeholder = m==='look' ? '🔍 追蹤號碼（後4碼也可）' : '手動輸入或接掃描槍';
+    $('manual').setAttribute('inputmode', m==='look' ? 'numeric' : 'text'); try{ gunUI(); }catch(_){}
     $('lookup').classList.remove('on'); say('');
     if(m==='look') showTab('map');
   }
 
   /* ---------- events ---------- */
-  $('lookup').onclick=e=>{ const b=e.target.closest('[data-lookdone]'); if(b){ const [d,id]=b.dataset.lookdone.split('|'); setDone(d,id,true); b.outerHTML='<div class="meta" style="color:var(--ok)">✓ 已出貨</div>'; buzz(60); return; } if(camOn()) $('lookup').classList.remove('on'); };
+  document.addEventListener('click',e=>{
+    const so=e.target.closest('[data-szopen]'); if(so){ e.preventDefault(); lastSzOpen=lastSzOpen===so.dataset.szopen?'':so.dataset.szopen; renderLast(); return; }
+    const ss=e.target.closest('[data-setsz]'); if(ss){ e.preventDefault(); e.stopPropagation(); const [code,z]=ss.dataset.setsz.split('|'); lastSzOpen='';
+      const h=findCode(code).find(q=>!gone(q.date,q.item)); if(!h){ renderLast(); return; }
+      if(h.item.size===z){ renderLast(); return; }
+      const old=h.item.size; patchItem(h.date,h.item.id,{size:z}); const r=sessionList.find(x=>x.code===code); if(r) r.size=z; renderRecent();
+      const t=whereIs(code); say('已改尺寸：'+fmtCode(code)+' '+sizeLbl(old)+' → '+sizeLbl(z)+(t?'（'+t+'）':''),'ok'); beep(true);
+      bigAlert('✓ 尺寸改好了', fmtCode(code), esc(sizeLbl(old))+' → <b>'+esc(sizeLbl(z))+'</b>'+(t?'<br>📍 '+esc(t):''), true); return; }
+  }, true);
+  document.addEventListener('click',e=>{ const mvc=e.target.closest('[data-mvcode]'); if(mvc){ e.preventDefault(); e.stopPropagation(); moveCode(mvc.dataset.mvcode); } }, true);   // ↔ 搬（哪裡都可以按）
+  $('lookup').onclick=e=>{ const u=e.target.closest('[data-lookundo]'); if(u){ const [d,id,c]=u.dataset.lookundo.split('|'); if(!confirm('這箱還在倉庫？\n按確定會放回地圖，重新排一個位置。')) return; setDone(d,id,false); setTimeout(()=>{ showLookup(c); say('已復原，請照新位置放好','ok'); },50); return; }
+    const b=e.target.closest('[data-lookdone]'); if(b){ const [d,id]=b.dataset.lookdone.split('|'); setDone(d,id,true); b.outerHTML='<div class="meta" style="color:var(--ok)">✓ 已出貨</div>'; buzz(60); return; } if(camOn()) $('lookup').classList.remove('on'); };
   $('mAdd').onclick=()=>setMode('add');
   $('mLook').onclick=()=>setMode('look');
   $('prev').onclick=()=>shift(-1); $('next').onclick=()=>shift(1);
@@ -1449,12 +2589,32 @@ body.camOn{overflow:hidden}
   $('date').onchange=e=>{ if(e.target.value) go(e.target.value); };
   $('mPrev').onclick=()=>shiftMonth(-1); $('mNext').onclick=()=>shiftMonth(1);
   $('month').onchange=e=>{ if(e.target.value){ month=e.target.value; cellSel=null; renderMonth(); } };
-  $('tabDay').onclick=()=>showTab('day');
+  $('tabDay').onclick=()=>showTab('day'); setTimeout(()=>showTab('map'),0);
   $('tabMap').onclick=()=>{ showTab('map'); renderMap(); };
+  $('v3d').onclick=()=>setView(true); $('v2d').onclick=()=>setView(false);
+  $('v3d').setAttribute('aria-pressed',view3d); $('v2d').setAttribute('aria-pressed',!view3d);
   $('tabMonth').onclick=()=>{ showTab('month'); renderMonth(); };
   $('tabFind').onclick=()=>{ showTab('find'); renderFind(); $('q').focus(); };
   $('q').oninput=renderFind;
   $('addManual').onclick=()=>{ const v=$('manual').value; $('manual').value=''; lastCode=''; onCode(v,true); if(!sheetOpen) $('manual').focus(); };
+  /* 條碼槍模式（預設）：條碼槍打字很快、最後按 Enter → 不管游標在哪都直接登記／查詢 */
+  const gunOn=()=>{ try{ return localStorage.getItem('slipGun')!=='0'; }catch(_){ return true; } };
+  let gBuf='', gT0=0, gT1=0;
+  function gunUI(){ const on=gunOn(); $('gunBar').hidden=!on; $('manual').setAttribute('inputmode', on?'none':(appMode==='look'?'numeric':'text'));
+    $('gunTxt').textContent = appMode==='look' ? '條碼槍待命中：直接掃就會查詢' : '條碼槍待命中：直接掃就會登記'; }
+  document.addEventListener('keydown',e=>{
+    if(!gunOn() || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t=e.target, tag=(t&&t.tagName)||''; if(t!==$('manual') && (tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||t.isContentEditable)) return;
+    if(t===$('manual')) return;   // 在輸入框裡就照一般方式（Enter 送出）
+    const now=performance.now();
+    if(e.key==='Enter'){ const fast=gBuf.length>=8 && (gT1-gT0)/Math.max(1,gBuf.length-1)<60;
+      if(fast){ e.preventDefault(); const v=gBuf; gBuf=''; lastCode=''; onCode(v,true); } gBuf=''; return; }
+    if(e.key.length===1){ if(!gBuf || now-gT1>120){ gBuf=''; gT0=now; } gBuf+=e.key; gT1=now; }
+  },true);
+  $('manual').addEventListener('pointerdown',()=>{ if(gunOn()) $('manual').setAttribute('inputmode', appMode==='look'?'numeric':'text'); });   // 要手打時點一下就跳出鍵盤
+  $('manual').addEventListener('blur',()=>{ if(gunOn()) $('manual').setAttribute('inputmode','none'); });
+  $('gunOn').checked=gunOn(); $('gunOn').onchange=e=>{ try{ localStorage.setItem('slipGun',e.target.checked?'1':'0'); }catch(_){} gunUI(); };
+  gunUI();
 
   document.addEventListener('click',e=>{
     const t=e.target;
@@ -1483,7 +2643,14 @@ body.camOn{overflow:hidden}
     const a=b.dataset.act;
     if(a==='del'){ if(confirm('刪除這張傳票？')) removeItem(li.dataset.date,li.dataset.id); }
     else if(a==='jump'){ go(li.dataset.date); showTab('day'); setMode('add'); window.scrollTo({top:0}); }
-    else if(a==='loc'){ const d0=li.dataset.date, id0=li.dataset.id, it0=(days[d0]&&days[d0].items.find(i=>i.id===id0))||{}; openPicker(fmtCode(it0.code||'')+' 移到…', it0.loc||'', v=>{ patchItem(d0,id0,{loc:v}); say('位置改為 '+(v?locShort(v):'自動'),'ok'); }); }
+    else if(a==='loc' && canMapPick()){ moveStart(li.dataset.date, li.dataset.id); }
+    else if(a==='loc'){ const d0=li.dataset.date, id0=li.dataset.id, it0=(days[d0]&&days[d0].items.find(i=>i.id===id0))||{}; openPicker(fmtCode(it0.code||'')+' 移到…', it0.loc||'', v=>{
+      if(pileMode() && /^\d+-\d+-/.test(v)){   // 再選第幾列、第幾格
+        openRowPick(v, (r,g)=>{ if(!r){ patchItem(d0,id0,{loc:v}); say('位置改為 '+locShort(v),'ok'); return; }
+          const sp=freeInPile(d0,it0.size,v,r,g,id0); patchItem(d0,id0,{loc:v,row:sp.row,idx:sp.idx}); say('已移到 '+locShort(v)+'・第 '+sp.row+' 列・第 '+gOf(sp.idx)+' 格（疊第 '+lvOf(sp.idx)+' 箱）','ok'); }, id0, fmtCode(it0.code||'')+' 放 '+locShort(v)+' 的…');
+        return; }
+      patchItem(d0,id0,{loc:v}); say('位置改為 '+(v?locShort(v):'自動'),'ok'); }); }
+    else if(a==='up'||a==='down'){ moveInRow(li.dataset.date, li.dataset.id, a==='up'?-1:1); }
     else if(a==='done'){ setDone(li.dataset.date, li.dataset.id, true); say('已出貨：'+fmtCode((days[li.dataset.date].items.find(i=>i.id===li.dataset.id)||{}).code||''),'ok'); }
     else if(a==='undone'){ setDone(li.dataset.date, li.dataset.id, false); }
     else if(a==='size'){ patchItem(li.dataset.date,li.dataset.id,{size:b.dataset.s}); }
@@ -1495,6 +2662,9 @@ body.camOn{overflow:hidden}
   document.addEventListener('change',e=>{
     const d=e.target.dataset||{};
     if(d.act==='row'||d.act==='idx'){ const li=e.target.closest('.slip'); const v=Math.max(1,parseInt(e.target.value)||1); patchItem(li.dataset.date, li.dataset.id, {[d.act]:v}); say((d.act==='row'?'改為第 '+v+' 列':'改為第 '+v+' 個'),'ok'); return; }
+    if(d.act==='ocol'){ const li=e.target.closest('.slip'), v=e.target.value; let o='';
+      if(v!==''){ const x=parse(li.dataset.date); while(x.getDay()!==+v) x.setDate(x.getDate()-1); o=ymd(x); }
+      patchItem(li.dataset.date, li.dataset.id, {order:o}); say(v===''?'已清除貼紙顏色':'貼紙改為 '+COLNAME(+v),'ok'); return; }
     if(d.act==='order'){ const li=e.target.closest('.slip'); patchItem(li.dataset.date, li.dataset.id, {order:e.target.value||''}); say(e.target.value?'訂貨日改為 '+md(e.target.value):'已清除訂貨日','ok'); return; }
     if(d.act==='move'){ const li=e.target.closest('.slip'); const to=e.target.value; moveItem(li.dataset.date,li.dataset.id,to); if(to) go(to); }
   });
@@ -1574,7 +2744,7 @@ body.camOn{overflow:hidden}
         if(r.w===colorStep.last) colorStep.n++; else { colorStep.last=r.w; colorStep.n=1; }
         if(colorStep.n>=4){
           const c=colorStep.code, o=lastWeekday(r.w); colorStep=null; endColorUI(); buzz(80);
-          camToast('🎨 '+(colors[r.w]&&colors[r.w].name?colors[r.w].name+'＝':'')+wdName(r.w)+' 訂貨', md(o)); afterColor(c, o, true);
+          camToast('🎨 '+(colors[r.w]&&colors[r.w].name?colors[r.w].name+'＝':'')+wdName(r.w)+' 注文', ''); afterColor(c, o, true);
         }
       } else { $('cLb').textContent='認不出顏色'; colorStep.n=0; colorStep.last=-1; }
     }, 140);
@@ -1647,7 +2817,8 @@ body.camOn{overflow:hidden}
     if(text===candCode && now-candAt<2500){ candCode=''; vfGot(); onCode(text); }
     else { candCode=text; candAt=now; }
   }
-  $('scan').onclick=()=>startCamera('scan');
+  $('beepOn').checked=soundOn(); $('beepOn').onchange=e=>{ try{ localStorage.setItem('slipBeep',e.target.checked?'1':'0'); }catch(_){} if(e.target.checked){ unlockAudio(); beep(true); } };
+  $('scan').onclick=()=>{ unlockAudio(); startCamera('scan'); };
 
   /* 條碼引擎：Android Chrome 用內建 BarcodeDetector（最快），其他（iPhone 等）用 ZXing WebAssembly */
   let detector=null, detKind='';
@@ -1727,7 +2898,12 @@ body.camOn{overflow:hidden}
     scanner=null; $('cam').classList.remove('on'); document.body.classList.remove('camOn'); $('lookup').classList.remove('on'); $('lookHome').after($('lookup'));
     if(sessionN) say('這次掃了 '+sessionN+' 張','ok');
   }
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden && scanner) stopScan(); });   // 切到背景就關相機，省電
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden && scanner) stopScan(); });
+  // 換日：App 開著過夜也會更新「今天」
+  function checkDay(){ const n=ymd(new Date()); if(n===TODAY) return; const old=TODAY; TODAY=n; slotCache.clear(); LIX=null;
+    if(current===old) go(n); else render(); try{ renderBatchDates(); }catch(_){} say('日期已更新為 '+md(n),'ok'); }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkDay(); });
+  window.addEventListener('focus',checkDay); setInterval(checkDay,60000);   // 切到背景就關相機，省電
   $('stop').onclick=()=>{ if(sheetOpen) closeSheet(); calibAll=false; stopScan(); };
   $('photoBtn').onclick=()=>$('photo').click();
   $('photo').onchange=async e=>{
@@ -1743,9 +2919,38 @@ body.camOn{overflow:hidden}
   };
 
   /* ---------- CSV ---------- */
+  /* 一鍵清除：全部 / 某一天 / 已出貨的。設定（尺寸、顏色、地圖配置）不會刪 */
+  // 清除資料：可以一次勾好幾天
+  let wipeSel=new Set();
+  function wipeCount(){ let n=0; wipeSel.forEach(d=>{ if(days[d]) n+=days[d].items.length; }); return n; }
+  function renderWipe(){
+    const ds=Object.keys(days).filter(d=>days[d].items.length).sort();
+    const n=wipeCount();
+    $('wpList').innerHTML=ds.length?ds.map(d=>{ const L=days[d].items, live=L.filter(i=>!gone(d,i)).length;
+      return '<label class="wprow'+(wipeSel.has(d)?' on':'')+'"><input type="checkbox" data-wpd="'+d+'"'+(wipeSel.has(d)?' checked':'')+'><b>'+md(d)+(d===TODAY?' 今天':'')+'</b><span>'+L.length+' 筆'+(live?'<em>（在庫 '+live+'）</em>':'')+'</span></label>'; }).join(''):'<p class="meta">目前沒有資料</p>';
+    $('wpGo').textContent=n?'🗑 刪除選的 '+wipeSel.size+' 天（'+n+' 筆）':'先勾要刪的日期';
+    $('wpGo').disabled=!n;
+  }
+  $('wipe').onclick=()=>{
+    if(!Object.keys(days).length){ say('目前沒有資料'); return; }
+    wipeSel=new Set(); renderWipe(); $('wipePanel').hidden=false;
+  };
+  $('wipePanel').addEventListener('click',e=>{
+    if(e.target===$('wipePanel') || e.target.closest('#wpClose')){ $('wipePanel').hidden=true; return; }
+    const q=e.target.closest('[data-wpq]'); if(q){ const ds=Object.keys(days).filter(d=>days[d].items.length);
+      const k=q.dataset.wpq; wipeSel=new Set(k==='all'?ds:k==='past'?ds.filter(d=>d<TODAY):[]); renderWipe(); return; }
+  });
+  $('wipePanel').addEventListener('change',e=>{ const c=e.target.closest('[data-wpd]'); if(!c) return; if(c.checked) wipeSel.add(c.dataset.wpd); else wipeSel.delete(c.dataset.wpd); renderWipe(); });
+  $('wpGo').onclick=()=>{
+    const n=wipeCount(); if(!n) return;
+    const list=[...wipeSel].sort();
+    if(prompt('確定要刪除 '+list.length+' 天、共 '+n+' 筆？\n（'+list.map(md).join('、')+'）\n所有手機都會一起刪除，不能復原。建議先按「匯出 CSV」備份。\n\n確定的話請輸入：刪除','')!=='刪除'){ say('已取消'); return; }
+    withBulk(()=>list.forEach(d=>{ if(!days[d]) return; days[d].items.forEach(it=>delItem(d,it.id)); delete days[d]; }));
+    $('wipePanel').hidden=true; sessionList=sessionList.filter(x=>days[x.date]); renderRecent(); render(); say('已刪除 '+list.length+' 天、'+n+' 筆','ok');
+  };
   $('csv').onclick=async()=>{
-    const rows=[['出貨日','箱子尺寸','訂貨日','條碼','備註','登記時間']];
-    Object.keys(days).sort().forEach(d=>days[d].items.slice().reverse().forEach(i=>rows.push([d,sizeLbl(i.size),i.order||'',i.code,i.note||'',i.t||''])));
+    const rows=[['出貨日','箱子尺寸','訂貨日','貼紙顏色','條碼','放置位置','狀態','備註','登記時間']];
+    Object.keys(days).sort().forEach(d=>days[d].items.slice().reverse().forEach(i=>rows.push([d,sizeLbl(i.size),i.order||'',i.order?COLNAME(wdOf(i.order)):'無貼紙',i.code,locText(d,i.size,i.loc,i,i.order),i.done?'已拿走':(gone(d,i)?'自動出貨（日期已過）':'在庫'),i.note||'',inTime(i,true)])));
     if(rows.length===1){ say('還沒有資料可以匯出'); return; }
     const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
@@ -1754,6 +2959,7 @@ body.camOn{overflow:hidden}
   };
 
   document.body.appendChild($('cam'));
+  setTimeout(()=>{ if(mode!=='db') migrateBC(); }, 3000);
   renderSticky();
   applyMode();
   function setZoom(z){
