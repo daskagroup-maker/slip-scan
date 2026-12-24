@@ -344,6 +344,9 @@ form.manual.big button{font-size:20px;padding:0 22px}
 .tkwhy button{min-height:56px;border:2px solid #14213D;border-radius:12px;background:#fff;color:#14213D;font-size:18px;font-weight:900}
 .tkwhy button:active{background:#FFD60A}
 .tkno{width:100%;min-height:48px;border:1px solid var(--line,#ccc);border-radius:12px;background:none;color:var(--ink2,#5B6679);font-size:16px}
+#takePanel{align-items:center;padding:16px}
+#takePanel .lpin::before{display:none}
+#takePanel .lpin{border-radius:18px;width:100%;max-width:420px;max-height:90vh;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
 .pkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pkbtn{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink,#14213D);background:var(--tape,#FFD60A);color:#14213D;font-weight:900;font-size:15px}
 .pkbtn.on{background:#fff}
@@ -905,7 +908,7 @@ td.min,th.min{color:var(--ok)}
   </section>
 
   <div class="foot">
-    <span><span id="syncState">連線中…</span> <small id="appVer" style="opacity:.6;margin-left:6px;white-space:nowrap">版本 v126</small></span>
+    <span><span id="syncState">連線中…</span> <small id="appVer" style="opacity:.6;margin-left:6px;white-space:nowrap">版本 v127</small></span>
     <span class="row" style="flex-wrap:wrap;justify-content:flex-end"><button id="install" hidden>安裝到手機</button><button id="csv">匯出 CSV</button><button id="wipe" style="color:var(--stamp);border-color:var(--stamp)">🗑 清除資料</button></span>
   </div>
   <div class="foot">
